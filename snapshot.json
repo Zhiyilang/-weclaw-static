@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T04:44:56.471818+08:00",
+  "generated_at": "2026-11-29T05:45:18.769745+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -122,10 +122,10 @@
     },
     "achieved": true,
     "verdicts": {
-      "SKIP_COOLDOWN": 43,
+      "SKIP_COOLDOWN": 44,
       "REJECTED": 127,
       "SUCCESS": 5,
-      "SKIP_DUP": 17,
+      "SKIP_DUP": 18,
       "INFLIGHT": 4,
       "SKIP_DROP": 81,
       "DEFER_QUOTA": 33,
@@ -254,28 +254,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=224s (阈值 1200s)"
+        "detail": "日志 age=262s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": false,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=24276s (阈值 5400s)"
+        "detail": "日志 age=27914s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=40113s (阈值 10800s)"
+        "detail": "日志 age=43751s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=43236s (阈值 10800s)"
+        "detail": "日志 age=46874s (阈值 10800s)"
       }
     ]
   },
@@ -664,17 +664,17 @@
     "source": "daemon_manager.py --status"
   },
   "producers": {
-    "total": 46,
+    "total": 50,
     "tiers": {
       "P0": 27,
-      "P1": 15,
+      "P1": 19,
       "P2": 4,
       "QUARANTINE": 0
     },
     "pressure": 0,
     "pressure_info": "{'reason': 'idle', 'hits': 808, 'last_429': '2026-11-28T16:20:47'}",
     "urgency": 0.0,
-    "running": 45,
+    "running": 49,
     "suspended": 1,
     "cycle_sec": 300.0,
     "top": [
@@ -715,6 +715,12 @@
         "up": true
       },
       {
+        "script": "_ledger_report_job.py",
+        "tier": "P1",
+        "duty": 1.0,
+        "up": true
+      },
+      {
         "script": "main.py",
         "tier": "P1",
         "duty": 1.0,
@@ -722,6 +728,12 @@
       },
       {
         "script": "elite_recombine_run.py",
+        "tier": "P1",
+        "duty": 1.0,
+        "up": true
+      },
+      {
+        "script": "watchdog_keepalive.py",
         "tier": "P1",
         "duty": 1.0,
         "up": true
@@ -758,18 +770,6 @@
       },
       {
         "script": "mission_control.py",
-        "tier": "P1",
-        "duty": 1.0,
-        "up": true
-      },
-      {
-        "script": "autonomic_daemon.py",
-        "tier": "P0",
-        "duty": 1.0,
-        "up": true
-      },
-      {
-        "script": "forum_hub.py",
         "tier": "P1",
         "duty": 1.0,
         "up": true
