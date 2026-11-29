@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T11:47:34.603868+08:00",
+  "generated_at": "2026-11-29T12:47:57.747776+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,7 +16,7 @@
   ],
   "elite_total": 27,
   "system": {
-    "daemons_total": 23,
+    "daemons_total": 22,
     "daemons_alive": 22,
     "daemon_names": [
       "agent_keeper",
@@ -128,7 +128,7 @@
       "SKIP_DUP": 18,
       "INFLIGHT": 4,
       "SKIP_DROP": 81,
-      "DEFER_QUOTA": 33,
+      "DEFER_QUOTA": 36,
       "SKIP_REALCORR": 1
     },
     "top_reasons": {
@@ -254,28 +254,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=186s (阈值 1200s)"
+        "detail": "日志 age=221s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": false,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=49738s (阈值 5400s)"
+        "detail": "日志 age=53373s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=65575s (阈值 10800s)"
+        "detail": "日志 age=69210s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=68698s (阈值 10800s)"
+        "detail": "日志 age=72333s (阈值 10800s)"
       }
     ]
   },
@@ -664,17 +664,17 @@
     "source": "daemon_manager.py --status"
   },
   "producers": {
-    "total": 50,
+    "total": 48,
     "tiers": {
       "P0": 27,
-      "P1": 17,
-      "P2": 5,
+      "P1": 16,
+      "P2": 4,
       "QUARANTINE": 1
     },
     "pressure": 0,
     "pressure_info": "{'reason': 'idle', 'hits': 808, 'last_429': '2026-11-28T16:20:47'}",
     "urgency": 0.0,
-    "running": 47,
+    "running": 45,
     "suspended": 3,
     "cycle_sec": 300.0,
     "top": [
@@ -700,12 +700,6 @@
         "script": "daily_goal_guard.py",
         "tier": "P0",
         "duty": 1.0,
-        "up": true
-      },
-      {
-        "script": "ortho_hunter.py",
-        "tier": "P2",
-        "duty": 0.7,
         "up": true
       },
       {
@@ -770,6 +764,12 @@
       },
       {
         "script": "forum_hub.py",
+        "tier": "P1",
+        "duty": 1.0,
+        "up": true
+      },
+      {
+        "script": "snapshot_publisher.py",
         "tier": "P1",
         "duty": 1.0,
         "up": true
