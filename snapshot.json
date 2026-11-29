@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T13:48:23.488799+08:00",
+  "generated_at": "2026-11-29T14:50:05.441760+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -54,7 +54,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×2, PROD_CORRELATION×2"
+      "今日主要拒绝原因: PROD_CORRELATION×12, SELF_CORRELATION×10"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -122,15 +122,17 @@
     "achieved": false,
     "verdicts": {
       "SKIP_REALCORR": 1,
-      "REJECTED": 4,
-      "SKIP_COOLDOWN": 5,
-      "SKIP_DUP": 3,
-      "INFLIGHT": 2
+      "REJECTED": 24,
+      "SKIP_COOLDOWN": 17,
+      "SKIP_DUP": 4,
+      "INFLIGHT": 5
     },
     "top_reasons": {
-      "SELF_CORRELATION": 2,
-      "PROD_CORRELATION": 2,
-      "CONCENTRATED_WEIGHT": 1
+      "PROD_CORRELATION": 12,
+      "SELF_CORRELATION": 10,
+      "CONCENTRATED_WEIGHT": 1,
+      "LOW_2Y_SHARPE": 1,
+      "CLUSTER_TEST": 1
     },
     "recent_successes": []
   },
@@ -220,35 +222,35 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=238s (阈值 1200s)"
+        "detail": "日志 age=283s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=239s (阈值 5400s)"
+        "detail": "日志 age=283s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=231s (阈值 10800s)"
+        "detail": "日志 age=144s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": true,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=115s (阈值 10800s)"
+        "detail": "日志 age=1593s (阈值 10800s)"
       }
     ]
   },
   "roi": [
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 1,
+      "attempts": 4,
       "success": 0,
       "roi": 0.0
     },
@@ -260,7 +262,7 @@
     },
     {
       "source": "ceo-topup-gm-clean",
-      "attempts": 5,
+      "attempts": 8,
       "success": 0,
       "roi": 0.0
     },
@@ -272,6 +274,36 @@
     },
     {
       "source": "ceo-topup-gm-alt",
+      "attempts": 7,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "manual-goalreplay",
+      "attempts": 1,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "manual-recipe-multi",
+      "attempts": 1,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "auto_super_submit",
+      "attempts": 4,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "pending_super_draft",
+      "attempts": 1,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "ceo-pre",
       "attempts": 1,
       "success": 0,
       "roi": 0.0
@@ -600,18 +632,18 @@
     "source": "daemon_manager.py --status"
   },
   "producers": {
-    "total": 57,
+    "total": 54,
     "tiers": {
-      "P0": 27,
-      "P1": 25,
+      "P0": 28,
+      "P1": 21,
       "P2": 4,
       "QUARANTINE": 1
     },
     "pressure": 0,
     "pressure_info": "{'reason': 'idle', 'hits': 811, 'last_429': '2026-11-29T13:24:34'}",
     "urgency": 1.0,
-    "running": 54,
-    "suspended": 3,
+    "running": 52,
+    "suspended": 2,
     "cycle_sec": 300.0,
     "top": [
       {
@@ -669,12 +701,6 @@
         "up": true
       },
       {
-        "script": "winner_struct_v2.py",
-        "tier": "P1",
-        "duty": 1.0,
-        "up": true
-      },
-      {
         "script": "goal_replay.py",
         "tier": "P0",
         "duty": 1.0,
@@ -709,6 +735,12 @@
         "tier": "P1",
         "duty": 1.0,
         "up": true
+      },
+      {
+        "script": "autonomic_daemon.py",
+        "tier": "P0",
+        "duty": 1.0,
+        "up": true
       }
     ]
   },
@@ -735,7 +767,7 @@
     "powerpool": 8,
     "powerpool_good": 0,
     "community": 0,
-    "email": 43,
+    "email": 44,
     "backlog": 300,
     "backlog_a": 89,
     "backlog_b": 211
