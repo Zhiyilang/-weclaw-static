@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T19:42:15.684357+08:00",
+  "generated_at": "2026-11-30T20:42:52.549300+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -56,7 +56,7 @@
     },
     "risk_signals": [
       "今日主要拒绝原因: SELF_CORRELATION×19, PROD_CORRELATION×15",
-      "低产来源已自动熔断(让出配额): unsubmitted-reclaim:REGULAR"
+      "低产来源已自动熔断(让出配额): goal_attacker:REGULAR, unsubmitted-reclaim:REGULAR"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -123,12 +123,12 @@
     },
     "achieved": true,
     "verdicts": {
-      "SKIP_COOLDOWN": 32,
+      "SKIP_COOLDOWN": 33,
       "REJECTED": 39,
       "SKIP_DUP": 25,
       "SKIP_DROP": 40,
       "SUCCESS": 4,
-      "DEFER_QUOTA": 73
+      "DEFER_QUOTA": 79
     },
     "top_reasons": {
       "SELF_CORRELATION": 19,
@@ -250,28 +250,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=255s (阈值 1200s)"
+        "detail": "日志 age=27s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": false,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=18256s (阈值 5400s)"
+        "detail": "日志 age=21928s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=18990s (阈值 10800s)"
+        "detail": "日志 age=22662s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=19793s (阈值 10800s)"
+        "detail": "日志 age=23465s (阈值 10800s)"
       }
     ]
   },
@@ -296,9 +296,9 @@
     },
     {
       "source": "manual-goalreplay",
-      "attempts": 55,
+      "attempts": 59,
       "success": 1,
-      "roi": 0.018
+      "roi": 0.017
     },
     {
       "source": "unsubmitted-reclaim",
@@ -664,18 +664,18 @@
     "source": "daemon_manager.py --status"
   },
   "producers": {
-    "total": 49,
+    "total": 48,
     "tiers": {
-      "P0": 28,
-      "P1": 14,
+      "P0": 29,
+      "P1": 12,
       "P2": 5,
       "QUARANTINE": 2
     },
     "pressure": 0,
     "pressure_info": "{'reason': 'idle', 'hits': 820, 'last_429': '2026-11-30T13:12:13'}",
     "urgency": 0.0,
-    "running": 46,
-    "suspended": 3,
+    "running": 44,
+    "suspended": 4,
     "cycle_sec": 300.0,
     "top": [
       {
@@ -777,24 +777,24 @@
     ]
   },
   "evolution": {
-    "rounds_total": 41,
-    "last_ts": "2026-11-30T00:10:06+00:00",
-    "duration_s": 3.0,
+    "rounds_total": 42,
+    "last_ts": "2026-11-30T12:30:11+00:00",
+    "duration_s": 9.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
     "backlog": 300,
     "arena": {
       "a": "openclaw_researcher",
-      "b": "codex_optimizer",
-      "winner": "codex_optimizer",
-      "score_a": 0.642,
-      "score_b": 0.85
+      "b": "risk_agent",
+      "winner": "openclaw_researcher",
+      "score_a": 0.46,
+      "score_b": 0.937
     },
     "reflect_lines": 11
   },
   "intel": {
-    "ts": "2026-11-30 11:35:34 UTC",
+    "ts": "2026-11-30 12:04:48 UTC",
     "arxiv": 50,
     "powerpool": 8,
     "powerpool_good": 0,
