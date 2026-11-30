@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T12:48:56.608547+08:00",
+  "generated_at": "2026-11-30T13:49:34.445286+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,7 +16,7 @@
   ],
   "elite_total": 27,
   "system": {
-    "daemons_total": 24,
+    "daemons_total": 23,
     "daemons_alive": 23,
     "daemon_names": [
       "agent_keeper",
@@ -46,8 +46,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 819,
-      "last_429": "2026-11-29T19:58:30",
+      "hits": 820,
+      "last_429": "2026-11-30T13:12:13",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -55,8 +55,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×61, PROD_CORRELATION×53",
-      "低产来源已自动熔断(让出配额): goal_attacker:REGULAR"
+      "今日主要拒绝原因: SELF_CORRELATION×8, PROD_CORRELATION×7"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -110,66 +109,42 @@
     }
   },
   "daily_goal": {
-    "day": "2026-11-29",
+    "day": "2026-11-30",
     "reg": {
-      "done": 4,
+      "done": 1,
       "target": 4,
-      "gap": 0
+      "gap": 3
     },
     "super": {
-      "done": 1,
+      "done": 0,
       "target": 1,
-      "gap": 0
+      "gap": 1
     },
-    "achieved": true,
+    "achieved": false,
     "verdicts": {
-      "SKIP_REALCORR": 1,
-      "REJECTED": 153,
-      "SKIP_COOLDOWN": 43,
-      "SKIP_DUP": 24,
-      "INFLIGHT": 5,
-      "SUCCESS": 4,
-      "DEFER_QUOTA": 66
+      "SKIP_COOLDOWN": 14,
+      "REJECTED": 11,
+      "SKIP_DUP": 22,
+      "SKIP_DROP": 27,
+      "SUCCESS": 1
     },
     "top_reasons": {
-      "SELF_CORRELATION": 61,
-      "PROD_CORRELATION": 53,
-      "CLUSTER_TEST": 21,
-      "LOW_2Y_SHARPE": 12,
-      "CONCENTRATED_WEIGHT": 3,
-      "LOW_SUB_UNIVERSE_SHARPE": 3
+      "SELF_CORRELATION": 8,
+      "PROD_CORRELATION": 7,
+      "LOW_2Y_SHARPE": 2,
+      "CLUSTER_TEST": 2
     },
     "recent_successes": [
       {
-        "alpha": "A1Lwv***",
-        "sharpe": 3.96,
-        "source": "ortho-breaker"
-      },
-      {
-        "alpha": "WjYpN***",
-        "sharpe": 4.55,
-        "source": "platform"
-      },
-      {
-        "alpha": "KPVL1***",
-        "sharpe": 2.85,
-        "source": "manual-goalreplay-fr"
-      },
-      {
-        "alpha": "j2VgJ***",
-        "sharpe": 3.26,
-        "source": "ceo-topup-reclaim"
-      },
-      {
-        "alpha": "mLKxX***",
-        "sharpe": 2.78,
-        "source": "unsubmitted-reclaim"
+        "alpha": "kq8Zm***",
+        "sharpe": 2.64,
+        "source": "ceo-topup-deep1130"
       }
     ]
   },
   "health": {
     "total": 15,
-    "ok": 12,
+    "ok": 15,
     "items": [
       {
         "name": "submit_gateway",
@@ -253,89 +228,65 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=244s (阈值 1200s)"
+        "detail": "日志 age=282s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
-        "ok": false,
+        "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=59942s (阈值 5400s)"
+        "detail": "日志 age=282s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
-        "ok": false,
+        "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=59545s (阈值 10800s)"
+        "detail": "日志 age=410s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
-        "ok": false,
+        "ok": true,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=62303s (阈值 10800s)"
+        "detail": "日志 age=951s (阈值 10800s)"
       }
     ]
   },
   "roi": [
     {
-      "source": "ceo-topup-reclaim",
-      "attempts": 1,
+      "source": "ceo-topup-deep1130",
+      "attempts": 6,
       "success": 1,
-      "roi": 1.0
-    },
-    {
-      "source": "ortho-breaker",
-      "attempts": 7,
-      "success": 1,
-      "roi": 0.143
-    },
-    {
-      "source": "unsubmitted-reclaim",
-      "attempts": 16,
-      "success": 1,
-      "roi": 0.062
+      "roi": 0.167
     },
     {
       "source": "manual-goalreplay",
-      "attempts": 67,
+      "attempts": 6,
       "success": 1,
-      "roi": 0.015
+      "roi": 0.167
     },
     {
-      "source": "manual-assault",
+      "source": "unsubmitted-reclaim",
       "attempts": 2,
       "success": 0,
       "roi": 0.0
     },
     {
-      "source": "ceo-topup-gm-clean",
-      "attempts": 8,
-      "success": 0,
-      "roi": 0.0
-    },
-    {
       "source": "fresh-combo",
-      "attempts": 6,
+      "attempts": 1,
       "success": 0,
       "roi": 0.0
     },
     {
-      "source": "ceo-topup-gm-alt",
-      "attempts": 7,
+      "source": "ortho-breaker",
+      "attempts": 1,
       "success": 0,
       "roi": 0.0
     },
     {
-      "source": "manual-recipe-multi",
-      "attempts": 7,
-      "success": 0,
-      "roi": 0.0
-    },
-    {
-      "source": "auto_super_submit",
-      "attempts": 8,
+      "source": "ceo-cleancorr",
+      "attempts": 1,
       "success": 0,
       "roi": 0.0
     }
@@ -667,22 +618,28 @@
     "source": "daemon_manager.py --status"
   },
   "producers": {
-    "total": 48,
+    "total": 51,
     "tiers": {
       "P0": 28,
-      "P1": 13,
+      "P1": 16,
       "P2": 5,
       "QUARANTINE": 2
     },
     "pressure": 0,
-    "pressure_info": "{'reason': 'idle', 'hits': 819, 'last_429': '2026-11-29T19:58:30'}",
-    "urgency": 0.0,
-    "running": 45,
-    "suspended": 3,
+    "pressure_info": "{'reason': 'idle', 'hits': 820, 'last_429': '2026-11-30T13:12:13'}",
+    "urgency": 0.8,
+    "running": 47,
+    "suspended": 4,
     "cycle_sec": 300.0,
     "top": [
       {
         "script": "dashboard_v3.py",
+        "tier": "P0",
+        "duty": 1.0,
+        "up": true
+      },
+      {
+        "script": "goal_replay.py",
         "tier": "P0",
         "duty": 1.0,
         "up": true
@@ -700,12 +657,6 @@
         "up": true
       },
       {
-        "script": "goal_replay.py",
-        "tier": "P0",
-        "duty": 1.0,
-        "up": true
-      },
-      {
         "script": "autonomous_orchestrator_",
         "tier": "P0",
         "duty": 1.0,
@@ -714,7 +665,7 @@
       {
         "script": "w3_newblood_consumer.py",
         "tier": "P2",
-        "duty": 0.7,
+        "duty": 0.595,
         "up": true
       },
       {
