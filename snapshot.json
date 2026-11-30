@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T02:46:57.055680+08:00",
+  "generated_at": "2026-12-01T03:47:36.470253+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -128,7 +128,7 @@
       "SKIP_DUP": 26,
       "SKIP_DROP": 40,
       "SUCCESS": 4,
-      "DEFER_QUOTA": 110
+      "DEFER_QUOTA": 116
     },
     "top_reasons": {
       "SELF_CORRELATION": 19,
@@ -250,28 +250,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=151s (阈值 1200s)"
+        "detail": "日志 age=218s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": false,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=43351s (阈值 5400s)"
+        "detail": "日志 age=47018s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=44085s (阈值 10800s)"
+        "detail": "日志 age=47752s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=44888s (阈值 10800s)"
+        "detail": "日志 age=48555s (阈值 10800s)"
       }
     ]
   },
@@ -296,9 +296,9 @@
     },
     {
       "source": "manual-goalreplay",
-      "attempts": 91,
+      "attempts": 96,
       "success": 1,
-      "roi": 0.011
+      "roi": 0.01
     },
     {
       "source": "unsubmitted-reclaim",
@@ -685,12 +685,6 @@
         "up": false
       },
       {
-        "script": "main.py",
-        "tier": "P1",
-        "duty": 1.0,
-        "up": true
-      },
-      {
         "script": "dashboard_v3.py",
         "tier": "P0",
         "duty": 1.0,
@@ -770,6 +764,12 @@
       },
       {
         "script": "autonomic_daemon.py",
+        "tier": "P0",
+        "duty": 1.0,
+        "up": true
+      },
+      {
+        "script": "diversity_scheduler.py",
         "tier": "P0",
         "duty": 1.0,
         "up": true
