@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T16:42:02.954101+08:00",
+  "generated_at": "2026-12-01T17:43:41.965654+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -55,7 +55,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×18, CLUSTER_TEST×14",
+      "今日主要拒绝原因: SELF_CORRELATION×32, CLUSTER_TEST×25",
       "低产来源已自动熔断(让出配额): manual-goalreplay:REGULAR, manual-recipe-multi:REGULAR, unsubmitted-reclaim:REGULAR"
     ],
     "scope_summary": {
@@ -124,18 +124,19 @@
     "achieved": false,
     "verdicts": {
       "SKIP_REALCORR": 7,
-      "SKIP_COOLDOWN": 12,
-      "REJECTED": 65,
-      "INFLIGHT": 17,
-      "SKIP_DUP": 19,
+      "SKIP_COOLDOWN": 14,
+      "REJECTED": 99,
+      "INFLIGHT": 18,
+      "SKIP_DUP": 25,
       "ERROR": 3
     },
     "top_reasons": {
-      "SELF_CORRELATION": 18,
-      "CLUSTER_TEST": 14,
-      "PROD_CORRELATION": 14,
-      "LOW_2Y_SHARPE": 9,
-      "CONCENTRATED_WEIGHT": 1
+      "SELF_CORRELATION": 32,
+      "CLUSTER_TEST": 25,
+      "PROD_CORRELATION": 25,
+      "LOW_2Y_SHARPE": 11,
+      "LOW_SUB_UNIVERSE_SHARPE": 3,
+      "CONCENTRATED_WEIGHT": 2
     },
     "recent_successes": [
       {
@@ -231,28 +232,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=179s (阈值 1200s)"
+        "detail": "日志 age=107s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=183s (阈值 5400s)"
+        "detail": "日志 age=999s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=220s (阈值 10800s)"
+        "detail": "日志 age=182s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": true,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=709s (阈值 10800s)"
+        "detail": "日志 age=153s (阈值 10800s)"
       }
     ]
   },
@@ -265,7 +266,7 @@
     },
     {
       "source": "manual-goalreplay",
-      "attempts": 19,
+      "attempts": 23,
       "success": 0,
       "roi": 0.0
     },
@@ -277,25 +278,25 @@
     },
     {
       "source": "auto_super_submit",
-      "attempts": 4,
+      "attempts": 8,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "fresh-combo",
-      "attempts": 4,
+      "attempts": 5,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "pending_super_draft",
-      "attempts": 2,
+      "attempts": 4,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "ceo-struct",
-      "attempts": 3,
+      "attempts": 6,
       "success": 0,
       "roi": 0.0
     },
@@ -313,7 +314,7 @@
     },
     {
       "source": "local-pnlc corr-prefilter",
-      "attempts": 1,
+      "attempts": 2,
       "success": 0,
       "roi": 0.0
     }
@@ -516,16 +517,68 @@
     }
   },
   "daemons": {
-    "total": 23,
+    "total": 30,
     "running": 23,
-    "stopped": 0,
+    "stopped": 7,
     "items": [
       {
-        "name": "agent_keeper",
+        "name": "submit_gateway",
         "up": true
       },
       {
-        "name": "alphaos_dash",
+        "name": "autopilot",
+        "up": true
+      },
+      {
+        "name": "alpha_lab_loop",
+        "up": false
+      },
+      {
+        "name": "decorr_feeder",
+        "up": true
+      },
+      {
+        "name": "relval_multi",
+        "up": true
+      },
+      {
+        "name": "goal_attacker",
+        "up": true
+      },
+      {
+        "name": "relval_assault",
+        "up": true
+      },
+      {
+        "name": "super_sprint",
+        "up": true
+      },
+      {
+        "name": "deepseek_miner",
+        "up": true
+      },
+      {
+        "name": "deepseek_income",
+        "up": true
+      },
+      {
+        "name": "alpha_feeder",
+        "up": false
+      },
+      {
+        "name": "osmosis_watch",
+        "up": false
+      },
+      {
+        "name": "spc_daemon",
+        "up": true
+      },
+      {
+        "name": "perpetual_watchdog",
+        "up": true
+      },
+      {
+        "name": "alphaos_orch",
         "up": true
       },
       {
@@ -533,7 +586,23 @@
         "up": true
       },
       {
-        "name": "alphaos_orch",
+        "name": "alphaos_dash",
+        "up": true
+      },
+      {
+        "name": "theme_attacker",
+        "up": false
+      },
+      {
+        "name": "wall_watch",
+        "up": false
+      },
+      {
+        "name": "alpha_sage",
+        "up": false
+      },
+      {
+        "name": "goal_replay",
         "up": true
       },
       {
@@ -545,30 +614,6 @@
         "up": true
       },
       {
-        "name": "decorr_feeder",
-        "up": true
-      },
-      {
-        "name": "deepseek_income",
-        "up": true
-      },
-      {
-        "name": "deepseek_miner",
-        "up": true
-      },
-      {
-        "name": "forum_hub",
-        "up": true
-      },
-      {
-        "name": "goal_attacker",
-        "up": true
-      },
-      {
-        "name": "goal_replay",
-        "up": true
-      },
-      {
         "name": "mission_control",
         "up": true
       },
@@ -577,35 +622,19 @@
         "up": true
       },
       {
-        "name": "perpetual_watchdog",
+        "name": "forum_hub",
         "up": true
       },
       {
         "name": "quant_console",
-        "up": true
-      },
-      {
-        "name": "relval_assault",
-        "up": true
-      },
-      {
-        "name": "relval_multi",
-        "up": true
-      },
-      {
-        "name": "spc_daemon",
-        "up": true
-      },
-      {
-        "name": "submit_gateway",
-        "up": true
-      },
-      {
-        "name": "super_sprint",
-        "up": true
+        "up": false
       },
       {
         "name": "unified_health",
+        "up": true
+      },
+      {
+        "name": "agent_keeper",
         "up": true
       },
       {
@@ -614,21 +643,21 @@
       }
     ],
     "categories": {},
-    "source": "fallback: autonomic_status"
+    "source": "daemon_manager.py --status"
   },
   "producers": {
-    "total": 53,
+    "total": 51,
     "tiers": {
       "P0": 27,
-      "P1": 19,
+      "P1": 17,
       "P2": 5,
       "QUARANTINE": 2
     },
     "pressure": 0,
     "pressure_info": "{'reason': 'idle', 'hits': 825, 'last_429': '2026-12-01T15:23:23'}",
     "urgency": 0.8,
-    "running": 50,
-    "suspended": 3,
+    "running": 47,
+    "suspended": 4,
     "cycle_sec": 300.0,
     "top": [
       {
@@ -652,6 +681,12 @@
       {
         "script": "_popup_monitor.py",
         "tier": "P0",
+        "duty": 1.0,
+        "up": true
+      },
+      {
+        "script": "submit_pending_super.py",
+        "tier": "P1",
         "duty": 1.0,
         "up": true
       },
@@ -686,6 +721,12 @@
         "up": true
       },
       {
+        "script": "recipe_multi.py",
+        "tier": "P1",
+        "duty": 1.0,
+        "up": true
+      },
+      {
         "script": "snapshot_publisher.py",
         "tier": "P1",
         "duty": 1.0,
@@ -694,12 +735,6 @@
       {
         "script": "mcp_gateway_v2.py",
         "tier": "P0",
-        "duty": 1.0,
-        "up": true
-      },
-      {
-        "script": "submit_pending_super.py",
-        "tier": "P1",
         "duty": 1.0,
         "up": true
       },
@@ -717,12 +752,6 @@
       },
       {
         "script": "autonomic_daemon.py",
-        "tier": "P0",
-        "duty": 1.0,
-        "up": true
-      },
-      {
-        "script": "diversity_scheduler.py",
         "tier": "P0",
         "duty": 1.0,
         "up": true
@@ -752,7 +781,7 @@
     "powerpool": 8,
     "powerpool_good": 0,
     "community": 0,
-    "email": 49,
+    "email": 60,
     "backlog": 300,
     "backlog_a": 89,
     "backlog_b": 211
