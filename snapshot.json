@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T04:56:24.253417+08:00",
+  "generated_at": "2026-12-02T05:42:05.569949+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -125,12 +125,12 @@
     "verdicts": {
       "SKIP_REALCORR": 10,
       "SKIP_COOLDOWN": 44,
-      "REJECTED": 235,
+      "REJECTED": 237,
       "INFLIGHT": 22,
       "SKIP_DUP": 51,
       "ERROR": 4,
       "SUCCESS": 2,
-      "DEFER_QUOTA": 39
+      "DEFER_QUOTA": 51
     },
     "top_reasons": {
       "SELF_CORRELATION": 91,
@@ -249,37 +249,37 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=144s (阈值 1200s)"
+        "detail": "日志 age=179s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=145s (阈值 5400s)"
+        "detail": "日志 age=470s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=5184s (阈值 10800s)"
+        "detail": "日志 age=7610s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": true,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=7627s (阈值 10800s)"
+        "detail": "日志 age=10053s (阈值 10800s)"
       }
     ]
   },
   "roi": [
     {
       "source": "manual-goalreplay",
-      "attempts": 103,
+      "attempts": 111,
       "success": 2,
-      "roi": 0.019
+      "roi": 0.018
     },
     {
       "source": "unsubmitted-reclaim",
@@ -307,7 +307,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 27,
+      "attempts": 28,
       "success": 0,
       "roi": 0.0
     },
@@ -673,10 +673,16 @@
     "pressure": 0,
     "pressure_info": "{'reason': 'idle', 'hits': 835, 'last_429': '2026-12-02T00:12:54'}",
     "urgency": 0.2,
-    "running": 49,
-    "suspended": 1,
+    "running": 47,
+    "suspended": 3,
     "cycle_sec": 300.0,
     "top": [
+      {
+        "script": "autopilot.py",
+        "tier": "P2",
+        "duty": 0.7,
+        "up": true
+      },
       {
         "script": "dashboard_v3.py",
         "tier": "P0",
@@ -708,12 +714,6 @@
         "up": true
       },
       {
-        "script": "main.py",
-        "tier": "P1",
-        "duty": 1.0,
-        "up": true
-      },
-      {
         "script": "daily_must_pass.py",
         "tier": "P1",
         "duty": 1.0,
@@ -721,12 +721,6 @@
       },
       {
         "script": "legacy_site_publisher.py",
-        "tier": "P1",
-        "duty": 1.0,
-        "up": true
-      },
-      {
-        "script": "main.py",
         "tier": "P1",
         "duty": 1.0,
         "up": true
@@ -769,6 +763,12 @@
       },
       {
         "script": "_superalpha_sprint.py",
+        "tier": "P0",
+        "duty": 1.0,
+        "up": true
+      },
+      {
+        "script": "autonomic_daemon.py",
         "tier": "P0",
         "duty": 1.0,
         "up": true
