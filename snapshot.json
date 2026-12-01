@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T06:42:57.165365+08:00",
+  "generated_at": "2026-12-02T07:43:49.417551+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,7 +16,7 @@
   ],
   "elite_total": 27,
   "system": {
-    "daemons_total": 24,
+    "daemons_total": 23,
     "daemons_alive": 23,
     "daemon_names": [
       "agent_keeper",
@@ -125,12 +125,12 @@
     "verdicts": {
       "SKIP_REALCORR": 12,
       "SKIP_COOLDOWN": 44,
-      "REJECTED": 238,
+      "REJECTED": 241,
       "INFLIGHT": 22,
       "SKIP_DUP": 51,
       "ERROR": 4,
       "SUCCESS": 2,
-      "DEFER_QUOTA": 55
+      "DEFER_QUOTA": 56
     },
     "top_reasons": {
       "SELF_CORRELATION": 91,
@@ -249,35 +249,35 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=293s (阈值 1200s)"
+        "detail": "日志 age=126s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=7s (阈值 5400s)"
+        "detail": "日志 age=9s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=11325s (阈值 10800s)"
+        "detail": "日志 age=15058s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=13768s (阈值 10800s)"
+        "detail": "日志 age=17501s (阈值 10800s)"
       }
     ]
   },
   "roi": [
     {
       "source": "manual-goalreplay",
-      "attempts": 112,
+      "attempts": 113,
       "success": 2,
       "roi": 0.018
     },
@@ -307,7 +307,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 30,
+      "attempts": 32,
       "success": 0,
       "roi": 0.0
     },
@@ -663,18 +663,18 @@
     "source": "daemon_manager.py --status"
   },
   "producers": {
-    "total": 50,
+    "total": 48,
     "tiers": {
       "P0": 27,
-      "P1": 16,
-      "P2": 5,
+      "P1": 13,
+      "P2": 6,
       "QUARANTINE": 2
     },
     "pressure": 0,
     "pressure_info": "{'reason': 'idle', 'hits': 835, 'last_429': '2026-12-02T00:12:54'}",
     "urgency": 0.2,
-    "running": 47,
-    "suspended": 3,
+    "running": 46,
+    "suspended": 2,
     "cycle_sec": 300.0,
     "top": [
       {
@@ -744,12 +744,6 @@
         "up": true
       },
       {
-        "script": "night_theme_ammo.py",
-        "tier": "P1",
-        "duty": 1.0,
-        "up": true
-      },
-      {
         "script": "mcp_gateway_v2.py",
         "tier": "P0",
         "duty": 1.0,
@@ -769,6 +763,12 @@
       },
       {
         "script": "_superalpha_sprint.py",
+        "tier": "P0",
+        "duty": 1.0,
+        "up": true
+      },
+      {
+        "script": "autonomic_daemon.py",
         "tier": "P0",
         "duty": 1.0,
         "up": true
