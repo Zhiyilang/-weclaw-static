@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T21:49:18.379182+08:00",
+  "generated_at": "2026-12-01T22:50:12.613559+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -55,7 +55,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×62, PROD_CORRELATION×52",
+      "今日主要拒绝原因: SELF_CORRELATION×65, PROD_CORRELATION×53",
       "低产来源已自动熔断(让出配额): auto_super_submit_super_sprint:REGULAR, ceo-struct:REGULAR, fresh-combo:REGULAR, goal_attacker:REGULAR"
     ],
     "scope_summary": {
@@ -124,8 +124,8 @@
     "achieved": false,
     "verdicts": {
       "SKIP_REALCORR": 7,
-      "SKIP_COOLDOWN": 29,
-      "REJECTED": 194,
+      "SKIP_COOLDOWN": 30,
+      "REJECTED": 197,
       "INFLIGHT": 22,
       "SKIP_DUP": 40,
       "ERROR": 4,
@@ -133,8 +133,8 @@
       "DEFER_QUOTA": 4
     },
     "top_reasons": {
-      "SELF_CORRELATION": 62,
-      "PROD_CORRELATION": 52,
+      "SELF_CORRELATION": 65,
+      "PROD_CORRELATION": 53,
       "CLUSTER_TEST": 34,
       "LOW_2Y_SHARPE": 21,
       "CONCENTRATED_WEIGHT": 3,
@@ -244,37 +244,37 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=248s (阈值 1200s)"
+        "detail": "日志 age=53s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=1138s (阈值 5400s)"
+        "detail": "日志 age=55s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=100s (阈值 10800s)"
+        "detail": "日志 age=407s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": true,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=1763s (阈值 10800s)"
+        "detail": "日志 age=1298s (阈值 10800s)"
       }
     ]
   },
   "roi": [
     {
       "source": "manual-goalreplay",
-      "attempts": 69,
+      "attempts": 72,
       "success": 2,
-      "roi": 0.029
+      "roi": 0.028
     },
     {
       "source": "unsubmitted-reclaim",
@@ -290,19 +290,19 @@
     },
     {
       "source": "auto_super_submit",
-      "attempts": 12,
+      "attempts": 14,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "fresh-combo",
-      "attempts": 10,
+      "attempts": 13,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "pending_super_draft",
-      "attempts": 15,
+      "attempts": 16,
       "success": 0,
       "roi": 0.0
     },
@@ -658,10 +658,10 @@
     "source": "daemon_manager.py --status"
   },
   "producers": {
-    "total": 51,
+    "total": 50,
     "tiers": {
       "P0": 27,
-      "P1": 17,
+      "P1": 16,
       "P2": 5,
       "QUARANTINE": 2
     },
@@ -669,7 +669,7 @@
     "pressure_info": "{'reason': 'idle', 'hits': 833, 'last_429': '2026-12-01T20:26:32'}",
     "urgency": 0.4,
     "running": 47,
-    "suspended": 4,
+    "suspended": 3,
     "cycle_sec": 300.0,
     "top": [
       {
@@ -693,6 +693,12 @@
       {
         "script": "_popup_monitor.py",
         "tier": "P0",
+        "duty": 1.0,
+        "up": true
+      },
+      {
+        "script": "recipe_multi.py",
+        "tier": "P1",
         "duty": 1.0,
         "up": true
       },
@@ -761,12 +767,6 @@
         "tier": "QUARANTINE",
         "duty": 0.02,
         "up": false
-      },
-      {
-        "script": "goal_attacker.py",
-        "tier": "P0",
-        "duty": 1.0,
-        "up": true
       }
     ]
   },
