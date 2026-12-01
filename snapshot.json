@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T23:51:17.612081+08:00",
+  "generated_at": "2026-12-02T00:52:52.607030+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -46,8 +46,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 834,
-      "last_429": "2026-12-01T23:20:08",
+      "hits": 835,
+      "last_429": "2026-12-02T00:12:54",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -55,7 +55,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×70, PROD_CORRELATION×58",
+      "今日主要拒绝原因: SELF_CORRELATION×78, PROD_CORRELATION×64",
       "低产来源已自动熔断(让出配额): auto_super_submit_super_sprint:REGULAR, ceo-struct:REGULAR, fresh-combo:REGULAR, goal_attacker:REGULAR"
     ],
     "scope_summary": {
@@ -124,17 +124,17 @@
     "achieved": false,
     "verdicts": {
       "SKIP_REALCORR": 7,
-      "SKIP_COOLDOWN": 40,
-      "REJECTED": 204,
+      "SKIP_COOLDOWN": 42,
+      "REJECTED": 214,
       "INFLIGHT": 22,
-      "SKIP_DUP": 40,
+      "SKIP_DUP": 41,
       "ERROR": 4,
       "SUCCESS": 2,
-      "DEFER_QUOTA": 9
+      "DEFER_QUOTA": 14
     },
     "top_reasons": {
-      "SELF_CORRELATION": 70,
-      "PROD_CORRELATION": 58,
+      "SELF_CORRELATION": 78,
+      "PROD_CORRELATION": 64,
       "CLUSTER_TEST": 34,
       "LOW_2Y_SHARPE": 21,
       "CONCENTRATED_WEIGHT": 3,
@@ -244,37 +244,37 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=104s (阈值 1200s)"
+        "detail": "日志 age=249s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=107s (阈值 5400s)"
+        "detail": "日志 age=250s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=332s (阈值 10800s)"
+        "detail": "日志 age=204s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": true,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=77s (阈值 10800s)"
+        "detail": "日志 age=166s (阈值 10800s)"
       }
     ]
   },
   "roi": [
     {
       "source": "manual-goalreplay",
-      "attempts": 75,
+      "attempts": 81,
       "success": 2,
-      "roi": 0.027
+      "roi": 0.025
     },
     {
       "source": "unsubmitted-reclaim",
@@ -290,25 +290,25 @@
     },
     {
       "source": "auto_super_submit",
-      "attempts": 14,
+      "attempts": 16,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "fresh-combo",
-      "attempts": 18,
+      "attempts": 23,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "pending_super_draft",
-      "attempts": 18,
+      "attempts": 20,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "ceo-struct",
-      "attempts": 14,
+      "attempts": 15,
       "success": 0,
       "roi": 0.0
     },
@@ -529,72 +529,12 @@
     }
   },
   "daemons": {
-    "total": 30,
+    "total": 23,
     "running": 23,
-    "stopped": 7,
+    "stopped": 0,
     "items": [
       {
-        "name": "submit_gateway",
-        "up": true
-      },
-      {
-        "name": "autopilot",
-        "up": true
-      },
-      {
-        "name": "alpha_lab_loop",
-        "up": false
-      },
-      {
-        "name": "decorr_feeder",
-        "up": true
-      },
-      {
-        "name": "relval_multi",
-        "up": true
-      },
-      {
-        "name": "goal_attacker",
-        "up": true
-      },
-      {
-        "name": "relval_assault",
-        "up": true
-      },
-      {
-        "name": "super_sprint",
-        "up": true
-      },
-      {
-        "name": "deepseek_miner",
-        "up": true
-      },
-      {
-        "name": "deepseek_income",
-        "up": true
-      },
-      {
-        "name": "alpha_feeder",
-        "up": false
-      },
-      {
-        "name": "osmosis_watch",
-        "up": false
-      },
-      {
-        "name": "spc_daemon",
-        "up": true
-      },
-      {
-        "name": "perpetual_watchdog",
-        "up": true
-      },
-      {
-        "name": "alphaos_orch",
-        "up": true
-      },
-      {
-        "name": "alphaos_gw",
+        "name": "agent_keeper",
         "up": true
       },
       {
@@ -602,19 +542,11 @@
         "up": true
       },
       {
-        "name": "theme_attacker",
-        "up": false
+        "name": "alphaos_gw",
+        "up": true
       },
       {
-        "name": "wall_watch",
-        "up": false
-      },
-      {
-        "name": "alpha_sage",
-        "up": false
-      },
-      {
-        "name": "goal_replay",
+        "name": "alphaos_orch",
         "up": true
       },
       {
@@ -626,6 +558,30 @@
         "up": true
       },
       {
+        "name": "decorr_feeder",
+        "up": true
+      },
+      {
+        "name": "deepseek_income",
+        "up": true
+      },
+      {
+        "name": "deepseek_miner",
+        "up": true
+      },
+      {
+        "name": "forum_hub",
+        "up": true
+      },
+      {
+        "name": "goal_attacker",
+        "up": true
+      },
+      {
+        "name": "goal_replay",
+        "up": true
+      },
+      {
         "name": "mission_control",
         "up": true
       },
@@ -634,19 +590,35 @@
         "up": true
       },
       {
-        "name": "forum_hub",
+        "name": "perpetual_watchdog",
         "up": true
       },
       {
         "name": "quant_console",
-        "up": false
-      },
-      {
-        "name": "unified_health",
         "up": true
       },
       {
-        "name": "agent_keeper",
+        "name": "relval_assault",
+        "up": true
+      },
+      {
+        "name": "relval_multi",
+        "up": true
+      },
+      {
+        "name": "spc_daemon",
+        "up": true
+      },
+      {
+        "name": "submit_gateway",
+        "up": true
+      },
+      {
+        "name": "super_sprint",
+        "up": true
+      },
+      {
+        "name": "unified_health",
         "up": true
       },
       {
@@ -655,7 +627,7 @@
       }
     ],
     "categories": {},
-    "source": "daemon_manager.py --status"
+    "source": "fallback: autonomic_status"
   },
   "producers": {
     "total": 52,
@@ -666,10 +638,10 @@
       "QUARANTINE": 2
     },
     "pressure": 0,
-    "pressure_info": "{'reason': 'idle', 'hits': 834, 'last_429': '2026-12-01T23:20:08'}",
+    "pressure_info": "{'reason': 'idle', 'hits': 835, 'last_429': '2026-12-02T00:12:54'}",
     "urgency": 0.4,
-    "running": 50,
-    "suspended": 2,
+    "running": 51,
+    "suspended": 1,
     "cycle_sec": 300.0,
     "top": [
       {
@@ -691,14 +663,14 @@
         "up": true
       },
       {
-        "script": "_popup_monitor.py",
-        "tier": "P0",
+        "script": "recipe_multi.py",
+        "tier": "P1",
         "duty": 1.0,
         "up": true
       },
       {
-        "script": "recipe_multi.py",
-        "tier": "P1",
+        "script": "_popup_monitor.py",
+        "tier": "P0",
         "duty": 1.0,
         "up": true
       },
@@ -722,12 +694,6 @@
       },
       {
         "script": "forum_hub.py",
-        "tier": "P1",
-        "duty": 1.0,
-        "up": true
-      },
-      {
-        "script": "main.py",
         "tier": "P1",
         "duty": 1.0,
         "up": true
@@ -767,23 +733,29 @@
         "tier": "P0",
         "duty": 1.0,
         "up": true
+      },
+      {
+        "script": "autonomic_daemon.py",
+        "tier": "P0",
+        "duty": 1.0,
+        "up": true
       }
     ]
   },
   "evolution": {
-    "rounds_total": 41,
-    "last_ts": "2026-12-01T12:30:13+00:00",
-    "duration_s": 10.0,
+    "rounds_total": 39,
+    "last_ts": "2026-12-01T16:10:05+00:00",
+    "duration_s": 3.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
     "backlog": 300,
     "arena": {
-      "a": "risk_agent",
-      "b": "openclaw_researcher",
+      "a": "novelty_agent",
+      "b": "risk_agent",
       "winner": "risk_agent",
-      "score_a": 0.55,
-      "score_b": 0.613
+      "score_a": 0.395,
+      "score_b": 0.436
     },
     "reflect_lines": 11
   },
