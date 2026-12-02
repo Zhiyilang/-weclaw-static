@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T11:48:29.714886+08:00",
+  "generated_at": "2026-12-02T12:49:20.596250+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -130,7 +130,7 @@
       "SKIP_DUP": 51,
       "ERROR": 4,
       "SUCCESS": 2,
-      "DEFER_QUOTA": 60
+      "DEFER_QUOTA": 64
     },
     "top_reasons": {
       "SELF_CORRELATION": 95,
@@ -240,7 +240,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程"
+        "detail": "进程 ,39512"
       },
       {
         "name": "autonomic_daemon",
@@ -254,35 +254,35 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=76s (阈值 1200s)"
+        "detail": "日志 age=173s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": false,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=5776s (阈值 5400s)"
+        "detail": "日志 age=9473s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=29708s (阈值 10800s)"
+        "detail": "日志 age=33405s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=32151s (阈值 10800s)"
+        "detail": "日志 age=35848s (阈值 10800s)"
       }
     ]
   },
   "roi": [
     {
       "source": "manual-goalreplay",
-      "attempts": 115,
+      "attempts": 116,
       "success": 2,
       "roi": 0.017
     },
@@ -324,7 +324,7 @@
     },
     {
       "source": "ceo-pre",
-      "attempts": 1,
+      "attempts": 6,
       "success": 0,
       "roi": 0.0
     },
@@ -540,8 +540,8 @@
   },
   "daemons": {
     "total": 30,
-    "running": 23,
-    "stopped": 7,
+    "running": 22,
+    "stopped": 8,
     "items": [
       {
         "name": "submit_gateway",
@@ -561,7 +561,7 @@
       },
       {
         "name": "relval_multi",
-        "up": true
+        "up": false
       },
       {
         "name": "goal_attacker",
@@ -668,17 +668,17 @@
     "source": "daemon_manager.py --status"
   },
   "producers": {
-    "total": 46,
+    "total": 48,
     "tiers": {
       "P0": 27,
-      "P1": 12,
-      "P2": 6,
+      "P1": 15,
+      "P2": 5,
       "QUARANTINE": 1
     },
     "pressure": 0,
     "pressure_info": "{'reason': 'idle', 'hits': 835, 'last_429': '2026-12-02T00:12:54'}",
     "urgency": 0.0,
-    "running": 44,
+    "running": 46,
     "suspended": 2,
     "cycle_sec": 300.0,
     "top": [
@@ -725,6 +725,12 @@
         "up": true
       },
       {
+        "script": "w3_newblood_consumer.py",
+        "tier": "P2",
+        "duty": 0.7,
+        "up": true
+      },
+      {
         "script": "daily_goal_guard.py",
         "tier": "P0",
         "duty": 1.0,
@@ -755,26 +761,20 @@
         "up": true
       },
       {
+        "script": "theme_auto_enqueue.py",
+        "tier": "P2",
+        "duty": 0.7,
+        "up": false
+      },
+      {
+        "script": "relval_multialpha.py",
+        "tier": "P2",
+        "duty": 0.7,
+        "up": false
+      },
+      {
         "script": "ops_server.py",
         "tier": "P1",
-        "duty": 1.0,
-        "up": true
-      },
-      {
-        "script": "_superalpha_sprint.py",
-        "tier": "P0",
-        "duty": 1.0,
-        "up": true
-      },
-      {
-        "script": "autonomic_daemon.py",
-        "tier": "P0",
-        "duty": 1.0,
-        "up": true
-      },
-      {
-        "script": "diversity_scheduler.py",
-        "tier": "P0",
         "duty": 1.0,
         "up": true
       }
