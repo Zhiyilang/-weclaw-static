@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T15:52:06.452303+08:00",
+  "generated_at": "2026-12-02T16:53:03.951976+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -55,7 +55,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×28, PROD_CORRELATION×21",
+      "今日主要拒绝原因: SELF_CORRELATION×32, PROD_CORRELATION×21",
       "低产来源已自动熔断(让出配额): manual-goalreplay:REGULAR"
     ],
     "scope_summary": {
@@ -123,17 +123,17 @@
     },
     "achieved": false,
     "verdicts": {
-      "REJECTED": 44,
-      "SKIP_COOLDOWN": 35,
+      "REJECTED": 52,
+      "SKIP_COOLDOWN": 38,
       "SKIP_DUP": 15,
       "INFLIGHT": 8,
       "SUCCESS": 4,
-      "DEFER_QUOTA": 4
+      "DEFER_QUOTA": 53
     },
     "top_reasons": {
-      "SELF_CORRELATION": 28,
+      "SELF_CORRELATION": 32,
       "PROD_CORRELATION": 21,
-      "CLUSTER_TEST": 8,
+      "CLUSTER_TEST": 10,
       "LOW_2Y_SHARPE": 4
     },
     "recent_successes": [
@@ -245,37 +245,37 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=30s (阈值 1200s)"
+        "detail": "日志 age=76s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=322s (阈值 5400s)"
+        "detail": "日志 age=80s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=173s (阈值 10800s)"
+        "detail": "日志 age=1380s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": true,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=785s (阈值 10800s)"
+        "detail": "日志 age=4460s (阈值 10800s)"
       }
     ]
   },
   "roi": [
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 25,
+      "attempts": 38,
       "success": 4,
-      "roi": 0.16
+      "roi": 0.105
     },
     {
       "source": "unsubmitted-super-reclaim",
@@ -291,13 +291,13 @@
     },
     {
       "source": "manual-recipe-multi",
-      "attempts": 3,
+      "attempts": 6,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "pending_super_draft",
-      "attempts": 5,
+      "attempts": 8,
       "success": 0,
       "roi": 0.0
     },
@@ -315,7 +315,7 @@
     },
     {
       "source": "auto_super_submit",
-      "attempts": 5,
+      "attempts": 7,
       "success": 0,
       "roi": 0.0
     },
@@ -531,8 +531,8 @@
   },
   "daemons": {
     "total": 30,
-    "running": 22,
-    "stopped": 8,
+    "running": 20,
+    "stopped": 10,
     "items": [
       {
         "name": "submit_gateway",
@@ -540,7 +540,7 @@
       },
       {
         "name": "autopilot",
-        "up": false
+        "up": true
       },
       {
         "name": "alpha_lab_loop",
@@ -552,7 +552,7 @@
       },
       {
         "name": "relval_multi",
-        "up": true
+        "up": false
       },
       {
         "name": "goal_attacker",
@@ -568,7 +568,7 @@
       },
       {
         "name": "deepseek_miner",
-        "up": true
+        "up": false
       },
       {
         "name": "deepseek_income",
@@ -652,25 +652,25 @@
       },
       {
         "name": "w3_newblood",
-        "up": true
+        "up": false
       }
     ],
     "categories": {},
     "source": "daemon_manager.py --status"
   },
   "producers": {
-    "total": 51,
+    "total": 49,
     "tiers": {
       "P0": 27,
-      "P1": 17,
-      "P2": 6,
+      "P1": 16,
+      "P2": 5,
       "QUARANTINE": 1
     },
     "pressure": 0,
     "pressure_info": "{'reason': 'idle', 'hits': 842, 'last_429': '2026-12-02T13:53:13'}",
     "urgency": 0.2,
-    "running": 48,
-    "suspended": 3,
+    "running": 47,
+    "suspended": 2,
     "cycle_sec": 300.0,
     "top": [
       {
@@ -688,6 +688,12 @@
       {
         "script": "goal_replay.py",
         "tier": "P0",
+        "duty": 1.0,
+        "up": true
+      },
+      {
+        "script": "main.py",
+        "tier": "P1",
         "duty": 1.0,
         "up": true
       },
@@ -722,6 +728,12 @@
         "up": true
       },
       {
+        "script": "auto_super_factory.py",
+        "tier": "P1",
+        "duty": 1.0,
+        "up": true
+      },
+      {
         "script": "daily_goal_guard.py",
         "tier": "P0",
         "duty": 1.0,
@@ -746,26 +758,14 @@
         "up": true
       },
       {
-        "script": "submit_gateway.py",
-        "tier": "P0",
-        "duty": 1.0,
-        "up": true
-      },
-      {
         "script": "ops_server.py",
         "tier": "P1",
         "duty": 1.0,
         "up": true
       },
       {
-        "script": "_superalpha_sprint.py",
-        "tier": "P0",
-        "duty": 1.0,
-        "up": true
-      },
-      {
-        "script": "autonomic_daemon.py",
-        "tier": "P0",
+        "script": "main.py",
+        "tier": "P1",
         "duty": 1.0,
         "up": true
       }
