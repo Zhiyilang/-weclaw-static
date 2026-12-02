@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T20:43:05.600711+08:00",
+  "generated_at": "2026-12-02T21:45:43.182887+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,7 +16,7 @@
   ],
   "elite_total": 27,
   "system": {
-    "daemons_total": 23,
+    "daemons_total": 26,
     "daemons_alive": 23,
     "daemon_names": [
       "agent_keeper",
@@ -56,7 +56,7 @@
     },
     "risk_signals": [
       "今日主要拒绝原因: SELF_CORRELATION×53, PROD_CORRELATION×21",
-      "低产来源已自动熔断(让出配额): manual-goalreplay:REGULAR"
+      "低产来源已自动熔断(让出配额): goal_attacker:REGULAR, manual-goalreplay:REGULAR"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -124,11 +124,11 @@
     "achieved": true,
     "verdicts": {
       "REJECTED": 81,
-      "SKIP_COOLDOWN": 46,
+      "SKIP_COOLDOWN": 47,
       "SKIP_DUP": 15,
       "INFLIGHT": 8,
       "SUCCESS": 5,
-      "DEFER_QUOTA": 71,
+      "DEFER_QUOTA": 73,
       "SKIP_REALCORR": 2
     },
     "top_reasons": {
@@ -237,7 +237,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程"
+        "detail": "进程 ,45352"
       },
       {
         "name": "autonomic_daemon",
@@ -251,28 +251,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=100s (阈值 1200s)"
+        "detail": "日志 age=43s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": false,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=7301s (阈值 5400s)"
+        "detail": "日志 age=11389s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=15175s (阈值 10800s)"
+        "detail": "日志 age=19263s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=18255s (阈值 10800s)"
+        "detail": "日志 age=22343s (阈值 10800s)"
       }
     ]
   },
@@ -667,23 +667,23 @@
   "producers": {
     "total": 48,
     "tiers": {
-      "P0": 28,
-      "P1": 13,
+      "P0": 26,
+      "P1": 15,
       "P2": 6,
       "QUARANTINE": 1
     },
     "pressure": 0,
     "pressure_info": "{'reason': 'idle', 'hits': 842, 'last_429': '2026-12-02T13:53:13'}",
     "urgency": 0.0,
-    "running": 46,
-    "suspended": 2,
+    "running": 44,
+    "suspended": 4,
     "cycle_sec": 300.0,
     "top": [
       {
         "script": "theme_auto_enqueue.py",
         "tier": "P2",
         "duty": 0.7,
-        "up": false
+        "up": true
       },
       {
         "script": "dashboard_v3.py",
@@ -712,12 +712,6 @@
       {
         "script": "autonomous_orchestrator_",
         "tier": "P0",
-        "duty": 1.0,
-        "up": true
-      },
-      {
-        "script": "daily_must_pass.py",
-        "tier": "P1",
         "duty": 1.0,
         "up": true
       },
@@ -771,6 +765,12 @@
       },
       {
         "script": "autonomic_daemon.py",
+        "tier": "P0",
+        "duty": 1.0,
+        "up": true
+      },
+      {
+        "script": "diversity_scheduler.py",
         "tier": "P0",
         "duty": 1.0,
         "up": true
