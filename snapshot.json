@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T11:46:46.126536+08:00",
+  "generated_at": "2026-12-03T12:47:14.632429+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -124,11 +124,11 @@
     "achieved": true,
     "verdicts": {
       "REJECTED": 81,
-      "SKIP_COOLDOWN": 47,
+      "SKIP_COOLDOWN": 48,
       "SKIP_DUP": 15,
       "INFLIGHT": 8,
       "SUCCESS": 5,
-      "DEFER_QUOTA": 73,
+      "DEFER_QUOTA": 75,
       "SKIP_REALCORR": 2
     },
     "top_reasons": {
@@ -251,28 +251,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=110s (阈值 1200s)"
+        "detail": "日志 age=147s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": false,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=61309s (阈值 5400s)"
+        "detail": "日志 age=64946s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=69183s (阈值 10800s)"
+        "detail": "日志 age=72820s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=72263s (阈值 10800s)"
+        "detail": "日志 age=75901s (阈值 10800s)"
       }
     ]
   },
@@ -321,7 +321,7 @@
     },
     {
       "source": "ceo-pre",
-      "attempts": 1,
+      "attempts": 6,
       "success": 0,
       "roi": 0.0
     },
@@ -537,8 +537,8 @@
   },
   "daemons": {
     "total": 30,
-    "running": 23,
-    "stopped": 7,
+    "running": 20,
+    "stopped": 10,
     "items": [
       {
         "name": "submit_gateway",
@@ -546,7 +546,7 @@
       },
       {
         "name": "autopilot",
-        "up": true
+        "up": false
       },
       {
         "name": "alpha_lab_loop",
@@ -558,7 +558,7 @@
       },
       {
         "name": "relval_multi",
-        "up": true
+        "up": false
       },
       {
         "name": "goal_attacker",
@@ -574,7 +574,7 @@
       },
       {
         "name": "deepseek_miner",
-        "up": true
+        "up": false
       },
       {
         "name": "deepseek_income",
@@ -665,18 +665,18 @@
     "source": "daemon_manager.py --status"
   },
   "producers": {
-    "total": 45,
+    "total": 46,
     "tiers": {
-      "P0": 26,
-      "P1": 13,
-      "P2": 6,
+      "P0": 27,
+      "P1": 14,
+      "P2": 5,
       "QUARANTINE": 0
     },
     "pressure": 0,
     "pressure_info": "{'reason': 'idle', 'hits': 842, 'last_429': '2026-12-02T13:53:13'}",
     "urgency": 0.0,
     "running": 45,
-    "suspended": 0,
+    "suspended": 1,
     "cycle_sec": 300.0,
     "top": [
       {
