@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T20:52:28.669865+08:00",
+  "generated_at": "2026-12-03T21:52:56.078098+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,7 +16,7 @@
   ],
   "elite_total": 27,
   "system": {
-    "daemons_total": 23,
+    "daemons_total": 24,
     "daemons_alive": 23,
     "daemon_names": [
       "agent_keeper",
@@ -46,8 +46,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 859,
-      "last_429": "2026-12-03T20:49:01",
+      "hits": 862,
+      "last_429": "2026-12-03T21:43:09",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -123,20 +123,20 @@
     },
     "achieved": false,
     "verdicts": {
-      "REJECTED": 171,
-      "SKIP_COOLDOWN": 7,
-      "SKIP_DUP": 62,
+      "REJECTED": 172,
+      "SKIP_COOLDOWN": 10,
+      "SKIP_DUP": 64,
       "INFLIGHT": 13,
       "SKIP_REALCORR": 1,
       "SUCCESS": 3,
-      "DEFER_QUOTA": 23,
+      "DEFER_QUOTA": 35,
       "ERROR": 1
     },
     "top_reasons": {
       "SELF_CORRELATION": 81,
       "CLUSTER_TEST": 63,
       "PROD_CORRELATION": 54,
-      "LOW_2Y_SHARPE": 23,
+      "LOW_2Y_SHARPE": 24,
       "LOW_SUB_UNIVERSE_SHARPE": 2,
       "CONCENTRATED_WEIGHT": 1,
       "LOW_INVESTABILITY_CONSTRAINED_SHARPE": 1
@@ -245,28 +245,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=266s (阈值 1200s)"
+        "detail": "日志 age=291s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=267s (阈值 5400s)"
+        "detail": "日志 age=292s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=237s (阈值 10800s)"
+        "detail": "日志 age=186s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": true,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=303s (阈值 10800s)"
+        "detail": "日志 age=541s (阈值 10800s)"
       }
     ]
   },
@@ -279,9 +279,9 @@
     },
     {
       "source": "manual-goalreplay",
-      "attempts": 47,
+      "attempts": 58,
       "success": 2,
-      "roi": 0.043
+      "roi": 0.034
     },
     {
       "source": "pending_super_draft",
@@ -309,7 +309,7 @@
     },
     {
       "source": "fresh-combo",
-      "attempts": 5,
+      "attempts": 6,
       "success": 0,
       "roi": 0.0
     },
@@ -321,7 +321,7 @@
     },
     {
       "source": "ceo-struct",
-      "attempts": 19,
+      "attempts": 20,
       "success": 0,
       "roi": 0.0
     },
@@ -659,18 +659,18 @@
     "source": "daemon_manager.py --status"
   },
   "producers": {
-    "total": 53,
+    "total": 51,
     "tiers": {
-      "P0": 29,
+      "P0": 28,
       "P1": 18,
-      "P2": 6,
+      "P2": 5,
       "QUARANTINE": 0
     },
     "pressure": 1,
-    "pressure_info": "{'reason': '429 in last 10min', 'age': 207.3, 'hits': 859, 'last_429': '2026-12-",
+    "pressure_info": "{'reason': '429 in last 10min', 'age': 570.0, 'hits': 862, 'last_429': '2026-12-",
     "urgency": 0.4,
-    "running": 47,
-    "suspended": 6,
+    "running": 46,
+    "suspended": 5,
     "cycle_sec": 300.0,
     "top": [
       {
@@ -722,12 +722,6 @@
         "up": true
       },
       {
-        "script": "refresh.py",
-        "tier": "P1",
-        "duty": 1.0,
-        "up": true
-      },
-      {
         "script": "goal_autonomy_verify.py",
         "tier": "P1",
         "duty": 1.0,
@@ -752,12 +746,6 @@
         "up": true
       },
       {
-        "script": "osmosis_allocator.py",
-        "tier": "P0",
-        "duty": 1.0,
-        "up": true
-      },
-      {
         "script": "_popup_monitor.py",
         "tier": "P0",
         "duty": 1.0,
@@ -766,6 +754,18 @@
       {
         "script": "daily_must_pass.py",
         "tier": "P1",
+        "duty": 1.0,
+        "up": true
+      },
+      {
+        "script": "_superalpha_sprint.py",
+        "tier": "P0",
+        "duty": 1.0,
+        "up": true
+      },
+      {
+        "script": "night_catchup.py",
+        "tier": "P0",
         "duty": 1.0,
         "up": true
       }
