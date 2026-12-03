@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T13:48:16.555757+08:00",
+  "generated_at": "2026-12-03T14:48:39.283399+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -46,8 +46,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 844,
-      "last_429": "2026-12-03T13:40:05",
+      "hits": 845,
+      "last_429": "2026-12-03T14:15:43",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -55,7 +55,8 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×11, PROD_CORRELATION×9"
+      "今日主要拒绝原因: SELF_CORRELATION×17, PROD_CORRELATION×15",
+      "低产来源已自动熔断(让出配额): ceo-fullthrottle:REGULAR"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -111,9 +112,9 @@
   "daily_goal": {
     "day": "2026-12-03",
     "reg": {
-      "done": 0,
+      "done": 1,
       "target": 4,
-      "gap": 4
+      "gap": 3
     },
     "super": {
       "done": 0,
@@ -122,18 +123,18 @@
     },
     "achieved": false,
     "verdicts": {
-      "REJECTED": 14,
+      "REJECTED": 28,
       "SKIP_COOLDOWN": 4,
-      "SKIP_DUP": 10,
-      "INFLIGHT": 2,
+      "SKIP_DUP": 15,
+      "INFLIGHT": 5,
       "SKIP_REALCORR": 1,
       "SUCCESS": 1
     },
     "top_reasons": {
-      "SELF_CORRELATION": 11,
-      "PROD_CORRELATION": 9,
-      "CLUSTER_TEST": 5,
-      "LOW_2Y_SHARPE": 4
+      "SELF_CORRELATION": 17,
+      "PROD_CORRELATION": 15,
+      "CLUSTER_TEST": 13,
+      "LOW_2Y_SHARPE": 7
     },
     "recent_successes": [
       {
@@ -229,37 +230,37 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=3s (阈值 1200s)"
+        "detail": "日志 age=92s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=4s (阈值 5400s)"
+        "detail": "日志 age=92s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=249s (阈值 10800s)"
+        "detail": "日志 age=172s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": true,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=346s (阈值 10800s)"
+        "detail": "日志 age=553s (阈值 10800s)"
       }
     ]
   },
   "roi": [
     {
       "source": "manual-goalreplay",
-      "attempts": 6,
+      "attempts": 9,
       "success": 1,
-      "roi": 0.167
+      "roi": 0.111
     },
     {
       "source": "pending_super_draft",
@@ -275,13 +276,13 @@
     },
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 5,
+      "attempts": 8,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "manual-recipe-multi",
-      "attempts": 2,
+      "attempts": 6,
       "success": 0,
       "roi": 0.0
     },
@@ -293,7 +294,25 @@
     },
     {
       "source": "unsubmitted-super-reclaim",
-      "attempts": 1,
+      "attempts": 3,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "ceo-struct",
+      "attempts": 4,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "ceo-fullthrottle",
+      "attempts": 10,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "super_factory_usa",
+      "attempts": 3,
       "success": 0,
       "roi": 0.0
     }
@@ -627,16 +646,16 @@
   "producers": {
     "total": 52,
     "tiers": {
-      "P0": 27,
+      "P0": 28,
       "P1": 19,
-      "P2": 6,
+      "P2": 5,
       "QUARANTINE": 0
     },
-    "pressure": 1,
-    "pressure_info": "{'reason': '429 in last 10min', 'age': 479.6, 'hits': 844, 'last_429': '2026-12-",
+    "pressure": 0,
+    "pressure_info": "{'reason': 'idle', 'hits': 845, 'last_429': '2026-12-03T14:15:43'}",
     "urgency": 0.8,
-    "running": 47,
-    "suspended": 5,
+    "running": 48,
+    "suspended": 4,
     "cycle_sec": 300.0,
     "top": [
       {
@@ -682,13 +701,25 @@
         "up": true
       },
       {
-        "script": "w3_newblood_consumer.py",
-        "tier": "P2",
-        "duty": 0.297,
+        "script": "super_factory_daily.py",
+        "tier": "P1",
+        "duty": 1.0,
+        "up": true
+      },
+      {
+        "script": "submit_pending_super.py",
+        "tier": "P1",
+        "duty": 1.0,
         "up": true
       },
       {
         "script": "legacy_site_publisher.py",
+        "tier": "P1",
+        "duty": 1.0,
+        "up": true
+      },
+      {
+        "script": "recipe_multi.py",
         "tier": "P1",
         "duty": 1.0,
         "up": true
@@ -719,18 +750,6 @@
       },
       {
         "script": "_popup_monitor.py",
-        "tier": "P0",
-        "duty": 1.0,
-        "up": true
-      },
-      {
-        "script": "daily_must_pass.py",
-        "tier": "P1",
-        "duty": 1.0,
-        "up": true
-      },
-      {
-        "script": "_superalpha_sprint.py",
         "tier": "P0",
         "duty": 1.0,
         "up": true
