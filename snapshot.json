@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T00:55:10.493444+08:00",
+  "generated_at": "2026-12-04T01:55:51.555983+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -46,8 +46,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 872,
-      "last_429": "2026-12-04T00:51:31",
+      "hits": 875,
+      "last_429": "2026-12-04T01:41:02",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -55,8 +55,8 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×92, CLUSTER_TEST×66",
-      "低产来源已自动熔断(让出配额): ceo-fullthrottle:REGULAR, ceo-struct:REGULAR, goal_attacker:REGULAR, manual-recipe-multi:REGULAR"
+      "今日主要拒绝原因: SELF_CORRELATION×94, PROD_CORRELATION×67",
+      "低产来源已自动熔断(让出配额): ceo-fullthrottle:REGULAR, ceo-struct:REGULAR, fresh-combo:REGULAR, goal_attacker:REGULAR"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -123,45 +123,45 @@
     },
     "achieved": false,
     "verdicts": {
-      "REJECTED": 196,
+      "REJECTED": 207,
       "SKIP_COOLDOWN": 13,
-      "SKIP_DUP": 89,
+      "SKIP_DUP": 91,
       "INFLIGHT": 13,
-      "SKIP_REALCORR": 4,
+      "SKIP_REALCORR": 5,
       "SUCCESS": 4,
       "DEFER_QUOTA": 57,
       "ERROR": 1,
       "SKIP_DROP": 2
     },
     "top_reasons": {
-      "SELF_CORRELATION": 92,
+      "SELF_CORRELATION": 94,
+      "PROD_CORRELATION": 67,
       "CLUSTER_TEST": 66,
-      "PROD_CORRELATION": 65,
-      "LOW_2Y_SHARPE": 29,
+      "LOW_2Y_SHARPE": 32,
       "CONCENTRATED_WEIGHT": 2,
       "LOW_SUB_UNIVERSE_SHARPE": 2,
       "LOW_INVESTABILITY_CONSTRAINED_SHARPE": 1
     },
     "recent_successes": [
       {
-        "alpha": "QPWA7***",
-        "sharpe": 3.5,
-        "source": "quota-fix-requeue"
+        "alpha": "MPgel***",
+        "sharpe": null,
+        "source": "manual-goalreplay-fr"
       },
       {
         "alpha": "zqAEX***",
-        "sharpe": 2.01,
+        "sharpe": null,
         "source": "ortho-breaker"
       },
       {
         "alpha": "np6XK***",
-        "sharpe": 2.71,
+        "sharpe": null,
         "source": "manual-goalreplay-fr"
       },
       {
-        "alpha": "MPgel***",
-        "sharpe": 3.19,
-        "source": "manual-goalreplay-fr"
+        "alpha": "QPWA7***",
+        "sharpe": null,
+        "source": "quota-fix-requeue"
       }
     ]
   },
@@ -251,28 +251,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=112s (阈值 1200s)"
+        "detail": "日志 age=130s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=404s (阈值 5400s)"
+        "detail": "日志 age=435s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=193s (阈值 10800s)"
+        "detail": "日志 age=618s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": true,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=571s (阈值 10800s)"
+        "detail": "日志 age=81s (阈值 10800s)"
       }
     ]
   },
@@ -291,9 +291,9 @@
     },
     {
       "source": "manual-goalreplay",
-      "attempts": 75,
+      "attempts": 80,
       "success": 2,
-      "roi": 0.027
+      "roi": 0.025
     },
     {
       "source": "pending_super_draft",
@@ -321,7 +321,7 @@
     },
     {
       "source": "fresh-combo",
-      "attempts": 9,
+      "attempts": 10,
       "success": 0,
       "roi": 0.0
     },
@@ -333,7 +333,7 @@
     },
     {
       "source": "ceo-struct",
-      "attempts": 23,
+      "attempts": 24,
       "success": 0,
       "roi": 0.0
     }
@@ -665,17 +665,17 @@
     "source": "daemon_manager.py --status"
   },
   "producers": {
-    "total": 55,
+    "total": 54,
     "tiers": {
       "P0": 28,
-      "P1": 22,
+      "P1": 21,
       "P2": 5,
       "QUARANTINE": 0
     },
-    "pressure": 1,
-    "pressure_info": "{'reason': '429 in last 10min', 'age': 204.4, 'hits': 872, 'last_429': '2026-12-",
+    "pressure": 0,
+    "pressure_info": "{'reason': 'idle', 'hits': 875, 'last_429': '2026-12-04T01:41:02'}",
     "urgency": 0.2,
-    "running": 55,
+    "running": 54,
     "suspended": 0,
     "cycle_sec": 300.0,
     "top": [
@@ -694,6 +694,12 @@
       {
         "script": "daily_mission_control.py",
         "tier": "P0",
+        "duty": 1.0,
+        "up": true
+      },
+      {
+        "script": "winner_struct_v2.py",
+        "tier": "P1",
         "duty": 1.0,
         "up": true
       },
@@ -764,14 +770,8 @@
         "up": true
       },
       {
-        "script": "_superalpha_sprint.py",
-        "tier": "P0",
-        "duty": 1.0,
-        "up": true
-      },
-      {
-        "script": "night_catchup.py",
-        "tier": "P0",
+        "script": "main.py",
+        "tier": "P1",
         "duty": 1.0,
         "up": true
       }
