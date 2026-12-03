@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T21:52:56.078098+08:00",
+  "generated_at": "2026-12-03T22:53:26.820942+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,7 +16,7 @@
   ],
   "elite_total": 27,
   "system": {
-    "daemons_total": 24,
+    "daemons_total": 23,
     "daemons_alive": 23,
     "daemon_names": [
       "agent_keeper",
@@ -46,8 +46,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 862,
-      "last_429": "2026-12-03T21:43:09",
+      "hits": 865,
+      "last_429": "2026-12-03T22:40:13",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -123,20 +123,20 @@
     },
     "achieved": false,
     "verdicts": {
-      "REJECTED": 172,
-      "SKIP_COOLDOWN": 10,
+      "REJECTED": 175,
+      "SKIP_COOLDOWN": 11,
       "SKIP_DUP": 64,
       "INFLIGHT": 13,
       "SKIP_REALCORR": 1,
       "SUCCESS": 3,
-      "DEFER_QUOTA": 35,
+      "DEFER_QUOTA": 47,
       "ERROR": 1
     },
     "top_reasons": {
       "SELF_CORRELATION": 81,
       "CLUSTER_TEST": 63,
       "PROD_CORRELATION": 54,
-      "LOW_2Y_SHARPE": 24,
+      "LOW_2Y_SHARPE": 25,
       "LOW_SUB_UNIVERSE_SHARPE": 2,
       "CONCENTRATED_WEIGHT": 1,
       "LOW_INVESTABILITY_CONSTRAINED_SHARPE": 1
@@ -245,28 +245,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=291s (阈值 1200s)"
+        "detail": "日志 age=25s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=292s (阈值 5400s)"
+        "detail": "日志 age=320s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=186s (阈值 10800s)"
+        "detail": "日志 age=85s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": true,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=541s (阈值 10800s)"
+        "detail": "日志 age=228s (阈值 10800s)"
       }
     ]
   },
@@ -279,9 +279,9 @@
     },
     {
       "source": "manual-goalreplay",
-      "attempts": 58,
+      "attempts": 67,
       "success": 2,
-      "roi": 0.034
+      "roi": 0.03
     },
     {
       "source": "pending_super_draft",
@@ -309,7 +309,7 @@
     },
     {
       "source": "fresh-combo",
-      "attempts": 6,
+      "attempts": 7,
       "success": 0,
       "roi": 0.0
     },
@@ -321,7 +321,7 @@
     },
     {
       "source": "ceo-struct",
-      "attempts": 20,
+      "attempts": 21,
       "success": 0,
       "roi": 0.0
     },
@@ -531,8 +531,8 @@
   },
   "daemons": {
     "total": 30,
-    "running": 19,
-    "stopped": 11,
+    "running": 20,
+    "stopped": 10,
     "items": [
       {
         "name": "submit_gateway",
@@ -568,7 +568,7 @@
       },
       {
         "name": "deepseek_miner",
-        "up": false
+        "up": true
       },
       {
         "name": "deepseek_income",
@@ -659,18 +659,18 @@
     "source": "daemon_manager.py --status"
   },
   "producers": {
-    "total": 51,
+    "total": 48,
     "tiers": {
       "P0": 28,
-      "P1": 18,
+      "P1": 15,
       "P2": 5,
       "QUARANTINE": 0
     },
-    "pressure": 1,
-    "pressure_info": "{'reason': '429 in last 10min', 'age': 570.0, 'hits': 862, 'last_429': '2026-12-",
+    "pressure": 0,
+    "pressure_info": "{'reason': 'idle', 'hits': 865, 'last_429': '2026-12-03T22:40:13'}",
     "urgency": 0.4,
-    "running": 46,
-    "suspended": 5,
+    "running": 45,
+    "suspended": 3,
     "cycle_sec": 300.0,
     "top": [
       {
