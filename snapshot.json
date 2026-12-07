@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T09:54:32.416420+08:00",
+  "generated_at": "2026-12-07T11:41:42.629547+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -124,12 +124,12 @@
     "achieved": true,
     "verdicts": {
       "REJECTED": 230,
-      "SKIP_DUP": 22,
+      "SKIP_DUP": 27,
       "SKIP_COOLDOWN": 61,
       "INFLIGHT": 3,
       "SKIP_REALCORR": 2,
       "SUCCESS": 5,
-      "DEFER_QUOTA": 1
+      "DEFER_QUOTA": 3
     },
     "top_reasons": {
       "SELF_CORRELATION": 115,
@@ -254,28 +254,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=52s (阈值 1200s)"
+        "detail": "日志 age=27s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": false,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=41134s (阈值 5400s)"
+        "detail": "日志 age=48008s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=40387s (阈值 10800s)"
+        "detail": "日志 age=47261s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=41326s (阈值 10800s)"
+        "detail": "日志 age=48200s (阈值 10800s)"
       }
     ]
   },
@@ -675,8 +675,8 @@
     "community": 0,
     "email": 0,
     "backlog": 300,
-    "backlog_a": 90,
-    "backlog_b": 210
+    "backlog_a": 91,
+    "backlog_b": 209
   },
   "selfheal": {
     "results_size": 4276615,
