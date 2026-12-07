@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T03:47:20.938676+08:00",
+  "generated_at": "2026-12-08T04:48:29.979011+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -44,8 +44,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1006,
-      "last_429": "2026-12-08T03:36:49",
+      "hits": 1008,
+      "last_429": "2026-12-08T04:15:27",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -53,7 +53,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: PROD_CORRELATION×130, SELF_CORRELATION×127",
+      "今日主要拒绝原因: PROD_CORRELATION×133, SELF_CORRELATION×130",
       "低产来源已自动熔断(让出配额): ceo-struct:REGULAR, decorr_seed:REGULAR, fresh-combo:REGULAR, goal_attacker:REGULAR"
     ],
     "scope_summary": {
@@ -121,17 +121,17 @@
     },
     "achieved": false,
     "verdicts": {
-      "REJECTED": 238,
-      "SKIP_DUP": 14,
-      "SKIP_COOLDOWN": 61,
+      "REJECTED": 242,
+      "SKIP_DUP": 15,
+      "SKIP_COOLDOWN": 62,
       "INFLIGHT": 6,
       "SUCCESS": 4,
       "DEFER_QUOTA": 3,
-      "SKIP_REALCORR": 6
+      "SKIP_REALCORR": 11
     },
     "top_reasons": {
-      "PROD_CORRELATION": 130,
-      "SELF_CORRELATION": 127,
+      "PROD_CORRELATION": 133,
+      "SELF_CORRELATION": 130,
       "CLUSTER_TEST": 48,
       "LOW_2Y_SHARPE": 44,
       "LOW_SUB_UNIVERSE_SHARPE": 9,
@@ -232,7 +232,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程"
+        "detail": "进程 ,56084"
       },
       {
         "name": "autonomic_daemon",
@@ -246,28 +246,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=166s (阈值 1200s)"
+        "detail": "日志 age=31s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=452s (阈值 5400s)"
+        "detail": "日志 age=599s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=152s (阈值 10800s)"
+        "detail": "日志 age=411s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": true,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=156s (阈值 10800s)"
+        "detail": "日志 age=85s (阈值 10800s)"
       }
     ]
   },
@@ -280,7 +280,7 @@
     },
     {
       "source": "manual-goalreplay",
-      "attempts": 132,
+      "attempts": 133,
       "success": 3,
       "roi": 0.023
     },
@@ -310,7 +310,7 @@
     },
     {
       "source": "fresh-combo",
-      "attempts": 12,
+      "attempts": 15,
       "success": 0,
       "roi": 0.0
     },
@@ -643,19 +643,19 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 39,
-    "last_ts": "2026-12-07T18:10:05+00:00",
-    "duration_s": 2.0,
+    "rounds_total": 40,
+    "last_ts": "2026-12-07T20:10:07+00:00",
+    "duration_s": 3.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
     "backlog": 300,
     "arena": {
-      "a": "openclaw_researcher",
-      "b": "risk_agent",
-      "winner": "openclaw_researcher",
-      "score_a": 0.402,
-      "score_b": 0.502
+      "a": "risk_agent",
+      "b": "codex_optimizer",
+      "winner": "codex_optimizer",
+      "score_a": 0.573,
+      "score_b": 0.421
     },
     "reflect_lines": 11
   },
