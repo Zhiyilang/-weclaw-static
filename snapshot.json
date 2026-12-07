@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T01:45:21.233504+08:00",
+  "generated_at": "2026-12-07T08:53:08.235114+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -125,7 +125,7 @@
     "verdicts": {
       "REJECTED": 230,
       "SKIP_DUP": 22,
-      "SKIP_COOLDOWN": 60,
+      "SKIP_COOLDOWN": 61,
       "INFLIGHT": 3,
       "SKIP_REALCORR": 2,
       "SUCCESS": 5,
@@ -254,28 +254,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=137s (阈值 1200s)"
+        "detail": "日志 age=182s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": false,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=12118s (阈值 5400s)"
+        "detail": "日志 age=37962s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=11371s (阈值 10800s)"
+        "detail": "日志 age=37216s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=12310s (阈值 10800s)"
+        "detail": "日志 age=38155s (阈值 10800s)"
       }
     ]
   },
@@ -651,19 +651,19 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 38,
-    "last_ts": "2026-12-06T16:10:10+00:00",
-    "duration_s": 6.0,
+    "rounds_total": 42,
+    "last_ts": "2026-12-07T00:10:06+00:00",
+    "duration_s": 2.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
     "backlog": 300,
     "arena": {
-      "a": "codex_optimizer",
-      "b": "openclaw_researcher",
-      "winner": "openclaw_researcher",
-      "score_a": 0.777,
-      "score_b": 0.8
+      "a": "novelty_agent",
+      "b": "codex_optimizer",
+      "winner": "novelty_agent",
+      "score_a": 0.66,
+      "score_b": 0.414
     },
     "reflect_lines": 11
   },
