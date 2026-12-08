@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T15:54:06.027885+08:00",
+  "generated_at": "2026-12-08T16:54:23.133768+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -53,7 +53,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×15, PROD_CORRELATION×12",
+      "今日主要拒绝原因: SELF_CORRELATION×18, PROD_CORRELATION×12",
       "低产来源已自动熔断(让出配额): ceo-struct:REGULAR"
     ],
     "scope_summary": {
@@ -121,16 +121,16 @@
     },
     "achieved": false,
     "verdicts": {
-      "SKIP_REALCORR": 1,
-      "REJECTED": 42,
+      "SKIP_REALCORR": 2,
+      "REJECTED": 45,
       "INFLIGHT": 9,
       "SKIP_COOLDOWN": 22,
       "SKIP_DUP": 18,
       "SUCCESS": 4,
-      "DEFER_QUOTA": 40
+      "DEFER_QUOTA": 48
     },
     "top_reasons": {
-      "SELF_CORRELATION": 15,
+      "SELF_CORRELATION": 18,
       "PROD_CORRELATION": 12,
       "CLUSTER_TEST": 9,
       "LOW_2Y_SHARPE": 3
@@ -244,28 +244,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=238s (阈值 1200s)"
+        "detail": "日志 age=251s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=836s (阈值 5400s)"
+        "detail": "日志 age=251s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=1120s (阈值 10800s)"
+        "detail": "日志 age=4736s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": true,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=3859s (阈值 10800s)"
+        "detail": "日志 age=7475s (阈值 10800s)"
       }
     ]
   },
@@ -308,13 +308,13 @@
     },
     {
       "source": "auto_super_submit",
-      "attempts": 4,
+      "attempts": 6,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "auto_super_submit_super_s",
-      "attempts": 2,
+      "attempts": 3,
       "success": 0,
       "roi": 0.0
     },
@@ -326,7 +326,7 @@
     },
     {
       "source": "local-pnlc corr-prefilter",
-      "attempts": 3,
+      "attempts": 7,
       "success": 0,
       "roi": 0.0
     }
