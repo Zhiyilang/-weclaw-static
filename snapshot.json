@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T18:55:11.109581+08:00",
+  "generated_at": "2026-12-08T19:55:36.245989+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,7 +16,7 @@
   ],
   "elite_total": 27,
   "system": {
-    "daemons_total": 21,
+    "daemons_total": 22,
     "daemons_alive": 21,
     "daemon_names": [
       "agent_keeper",
@@ -53,7 +53,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×20, PROD_CORRELATION×12",
+      "今日主要拒绝原因: SELF_CORRELATION×24, PROD_CORRELATION×12",
       "低产来源已自动熔断(让出配额): ceo-struct:REGULAR, local-pnlc corr-prefilter:REGULAR"
     ],
     "scope_summary": {
@@ -122,15 +122,15 @@
     "achieved": false,
     "verdicts": {
       "SKIP_REALCORR": 3,
-      "REJECTED": 49,
+      "REJECTED": 54,
       "INFLIGHT": 9,
-      "SKIP_COOLDOWN": 24,
+      "SKIP_COOLDOWN": 25,
       "SKIP_DUP": 18,
       "SUCCESS": 4,
-      "DEFER_QUOTA": 55
+      "DEFER_QUOTA": 57
     },
     "top_reasons": {
-      "SELF_CORRELATION": 20,
+      "SELF_CORRELATION": 24,
       "PROD_CORRELATION": 12,
       "CLUSTER_TEST": 9,
       "LOW_2Y_SHARPE": 3
@@ -230,7 +230,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程 ,40908"
+        "detail": "进程"
       },
       {
         "name": "autonomic_daemon",
@@ -244,7 +244,7 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=25s (阈值 1200s)"
+        "detail": "日志 age=87s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
@@ -258,14 +258,14 @@
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=12008s (阈值 10800s)"
+        "detail": "日志 age=15670s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=14746s (阈值 10800s)"
+        "detail": "日志 age=18408s (阈值 10800s)"
       }
     ]
   },
@@ -296,7 +296,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 9,
+      "attempts": 11,
       "success": 0,
       "roi": 0.0
     },
@@ -686,7 +686,7 @@
     "reflect_lines": 11
   },
   "intel": {
-    "ts": "2026-12-07 11:56:36 UTC",
+    "ts": "2026-12-08 11:35:06 UTC",
     "arxiv": 50,
     "powerpool": 8,
     "powerpool_good": 0,
