@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T06:50:47.372201+08:00",
+  "generated_at": "2026-12-08T08:52:59.283042+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -44,8 +44,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1012,
-      "last_429": "2026-12-08T05:45:44",
+      "hits": 1016,
+      "last_429": "2026-12-08T08:29:05",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -53,7 +53,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: PROD_CORRELATION×145, SELF_CORRELATION×142",
+      "今日主要拒绝原因: PROD_CORRELATION×161, SELF_CORRELATION×157",
       "低产来源已自动熔断(让出配额): ceo-struct:REGULAR, decorr_seed:REGULAR, fresh-combo:REGULAR, goal_attacker:REGULAR"
     ],
     "scope_summary": {
@@ -110,34 +110,39 @@
   "daily_goal": {
     "day": "2026-12-07",
     "reg": {
-      "done": 3,
+      "done": 4,
       "target": 4,
-      "gap": 1
+      "gap": 0
     },
     "super": {
       "done": 1,
       "target": 1,
       "gap": 0
     },
-    "achieved": false,
+    "achieved": true,
     "verdicts": {
-      "REJECTED": 260,
-      "SKIP_DUP": 15,
-      "SKIP_COOLDOWN": 69,
+      "REJECTED": 280,
+      "SKIP_DUP": 18,
+      "SKIP_COOLDOWN": 72,
       "INFLIGHT": 6,
-      "SUCCESS": 4,
+      "SUCCESS": 5,
       "DEFER_QUOTA": 3,
-      "SKIP_REALCORR": 11
+      "SKIP_REALCORR": 12
     },
     "top_reasons": {
-      "PROD_CORRELATION": 145,
-      "SELF_CORRELATION": 142,
-      "CLUSTER_TEST": 52,
-      "LOW_2Y_SHARPE": 47,
+      "PROD_CORRELATION": 161,
+      "SELF_CORRELATION": 157,
+      "CLUSTER_TEST": 55,
+      "LOW_2Y_SHARPE": 49,
       "LOW_SUB_UNIVERSE_SHARPE": 9,
       "CONCENTRATED_WEIGHT": 6
     },
     "recent_successes": [
+      {
+        "alpha": "RR9YL***",
+        "sharpe": 3.72,
+        "source": "manual-goalreplay-fr"
+      },
       {
         "alpha": "omRA2***",
         "sharpe": 3.44,
@@ -246,28 +251,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=252s (阈值 1200s)"
+        "detail": "日志 age=175s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=835s (阈值 5400s)"
+        "detail": "日志 age=778s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=304s (阈值 10800s)"
+        "detail": "日志 age=36s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": true,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=26s (阈值 10800s)"
+        "detail": "日志 age=562s (阈值 10800s)"
       }
     ]
   },
@@ -280,9 +285,9 @@
     },
     {
       "source": "manual-goalreplay",
-      "attempts": 140,
-      "success": 3,
-      "roi": 0.021
+      "attempts": 146,
+      "success": 4,
+      "roi": 0.027
     },
     {
       "source": "relval_multi",
@@ -310,7 +315,7 @@
     },
     {
       "source": "fresh-combo",
-      "attempts": 22,
+      "attempts": 30,
       "success": 0,
       "roi": 0.0
     },
@@ -328,7 +333,7 @@
     },
     {
       "source": "ceo-struct",
-      "attempts": 12,
+      "attempts": 13,
       "success": 0,
       "roi": 0.0
     }
@@ -643,9 +648,9 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 41,
-    "last_ts": "2026-12-07T22:10:06+00:00",
-    "duration_s": 2.0,
+    "rounds_total": 42,
+    "last_ts": "2026-12-08T00:10:07+00:00",
+    "duration_s": 3.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
@@ -654,8 +659,8 @@
       "a": "openclaw_researcher",
       "b": "novelty_agent",
       "winner": "openclaw_researcher",
-      "score_a": 0.434,
-      "score_b": 0.628
+      "score_a": 0.351,
+      "score_b": 0.927
     },
     "reflect_lines": 11
   },
