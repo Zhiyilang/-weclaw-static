@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T05:47:52.035219+08:00",
+  "generated_at": "2026-12-11T06:48:55.041205+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -127,7 +127,7 @@
       "SKIP_COOLDOWN": 13,
       "INFLIGHT": 7,
       "SUCCESS": 4,
-      "DEFER_QUOTA": 64
+      "DEFER_QUOTA": 65
     },
     "top_reasons": {
       "SELF_CORRELATION": 21,
@@ -249,28 +249,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=12s (阈值 1200s)"
+        "detail": "日志 age=110s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": false,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=52510s (阈值 5400s)"
+        "detail": "日志 age=56206s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=50892s (阈值 10800s)"
+        "detail": "日志 age=54589s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=52490s (阈值 10800s)"
+        "detail": "日志 age=56187s (阈值 10800s)"
       }
     ]
   },
@@ -646,19 +646,19 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 45,
-    "last_ts": "2026-12-10T20:10:05+00:00",
-    "duration_s": 2.0,
+    "rounds_total": 46,
+    "last_ts": "2026-12-10T22:10:07+00:00",
+    "duration_s": 3.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
     "backlog": 300,
     "arena": {
-      "a": "codex_optimizer",
-      "b": "openclaw_researcher",
-      "winner": "openclaw_researcher",
-      "score_a": 0.311,
-      "score_b": 0.89
+      "a": "risk_agent",
+      "b": "novelty_agent",
+      "winner": "risk_agent",
+      "score_a": 0.816,
+      "score_b": 0.658
     },
     "reflect_lines": 11
   },
