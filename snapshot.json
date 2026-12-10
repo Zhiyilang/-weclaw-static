@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T14:50:08.992031+08:00",
+  "generated_at": "2026-12-10T15:50:54.078131+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -44,8 +44,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1037,
-      "last_429": "2026-12-10T13:54:58",
+      "hits": 1040,
+      "last_429": "2026-12-10T15:39:01",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -53,7 +53,8 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×12, PROD_CORRELATION×11"
+      "今日主要拒绝原因: SELF_CORRELATION×21, PROD_CORRELATION×20",
+      "低产来源已自动熔断(让出配额): ceo-struct:REGULAR"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -109,27 +110,28 @@
   "daily_goal": {
     "day": "2026-12-10",
     "reg": {
-      "done": 3,
+      "done": 4,
       "target": 4,
-      "gap": 1
+      "gap": 0
     },
     "super": {
       "done": 1,
       "target": 1,
       "gap": 0
     },
-    "achieved": false,
+    "achieved": true,
     "verdicts": {
       "SKIP_REALCORR": 2,
-      "REJECTED": 28,
-      "SKIP_DUP": 10,
-      "SKIP_COOLDOWN": 6,
-      "INFLIGHT": 6,
-      "SUCCESS": 2
+      "REJECTED": 43,
+      "SKIP_DUP": 14,
+      "SKIP_COOLDOWN": 7,
+      "INFLIGHT": 7,
+      "SUCCESS": 4,
+      "DEFER_QUOTA": 43
     },
     "top_reasons": {
-      "SELF_CORRELATION": 12,
-      "PROD_CORRELATION": 11,
+      "SELF_CORRELATION": 21,
+      "PROD_CORRELATION": 20,
       "LOW_2Y_SHARPE": 3,
       "CLUSTER_TEST": 2
     },
@@ -140,8 +142,18 @@
         "source": "manual-goalreplay-fr"
       },
       {
+        "alpha": "1YOdv***",
+        "sharpe": 3.75,
+        "source": "unsubmitted-reclaim"
+      },
+      {
         "alpha": "e7NrE***",
         "sharpe": 4.15,
+        "source": "unsubmitted-reclaim"
+      },
+      {
+        "alpha": "rK9WV***",
+        "sharpe": 3.31,
         "source": "unsubmitted-reclaim"
       },
       {
@@ -223,7 +235,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程 ,45472"
+        "detail": "进程"
       },
       {
         "name": "autonomic_daemon",
@@ -237,47 +249,47 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=236s (阈值 1200s)"
+        "detail": "日志 age=2s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=237s (阈值 5400s)"
+        "detail": "日志 age=2097s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=240s (阈值 10800s)"
+        "detail": "日志 age=480s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": true,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=156s (阈值 10800s)"
+        "detail": "日志 age=2078s (阈值 10800s)"
       }
     ]
   },
   "roi": [
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 14,
-      "success": 2,
-      "roi": 0.143
+      "attempts": 37,
+      "success": 3,
+      "roi": 0.081
     },
     {
       "source": "manual-goalreplay",
-      "attempts": 14,
+      "attempts": 16,
       "success": 1,
-      "roi": 0.071
+      "roi": 0.062
     },
     {
       "source": "manual-recipe-multi",
-      "attempts": 5,
+      "attempts": 8,
       "success": 0,
       "roi": 0.0
     },
@@ -295,7 +307,31 @@
     },
     {
       "source": "decorr_seed",
-      "attempts": 4,
+      "attempts": 5,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "ceo-struct",
+      "attempts": 11,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "goal_guard",
+      "attempts": 3,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "super_factory_usa",
+      "attempts": 7,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "auto_super_submit",
+      "attempts": 6,
       "success": 0,
       "roi": 0.0
     }
