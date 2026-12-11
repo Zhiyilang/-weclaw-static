@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T07:50:08.242079+08:00",
+  "generated_at": "2026-12-11T08:51:23.325666+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,7 +16,7 @@
   ],
   "elite_total": 27,
   "system": {
-    "daemons_total": 22,
+    "daemons_total": 23,
     "daemons_alive": 21,
     "daemon_names": [
       "agent_keeper",
@@ -235,7 +235,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程"
+        "detail": "进程 ,45612"
       },
       {
         "name": "autonomic_daemon",
@@ -249,28 +249,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=230s (阈值 1200s)"
+        "detail": "日志 age=60s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": false,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=59927s (阈值 5400s)"
+        "detail": "日志 age=63059s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=58310s (阈值 10800s)"
+        "detail": "日志 age=61442s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=59908s (阈值 10800s)"
+        "detail": "日志 age=63040s (阈值 10800s)"
       }
     ]
   },
@@ -646,19 +646,19 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 46,
-    "last_ts": "2026-12-10T22:10:07+00:00",
-    "duration_s": 3.0,
+    "rounds_total": 47,
+    "last_ts": "2026-12-11T00:10:05+00:00",
+    "duration_s": 2.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
     "backlog": 300,
     "arena": {
-      "a": "risk_agent",
-      "b": "novelty_agent",
-      "winner": "risk_agent",
-      "score_a": 0.816,
-      "score_b": 0.658
+      "a": "codex_optimizer",
+      "b": "risk_agent",
+      "winner": "codex_optimizer",
+      "score_a": 0.491,
+      "score_b": 0.918
     },
     "reflect_lines": 11
   },
