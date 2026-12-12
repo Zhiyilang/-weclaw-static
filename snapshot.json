@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T13:55:12.655085+08:00",
+  "generated_at": "2026-12-12T14:56:23.374343+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -52,7 +52,8 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: PROD_CORRELATION×15, SELF_CORRELATION×12"
+      "今日主要拒绝原因: PROD_CORRELATION×30, SELF_CORRELATION×27",
+      "低产来源已自动熔断(让出配额): unsubmitted-reclaim:REGULAR"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -119,22 +120,34 @@
     },
     "achieved": false,
     "verdicts": {
-      "REJECTED": 19,
-      "SKIP_COOLDOWN": 4,
-      "SKIP_DUP": 8,
-      "SUCCESS": 1
+      "REJECTED": 43,
+      "SKIP_COOLDOWN": 14,
+      "SKIP_DUP": 12,
+      "SUCCESS": 3,
+      "DEFER_QUOTA": 19
     },
     "top_reasons": {
-      "PROD_CORRELATION": 15,
-      "SELF_CORRELATION": 12,
-      "CLUSTER_TEST": 4,
-      "LOW_2Y_SHARPE": 2
+      "PROD_CORRELATION": 30,
+      "SELF_CORRELATION": 27,
+      "CLUSTER_TEST": 12,
+      "LOW_2Y_SHARPE": 6,
+      "LOW_SUB_UNIVERSE_SHARPE": 4
     },
     "recent_successes": [
+      {
+        "alpha": "O0RAR***",
+        "sharpe": 3.21,
+        "source": "manual-goalreplay-fr"
+      },
       {
         "alpha": "wp3ZA***",
         "sharpe": 2.12,
         "source": "local-pnlc corr-pref"
+      },
+      {
+        "alpha": "omR9R***",
+        "sharpe": 2.35,
+        "source": "auto_super_submit"
       }
     ]
   },
@@ -210,7 +223,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程"
+        "detail": "进程 ,70144"
       },
       {
         "name": "autonomic_daemon",
@@ -224,28 +237,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=137s (阈值 1200s)"
+        "detail": "日志 age=71s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=147s (阈值 5400s)"
+        "detail": "日志 age=942s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=125s (阈值 10800s)"
+        "detail": "日志 age=85s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": true,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=1841s (阈值 10800s)"
+        "detail": "日志 age=1454s (阈值 10800s)"
       }
     ]
   },
@@ -258,19 +271,19 @@
     },
     {
       "source": "auto_super_submit",
-      "attempts": 3,
+      "attempts": 5,
       "success": 1,
-      "roi": 0.333
+      "roi": 0.2
     },
     {
       "source": "manual-goalreplay",
-      "attempts": 11,
+      "attempts": 20,
       "success": 1,
-      "roi": 0.091
+      "roi": 0.05
     },
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 7,
+      "attempts": 10,
       "success": 0,
       "roi": 0.0
     },
@@ -300,7 +313,7 @@
     },
     {
       "source": "fresh-combo",
-      "attempts": 1,
+      "attempts": 3,
       "success": 0,
       "roi": 0.0
     },
