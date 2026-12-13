@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T07:15:45.631341+08:00",
+  "generated_at": "2026-12-14T07:45:54.605482+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -122,7 +122,7 @@
       "SKIP_DUP": 3,
       "SKIP_REALCORR": 49,
       "REJECTED": 17,
-      "SKIP_COOLDOWN": 8,
+      "SKIP_COOLDOWN": 9,
       "SUCCESS": 5,
       "DEFER_QUOTA": 4
     },
@@ -132,35 +132,35 @@
     },
     "recent_successes": [
       {
-        "alpha": "Jjor8***",
-        "sharpe": 1.99,
-        "source": "unsubmitted-reclaim"
-      },
-      {
-        "alpha": "vRZP1***",
-        "sharpe": 3.14,
-        "source": "unsubmitted-reclaim"
-      },
-      {
         "alpha": "88VXe***",
-        "sharpe": 3.9,
+        "sharpe": null,
         "source": "ortho-breaker"
       },
       {
+        "alpha": "vRZP1***",
+        "sharpe": null,
+        "source": "unsubmitted-reclaim"
+      },
+      {
         "alpha": "wp3oa***",
-        "sharpe": 3.25,
+        "sharpe": null,
         "source": "manual-goalreplay-fr"
       },
       {
+        "alpha": "Jjor8***",
+        "sharpe": null,
+        "source": "unsubmitted-reclaim"
+      },
+      {
         "alpha": "qMObk***",
-        "sharpe": 2.22,
+        "sharpe": null,
         "source": "ceo-final-1213"
       }
     ]
   },
   "health": {
     "total": 15,
-    "ok": 14,
+    "ok": 11,
     "items": [
       {
         "name": "submit_gateway",
@@ -244,28 +244,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=269s (阈值 1200s)"
+        "detail": "日志 age=58s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
-        "ok": true,
+        "ok": false,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=3868s (阈值 5400s)"
+        "detail": "日志 age=37258s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
-        "ok": true,
+        "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=370s (阈值 10800s)"
+        "detail": "日志 age=33759s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
-        "ok": true,
+        "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=5660s (阈值 10800s)"
+        "detail": "日志 age=39049s (阈值 10800s)"
       }
     ]
   },
@@ -524,8 +524,8 @@
   },
   "daemons": {
     "total": 30,
-    "running": 19,
-    "stopped": 11,
+    "running": 20,
+    "stopped": 10,
     "items": [
       {
         "name": "submit_gateway",
@@ -533,7 +533,7 @@
       },
       {
         "name": "autopilot",
-        "up": false
+        "up": true
       },
       {
         "name": "alpha_lab_loop",
