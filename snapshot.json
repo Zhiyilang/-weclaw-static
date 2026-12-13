@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T19:43:48.429517+08:00",
+  "generated_at": "2026-12-14T07:15:45.631341+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,8 +16,8 @@
   ],
   "elite_total": 27,
   "system": {
-    "daemons_total": 21,
-    "daemons_alive": 21,
+    "daemons_total": 20,
+    "daemons_alive": 20,
     "daemon_names": [
       "agent_keeper",
       "alphaos_dash",
@@ -37,7 +37,6 @@
       "quant_console",
       "spc_daemon",
       "submit_gateway",
-      "super_sprint",
       "unified_health",
       "w3_newblood"
     ],
@@ -52,7 +51,9 @@
       "regular": 0,
       "super": 0
     },
-    "risk_signals": [],
+    "risk_signals": [
+      "今日主要拒绝原因: PROD_CORRELATION×6, SELF_CORRELATION×5"
+    ],
     "scope_summary": {
       "GLB/MINVOL1M": {
         "total": 109,
@@ -107,23 +108,59 @@
   "daily_goal": {
     "day": "2026-12-13",
     "reg": {
-      "done": 0,
+      "done": 4,
       "target": 4,
-      "gap": 4
+      "gap": 0
     },
     "super": {
-      "done": 0,
+      "done": 1,
       "target": 1,
-      "gap": 1
+      "gap": 0
     },
-    "achieved": false,
-    "verdicts": {},
-    "top_reasons": {},
-    "recent_successes": []
+    "achieved": true,
+    "verdicts": {
+      "SKIP_DUP": 3,
+      "SKIP_REALCORR": 49,
+      "REJECTED": 17,
+      "SKIP_COOLDOWN": 8,
+      "SUCCESS": 5,
+      "DEFER_QUOTA": 4
+    },
+    "top_reasons": {
+      "PROD_CORRELATION": 6,
+      "SELF_CORRELATION": 5
+    },
+    "recent_successes": [
+      {
+        "alpha": "Jjor8***",
+        "sharpe": 1.99,
+        "source": "unsubmitted-reclaim"
+      },
+      {
+        "alpha": "vRZP1***",
+        "sharpe": 3.14,
+        "source": "unsubmitted-reclaim"
+      },
+      {
+        "alpha": "88VXe***",
+        "sharpe": 3.9,
+        "source": "ortho-breaker"
+      },
+      {
+        "alpha": "wp3oa***",
+        "sharpe": 3.25,
+        "source": "manual-goalreplay-fr"
+      },
+      {
+        "alpha": "qMObk***",
+        "sharpe": 2.22,
+        "source": "ceo-final-1213"
+      }
+    ]
   },
   "health": {
     "total": 15,
-    "ok": 15,
+    "ok": 14,
     "items": [
       {
         "name": "submit_gateway",
@@ -163,9 +200,9 @@
       {
         "name": "super_sprint",
         "tier": "L1",
-        "ok": true,
+        "ok": false,
         "desc": "SUPER 冲刺引擎",
-        "detail": "进程"
+        "detail": "进程 PID=无"
       },
       {
         "name": "daily_must_pass",
@@ -207,41 +244,83 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=162s (阈值 1200s)"
+        "detail": "日志 age=269s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=166s (阈值 5400s)"
+        "detail": "日志 age=3868s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=15s (阈值 10800s)"
+        "detail": "日志 age=370s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": true,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=112s (阈值 10800s)"
+        "detail": "日志 age=5660s (阈值 10800s)"
       }
     ]
   },
   "roi": [
     {
+      "source": "ortho-breaker",
+      "attempts": 1,
+      "success": 1,
+      "roi": 1.0
+    },
+    {
+      "source": "ceo-final",
+      "attempts": 1,
+      "success": 1,
+      "roi": 1.0
+    },
+    {
       "source": "unsubmitted-reclaim",
+      "attempts": 3,
+      "success": 2,
+      "roi": 0.667
+    },
+    {
+      "source": "manual-goalreplay",
+      "attempts": 6,
+      "success": 1,
+      "roi": 0.167
+    },
+    {
+      "source": "super_factory_usa",
+      "attempts": 4,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "window1301-reg",
+      "attempts": 4,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "ceo-struct",
+      "attempts": 2,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "goal_attacker",
       "attempts": 1,
       "success": 0,
       "roi": 0.0
     },
     {
-      "source": "super_factory_usa",
-      "attempts": 2,
+      "source": "autopilot",
+      "attempts": 1,
       "success": 0,
       "roi": 0.0
     }
@@ -445,8 +524,8 @@
   },
   "daemons": {
     "total": 30,
-    "running": 21,
-    "stopped": 9,
+    "running": 19,
+    "stopped": 11,
     "items": [
       {
         "name": "submit_gateway",
@@ -454,7 +533,7 @@
       },
       {
         "name": "autopilot",
-        "up": true
+        "up": false
       },
       {
         "name": "alpha_lab_loop",
@@ -478,7 +557,7 @@
       },
       {
         "name": "super_sprint",
-        "up": true
+        "up": false
       },
       {
         "name": "deepseek_miner",
@@ -584,25 +663,25 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 37,
-    "last_ts": "2026-12-12T12:30:09+00:00",
-    "duration_s": 7.0,
+    "rounds_total": 33,
+    "last_ts": "2026-12-13T12:30:06+00:00",
+    "duration_s": 5.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
     "backlog": 300,
     "arena": {
-      "a": "openclaw_researcher",
-      "b": "codex_optimizer",
-      "winner": "openclaw_researcher",
-      "score_a": 0.821,
-      "score_b": 0.878
+      "a": "novelty_agent",
+      "b": "risk_agent",
+      "winner": "risk_agent",
+      "score_a": 0.85,
+      "score_b": 0.536
     },
     "reflect_lines": 11
   },
   "intel": {
-    "ts": "2026-12-13 11:35:08 UTC",
-    "arxiv": 50,
+    "ts": "2026-12-13 12:00:04 UTC",
+    "arxiv": 20,
     "powerpool": 8,
     "powerpool_good": 0,
     "community": 0,
