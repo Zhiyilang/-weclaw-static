@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T16:55:04.212750+08:00",
+  "generated_at": "2026-12-14T17:55:25.576945+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -119,17 +119,17 @@
     },
     "achieved": false,
     "verdicts": {
-      "REJECTED": 97,
+      "REJECTED": 99,
       "INFLIGHT": 2,
-      "SKIP_COOLDOWN": 23,
+      "SKIP_COOLDOWN": 26,
       "SKIP_DUP": 3,
       "SUCCESS": 3,
-      "DEFER_QUOTA": 21
+      "DEFER_QUOTA": 28
     },
     "top_reasons": {
       "SELF_CORRELATION": 50,
       "PROD_CORRELATION": 44,
-      "CLUSTER_TEST": 31,
+      "CLUSTER_TEST": 33,
       "LOW_2Y_SHARPE": 4,
       "LOW_SUB_UNIVERSE_SHARPE": 3,
       "CONCENTRATED_WEIGHT": 1
@@ -243,28 +243,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=244s (阈值 1200s)"
+        "detail": "日志 age=12s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=541s (阈值 5400s)"
+        "detail": "日志 age=13s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=460s (阈值 10800s)"
+        "detail": "日志 age=2072s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=72535s (阈值 10800s)"
+        "detail": "日志 age=76208s (阈值 10800s)"
       }
     ]
   },
@@ -277,9 +277,9 @@
     },
     {
       "source": "manual-goalreplay",
-      "attempts": 48,
+      "attempts": 53,
       "success": 1,
-      "roi": 0.021
+      "roi": 0.019
     },
     {
       "source": "window1301-reg",
@@ -289,7 +289,7 @@
     },
     {
       "source": "ceo-struct",
-      "attempts": 5,
+      "attempts": 6,
       "success": 0,
       "roi": 0.0
     },
@@ -313,7 +313,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 7,
+      "attempts": 9,
       "success": 0,
       "roi": 0.0
     },
