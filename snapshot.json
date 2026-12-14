@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T18:55:52.473382+08:00",
+  "generated_at": "2026-12-14T19:56:23.410904+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -119,12 +119,12 @@
     },
     "achieved": false,
     "verdicts": {
-      "REJECTED": 102,
+      "REJECTED": 104,
       "INFLIGHT": 2,
-      "SKIP_COOLDOWN": 28,
+      "SKIP_COOLDOWN": 30,
       "SKIP_DUP": 3,
       "SUCCESS": 3,
-      "DEFER_QUOTA": 36,
+      "DEFER_QUOTA": 45,
       "SKIP_REALCORR": 1
     },
     "top_reasons": {
@@ -230,7 +230,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程"
+        "detail": "进程 ,53356"
       },
       {
         "name": "autonomic_daemon",
@@ -244,28 +244,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=77s (阈值 1200s)"
+        "detail": "日志 age=160s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=7s (阈值 5400s)"
+        "detail": "日志 age=8s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=5132s (阈值 10800s)"
+        "detail": "日志 age=8815s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=79268s (阈值 10800s)"
+        "detail": "日志 age=82952s (阈值 10800s)"
       }
     ]
   },
@@ -278,9 +278,9 @@
     },
     {
       "source": "manual-goalreplay",
-      "attempts": 58,
+      "attempts": 64,
       "success": 1,
-      "roi": 0.017
+      "roi": 0.016
     },
     {
       "source": "window1301-reg",
@@ -314,7 +314,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 11,
+      "attempts": 13,
       "success": 0,
       "roi": 0.0
     },
@@ -686,7 +686,7 @@
     "reflect_lines": 11
   },
   "intel": {
-    "ts": "2026-12-13 12:00:04 UTC",
+    "ts": "2026-12-14 11:35:06 UTC",
     "arxiv": 20,
     "powerpool": 8,
     "powerpool_good": 0,
