@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T19:56:23.410904+08:00",
+  "generated_at": "2026-12-14T20:41:41.611781+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -52,7 +52,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×51, PROD_CORRELATION×44"
+      "今日主要拒绝原因: SELF_CORRELATION×52, PROD_CORRELATION×44"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -119,16 +119,16 @@
     },
     "achieved": false,
     "verdicts": {
-      "REJECTED": 104,
+      "REJECTED": 106,
       "INFLIGHT": 2,
       "SKIP_COOLDOWN": 30,
       "SKIP_DUP": 3,
       "SUCCESS": 3,
-      "DEFER_QUOTA": 45,
-      "SKIP_REALCORR": 1
+      "DEFER_QUOTA": 48,
+      "SKIP_REALCORR": 2
     },
     "top_reasons": {
-      "SELF_CORRELATION": 51,
+      "SELF_CORRELATION": 52,
       "PROD_CORRELATION": 44,
       "CLUSTER_TEST": 33,
       "LOW_2Y_SHARPE": 4,
@@ -160,7 +160,7 @@
   },
   "health": {
     "total": 15,
-    "ok": 13,
+    "ok": 12,
     "items": [
       {
         "name": "submit_gateway",
@@ -230,7 +230,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程 ,53356"
+        "detail": "进程"
       },
       {
         "name": "autonomic_daemon",
@@ -244,28 +244,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=160s (阈值 1200s)"
+        "detail": "日志 age=235s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=8s (阈值 5400s)"
+        "detail": "日志 age=623s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
-        "ok": true,
+        "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=8815s (阈值 10800s)"
+        "detail": "日志 age=11891s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=82952s (阈值 10800s)"
+        "detail": "日志 age=86027s (阈值 10800s)"
       }
     ]
   },
@@ -278,9 +278,9 @@
     },
     {
       "source": "manual-goalreplay",
-      "attempts": 64,
+      "attempts": 67,
       "success": 1,
-      "roi": 0.016
+      "roi": 0.015
     },
     {
       "source": "window1301-reg",
@@ -302,7 +302,7 @@
     },
     {
       "source": "auto_super_submit",
-      "attempts": 9,
+      "attempts": 10,
       "success": 0,
       "roi": 0.0
     },
@@ -314,7 +314,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 13,
+      "attempts": 14,
       "success": 0,
       "roi": 0.0
     },
@@ -669,24 +669,24 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 34,
-    "last_ts": "2026-12-14T00:10:03+00:00",
-    "duration_s": 2.0,
+    "rounds_total": 35,
+    "last_ts": "2026-12-14T12:30:11+00:00",
+    "duration_s": 9.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
     "backlog": 300,
     "arena": {
-      "a": "novelty_agent",
-      "b": "codex_optimizer",
-      "winner": "novelty_agent",
-      "score_a": 0.389,
-      "score_b": 0.947
+      "a": "risk_agent",
+      "b": "novelty_agent",
+      "winner": "risk_agent",
+      "score_a": 0.333,
+      "score_b": 0.677
     },
     "reflect_lines": 11
   },
   "intel": {
-    "ts": "2026-12-14 11:35:06 UTC",
+    "ts": "2026-12-14 12:00:05 UTC",
     "arxiv": 20,
     "powerpool": 8,
     "powerpool_good": 0,
