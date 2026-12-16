@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T10:43:57.450644+08:00",
+  "generated_at": "2026-12-16T11:45:12.211988+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,7 +16,7 @@
   ],
   "elite_total": 27,
   "system": {
-    "daemons_total": 21,
+    "daemons_total": 20,
     "daemons_alive": 20,
     "daemon_names": [
       "agent_keeper",
@@ -114,15 +114,15 @@
       "gap": 0
     },
     "super": {
-      "done": 0,
+      "done": 1,
       "target": 1,
-      "gap": 1
+      "gap": 0
     },
-    "achieved": false,
+    "achieved": true,
     "verdicts": {
       "SKIP_REALCORR": 8,
-      "REJECTED": 164,
-      "SUCCESS": 4,
+      "REJECTED": 165,
+      "SUCCESS": 5,
       "SKIP_COOLDOWN": 99,
       "SKIP_DUP": 11,
       "INFLIGHT": 10,
@@ -138,6 +138,11 @@
       "LOW_INVESTABILITY_CONSTRAINED_SHARPE": 2
     },
     "recent_successes": [
+      {
+        "alpha": "vRpqd***",
+        "sharpe": 4.39,
+        "source": "ortho-breaker"
+      },
       {
         "alpha": "rKNpA***",
         "sharpe": 3.94,
@@ -232,7 +237,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程 ,49332"
+        "detail": "进程 ,56704"
       },
       {
         "name": "autonomic_daemon",
@@ -246,32 +251,38 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=210s (阈值 1200s)"
+        "detail": "日志 age=179s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=212s (阈值 5400s)"
+        "detail": "日志 age=1978s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=33053s (阈值 10800s)"
+        "detail": "日志 age=36907s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=222519s (阈值 10800s)"
+        "detail": "日志 age=226373s (阈值 10800s)"
       }
     ]
   },
   "roi": [
+    {
+      "source": "ortho-breaker",
+      "attempts": 2,
+      "success": 1,
+      "roi": 0.5
+    },
     {
       "source": "manual-goalreplay",
       "attempts": 62,
@@ -298,7 +309,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 38,
+      "attempts": 39,
       "success": 0,
       "roi": 0.0
     },
@@ -322,12 +333,6 @@
     },
     {
       "source": "manual-recipe-multi",
-      "attempts": 10,
-      "success": 0,
-      "roi": 0.0
-    },
-    {
-      "source": "goal_attacker",
       "attempts": 10,
       "success": 0,
       "roi": 0.0
