@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T17:42:28.302562+08:00",
+  "generated_at": "2026-12-17T18:43:34.940661+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,8 +16,8 @@
   ],
   "elite_total": 27,
   "system": {
-    "daemons_total": 20,
-    "daemons_alive": 20,
+    "daemons_total": 22,
+    "daemons_alive": 22,
     "daemon_names": [
       "agent_keeper",
       "alphaos_dash",
@@ -35,6 +35,8 @@
       "ops_server",
       "perpetual_watchdog",
       "quant_console",
+      "relval_assault",
+      "relval_multi",
       "spc_daemon",
       "submit_gateway",
       "unified_health",
@@ -52,7 +54,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: PROD_CORRELATION×25, SELF_CORRELATION×24",
+      "今日主要拒绝原因: SELF_CORRELATION×25, PROD_CORRELATION×25",
       "低产来源已自动熔断(让出配额): manual-recipe-multi:REGULAR"
     ],
     "scope_summary": {
@@ -122,16 +124,16 @@
     "verdicts": {
       "SKIP_REALCORR": 4,
       "SUCCESS": 1,
-      "SKIP_COOLDOWN": 41,
-      "REJECTED": 84,
+      "SKIP_COOLDOWN": 46,
+      "REJECTED": 90,
       "SKIP_DUP": 16,
       "INFLIGHT": 17,
       "ERROR": 1
     },
     "top_reasons": {
+      "SELF_CORRELATION": 25,
       "PROD_CORRELATION": 25,
-      "SELF_CORRELATION": 24,
-      "CLUSTER_TEST": 14,
+      "CLUSTER_TEST": 15,
       "LOW_2Y_SHARPE": 3,
       "CONCENTRATED_WEIGHT": 3,
       "LOW_SUB_UNIVERSE_SHARPE": 3
@@ -221,7 +223,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程"
+        "detail": "进程 ,79156"
       },
       {
         "name": "autonomic_daemon",
@@ -235,37 +237,37 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=282s (阈值 1200s)"
+        "detail": "日志 age=75s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=28s (阈值 5400s)"
+        "detail": "日志 age=95s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=311s (阈值 10800s)"
+        "detail": "日志 age=403s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=334186s (阈值 10800s)"
+        "detail": "日志 age=337618s (阈值 10800s)"
       }
     ]
   },
   "roi": [
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 38,
+      "attempts": 40,
       "success": 1,
-      "roi": 0.026
+      "roi": 0.025
     },
     {
       "source": "manual-assault",
@@ -305,7 +307,7 @@
     },
     {
       "source": "relval_multi",
-      "attempts": 2,
+      "attempts": 4,
       "success": 0,
       "roi": 0.0
     },
@@ -317,7 +319,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 8,
+      "attempts": 10,
       "success": 0,
       "roi": 0.0
     }
@@ -521,8 +523,8 @@
   },
   "daemons": {
     "total": 23,
-    "running": 20,
-    "stopped": 3,
+    "running": 22,
+    "stopped": 1,
     "items": [
       {
         "name": "agent_keeper",
@@ -590,11 +592,11 @@
       },
       {
         "name": "relval_assault",
-        "up": false
+        "up": true
       },
       {
         "name": "relval_multi",
-        "up": false
+        "up": true
       },
       {
         "name": "spc_daemon",
