@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T01:55:06.341585+08:00",
+  "generated_at": "2026-12-18T02:56:16.381901+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -55,7 +55,7 @@
     },
     "risk_signals": [
       "今日主要拒绝原因: PROD_CORRELATION×55, SELF_CORRELATION×50",
-      "低产来源已自动熔断(让出配额): goal_attacker:REGULAR, manual-recipe-multi:REGULAR"
+      "低产来源已自动熔断(让出配额): goal_attacker:REGULAR, manual-recipe-multi:REGULAR, relval_multi:REGULAR"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -122,10 +122,10 @@
     },
     "achieved": false,
     "verdicts": {
-      "SKIP_REALCORR": 5,
+      "SKIP_REALCORR": 6,
       "SUCCESS": 2,
-      "SKIP_COOLDOWN": 73,
-      "REJECTED": 141,
+      "SKIP_COOLDOWN": 74,
+      "REJECTED": 143,
       "SKIP_DUP": 19,
       "INFLIGHT": 17,
       "ERROR": 1
@@ -249,21 +249,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=719s (阈值 5400s)"
+        "detail": "日志 age=36s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=220s (阈值 10800s)"
+        "detail": "日志 age=131s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=364132s (阈值 10800s)"
+        "detail": "日志 age=367733s (阈值 10800s)"
       }
     ]
   },
@@ -318,7 +318,7 @@
     },
     {
       "source": "relval_multi",
-      "attempts": 9,
+      "attempts": 10,
       "success": 0,
       "roi": 0.0
     },
@@ -639,19 +639,19 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 30,
-    "last_ts": "2026-12-17T16:10:08+00:00",
-    "duration_s": 5.0,
+    "rounds_total": 31,
+    "last_ts": "2026-12-17T18:10:08+00:00",
+    "duration_s": 3.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
     "backlog": 300,
     "arena": {
-      "a": "risk_agent",
-      "b": "novelty_agent",
-      "winner": "novelty_agent",
-      "score_a": 0.825,
-      "score_b": 0.511
+      "a": "openclaw_researcher",
+      "b": "codex_optimizer",
+      "winner": "codex_optimizer",
+      "score_a": 0.869,
+      "score_b": 0.657
     },
     "reflect_lines": 11
   },
