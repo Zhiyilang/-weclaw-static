@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T00:53:58.403236+08:00",
+  "generated_at": "2026-12-18T01:55:06.341585+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -54,7 +54,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: PROD_CORRELATION×51, SELF_CORRELATION×47",
+      "今日主要拒绝原因: PROD_CORRELATION×55, SELF_CORRELATION×50",
       "低产来源已自动熔断(让出配额): goal_attacker:REGULAR, manual-recipe-multi:REGULAR"
     ],
     "scope_summary": {
@@ -124,16 +124,16 @@
     "verdicts": {
       "SKIP_REALCORR": 5,
       "SUCCESS": 2,
-      "SKIP_COOLDOWN": 72,
-      "REJECTED": 134,
+      "SKIP_COOLDOWN": 73,
+      "REJECTED": 141,
       "SKIP_DUP": 19,
       "INFLIGHT": 17,
       "ERROR": 1
     },
     "top_reasons": {
-      "PROD_CORRELATION": 51,
-      "SELF_CORRELATION": 47,
-      "CLUSTER_TEST": 26,
+      "PROD_CORRELATION": 55,
+      "SELF_CORRELATION": 50,
+      "CLUSTER_TEST": 27,
       "LOW_2Y_SHARPE": 7,
       "CONCENTRATED_WEIGHT": 3,
       "LOW_SUB_UNIVERSE_SHARPE": 3
@@ -242,28 +242,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=254s (阈值 1200s)"
+        "detail": "日志 age=238s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=710s (阈值 5400s)"
+        "detail": "日志 age=719s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=408s (阈值 10800s)"
+        "detail": "日志 age=220s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=359949s (阈值 10800s)"
+        "detail": "日志 age=364132s (阈值 10800s)"
       }
     ]
   },
@@ -276,9 +276,9 @@
     },
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 64,
+      "attempts": 65,
       "success": 1,
-      "roi": 0.016
+      "roi": 0.015
     },
     {
       "source": "manual-assault",
@@ -318,7 +318,7 @@
     },
     {
       "source": "relval_multi",
-      "attempts": 7,
+      "attempts": 9,
       "success": 0,
       "roi": 0.0
     },
