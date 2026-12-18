@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T16:43:14.059176+08:00",
+  "generated_at": "2026-12-18T20:36:24.300014+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -55,7 +55,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×10, PROD_CORRELATION×10",
+      "今日主要拒绝原因: PROD_CORRELATION×12, SELF_CORRELATION×11",
       "低产来源已自动熔断(让出配额): unsubmitted-reclaim:REGULAR"
     ],
     "scope_summary": {
@@ -123,16 +123,16 @@
     },
     "achieved": false,
     "verdicts": {
-      "REJECTED": 23,
+      "REJECTED": 28,
       "SUCCESS": 1,
-      "SKIP_COOLDOWN": 12,
+      "SKIP_COOLDOWN": 14,
       "SKIP_DUP": 3,
       "INFLIGHT": 2
     },
     "top_reasons": {
-      "SELF_CORRELATION": 10,
-      "PROD_CORRELATION": 10,
-      "CLUSTER_TEST": 4,
+      "PROD_CORRELATION": 12,
+      "SELF_CORRELATION": 11,
+      "CLUSTER_TEST": 6,
       "CONCENTRATED_WEIGHT": 1
     },
     "recent_successes": [
@@ -229,28 +229,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=43s (阈值 1200s)"
+        "detail": "日志 age=100s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=1s (阈值 5400s)"
+        "detail": "日志 age=100s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=318s (阈值 10800s)"
+        "detail": "日志 age=397s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=417034s (阈值 10800s)"
+        "detail": "日志 age=421293s (阈值 10800s)"
       }
     ]
   },
@@ -275,13 +275,13 @@
     },
     {
       "source": "goal_attacker",
-      "attempts": 4,
+      "attempts": 6,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "relval_multi",
-      "attempts": 1,
+      "attempts": 2,
       "success": 0,
       "roi": 0.0
     },
@@ -293,7 +293,13 @@
     },
     {
       "source": "manual-recipe-multi",
-      "attempts": 7,
+      "attempts": 8,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "wall-breaker",
+      "attempts": 1,
       "success": 0,
       "roi": 0.0
     }
@@ -497,12 +503,12 @@
   },
   "daemons": {
     "total": 31,
-    "running": 24,
-    "stopped": 7,
+    "running": 23,
+    "stopped": 8,
     "items": [
       {
         "name": "submit_gateway",
-        "up": true
+        "up": false
       },
       {
         "name": "autopilot",
@@ -640,7 +646,7 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 29,
+    "rounds_total": 28,
     "last_ts": "2026-12-18T00:10:07+00:00",
     "duration_s": 3.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
