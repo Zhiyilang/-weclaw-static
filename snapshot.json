@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T11:45:59.440563+08:00",
+  "generated_at": "2026-12-19T12:46:44.162834+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -46,8 +46,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1095,
-      "last_429": "2026-12-19T11:34:30",
+      "hits": 1097,
+      "last_429": "2026-12-19T12:05:50",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -55,7 +55,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: PROD_CORRELATION×54, SELF_CORRELATION×53",
+      "今日主要拒绝原因: PROD_CORRELATION×66, SELF_CORRELATION×65",
       "低产来源已自动熔断(让出配额): goal_attacker:REGULAR, manual-nocorr2:REGULAR, manual-recipe-multi:REGULAR, unsubmitted-reclaim:REGULAR"
     ],
     "scope_summary": {
@@ -123,9 +123,9 @@
     },
     "achieved": false,
     "verdicts": {
-      "REJECTED": 101,
+      "REJECTED": 118,
       "SUCCESS": 4,
-      "SKIP_COOLDOWN": 58,
+      "SKIP_COOLDOWN": 64,
       "SKIP_DUP": 17,
       "INFLIGHT": 7,
       "SKIP_REALCORR": 18,
@@ -133,8 +133,8 @@
       "DEFER_QUOTA": 1
     },
     "top_reasons": {
-      "PROD_CORRELATION": 54,
-      "SELF_CORRELATION": 53,
+      "PROD_CORRELATION": 66,
+      "SELF_CORRELATION": 65,
       "CLUSTER_TEST": 21,
       "LOW_2Y_SHARPE": 10,
       "CONCENTRATED_WEIGHT": 1
@@ -234,7 +234,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程 ,41144"
+        "detail": "进程"
       },
       {
         "name": "autonomic_daemon",
@@ -248,28 +248,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=115s (阈值 1200s)"
+        "detail": "日志 age=228s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=709s (阈值 5400s)"
+        "detail": "日志 age=822s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=66s (阈值 10800s)"
+        "detail": "日志 age=238s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=485507s (阈值 10800s)"
+        "detail": "日志 age=489220s (阈值 10800s)"
       }
     ]
   },
