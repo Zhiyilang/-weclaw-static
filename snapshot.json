@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T04:56:01.058630+08:00",
+  "generated_at": "2026-12-20T05:41:55.043401+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -14,7 +14,7 @@
     "self_heal",
     "super_console"
   ],
-  "elite_total": 27,
+  "elite_total": 28,
   "system": {
     "daemons_total": 24,
     "daemons_alive": 24,
@@ -252,28 +252,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=191s (阈值 1200s)"
+        "detail": "日志 age=135s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": false,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=21652s (阈值 5400s)"
+        "detail": "日志 age=24246s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=50398s (阈值 10800s)"
+        "detail": "日志 age=52992s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=547735s (阈值 10800s)"
+        "detail": "日志 age=550329s (阈值 10800s)"
       }
     ]
   },
@@ -343,6 +343,15 @@
     {
       "rank": 1,
       "grade": "B",
+      "composite": 3.84,
+      "is_sharpe": 5.12,
+      "turnover": 0.1253,
+      "max_drawdown": 0.015,
+      "expr_preview": "group_neutralize(ts_..."
+    },
+    {
+      "rank": 2,
+      "grade": "B",
       "composite": 3.12,
       "is_sharpe": 4.16,
       "turnover": 0.1215,
@@ -350,7 +359,7 @@
       "expr_preview": "ts_zscore(oth176_mal..."
     },
     {
-      "rank": 2,
+      "rank": 3,
       "grade": "B",
       "composite": 2.9,
       "is_sharpe": 3.87,
@@ -359,7 +368,7 @@
       "expr_preview": "ts_backfill(oth335_c..."
     },
     {
-      "rank": 3,
+      "rank": 4,
       "grade": "B",
       "composite": 2.5,
       "is_sharpe": 3.33,
@@ -368,7 +377,7 @@
       "expr_preview": "ts_rank(group_neutra..."
     },
     {
-      "rank": 4,
+      "rank": 5,
       "grade": "B",
       "composite": 2.09,
       "is_sharpe": 2.79,
@@ -377,7 +386,7 @@
       "expr_preview": "group_rank(1*ts_zsco..."
     },
     {
-      "rank": 5,
+      "rank": 6,
       "grade": "B",
       "composite": 2.01,
       "is_sharpe": 2.68,
@@ -386,7 +395,7 @@
       "expr_preview": "group_rank(1*ts_zsco..."
     },
     {
-      "rank": 6,
+      "rank": 7,
       "grade": "B",
       "composite": 2.0,
       "is_sharpe": 2.67,
@@ -395,7 +404,7 @@
       "expr_preview": "(ts_rank(rel_val_ev_..."
     },
     {
-      "rank": 7,
+      "rank": 8,
       "grade": "B",
       "composite": 1.43,
       "is_sharpe": 1.91,
@@ -404,7 +413,7 @@
       "expr_preview": "ts_rank(group_neutra..."
     },
     {
-      "rank": 8,
+      "rank": 9,
       "grade": "B",
       "composite": 1.37,
       "is_sharpe": 1.83,
@@ -413,7 +422,7 @@
       "expr_preview": "sign(ts_delta(oth176..."
     },
     {
-      "rank": 9,
+      "rank": 10,
       "grade": "C",
       "composite": 1.35,
       "is_sharpe": 3.01,
@@ -422,7 +431,7 @@
       "expr_preview": "0.5*ts_zscore(oth176..."
     },
     {
-      "rank": 10,
+      "rank": 11,
       "grade": "B",
       "composite": 1.3,
       "is_sharpe": 1.73,
@@ -431,7 +440,7 @@
       "expr_preview": "group_normalize(quan..."
     },
     {
-      "rank": 11,
+      "rank": 12,
       "grade": "B",
       "composite": 1.29,
       "is_sharpe": 1.72,
@@ -440,7 +449,7 @@
       "expr_preview": "ts_rank(group_neutra..."
     },
     {
-      "rank": 12,
+      "rank": 13,
       "grade": "B",
       "composite": 1.19,
       "is_sharpe": 1.58,
@@ -449,7 +458,7 @@
       "expr_preview": "group_rank(ts_rank(t..."
     },
     {
-      "rank": 13,
+      "rank": 14,
       "grade": "B",
       "composite": 1.17,
       "is_sharpe": 2.27,
@@ -458,7 +467,7 @@
       "expr_preview": "group_neutralize(ts_..."
     },
     {
-      "rank": 14,
+      "rank": 15,
       "grade": "C",
       "composite": 1.08,
       "is_sharpe": 2.4,
@@ -467,7 +476,7 @@
       "expr_preview": "group_rank(0.5*ts_zs..."
     },
     {
-      "rank": 15,
+      "rank": 16,
       "grade": "B",
       "composite": 1.06,
       "is_sharpe": 2.05,
@@ -476,7 +485,7 @@
       "expr_preview": "group_neutralize(ts_..."
     },
     {
-      "rank": 16,
+      "rank": 17,
       "grade": "B",
       "composite": 0.99,
       "is_sharpe": 1.71,
@@ -485,7 +494,7 @@
       "expr_preview": "x = anl69_analyst_be..."
     },
     {
-      "rank": 17,
+      "rank": 18,
       "grade": "B",
       "composite": 0.94,
       "is_sharpe": 1.26,
@@ -494,7 +503,7 @@
       "expr_preview": "group_rank((assets)/..."
     },
     {
-      "rank": 18,
+      "rank": 19,
       "grade": "C",
       "composite": 0.94,
       "is_sharpe": 2.09,
@@ -503,22 +512,13 @@
       "expr_preview": "group_rank(0.5*ts_zs..."
     },
     {
-      "rank": 19,
+      "rank": 20,
       "grade": "C",
       "composite": 0.93,
       "is_sharpe": 2.06,
       "turnover": 0.0723,
       "max_drawdown": 0.039,
       "expr_preview": "0.5*ts_zscore(fnd17_..."
-    },
-    {
-      "rank": 20,
-      "grade": "B",
-      "composite": 0.9,
-      "is_sharpe": 1.2,
-      "turnover": null,
-      "max_drawdown": null,
-      "expr_preview": "ts_mean(winsorize(ts..."
     }
   ],
   "active_summary": {
@@ -537,16 +537,68 @@
     }
   },
   "daemons": {
-    "total": 24,
-    "running": 24,
-    "stopped": 0,
+    "total": 32,
+    "running": 26,
+    "stopped": 6,
     "items": [
       {
-        "name": "agent_keeper",
+        "name": "submit_gateway",
         "up": true
       },
       {
-        "name": "alphaos_dash",
+        "name": "autopilot",
+        "up": true
+      },
+      {
+        "name": "alpha_lab_loop",
+        "up": false
+      },
+      {
+        "name": "decorr_feeder",
+        "up": true
+      },
+      {
+        "name": "relval_multi",
+        "up": true
+      },
+      {
+        "name": "goal_attacker",
+        "up": true
+      },
+      {
+        "name": "relval_assault",
+        "up": true
+      },
+      {
+        "name": "super_sprint",
+        "up": true
+      },
+      {
+        "name": "deepseek_miner",
+        "up": true
+      },
+      {
+        "name": "deepseek_income",
+        "up": true
+      },
+      {
+        "name": "alpha_feeder",
+        "up": false
+      },
+      {
+        "name": "osmosis_watch",
+        "up": false
+      },
+      {
+        "name": "spc_daemon",
+        "up": true
+      },
+      {
+        "name": "perpetual_watchdog",
+        "up": true
+      },
+      {
+        "name": "alphaos_orch",
         "up": true
       },
       {
@@ -554,7 +606,23 @@
         "up": true
       },
       {
-        "name": "alphaos_orch",
+        "name": "alphaos_dash",
+        "up": true
+      },
+      {
+        "name": "theme_attacker",
+        "up": false
+      },
+      {
+        "name": "wall_watch",
+        "up": false
+      },
+      {
+        "name": "alpha_sage",
+        "up": false
+      },
+      {
+        "name": "goal_replay",
         "up": true
       },
       {
@@ -566,30 +634,6 @@
         "up": true
       },
       {
-        "name": "decorr_feeder",
-        "up": true
-      },
-      {
-        "name": "deepseek_income",
-        "up": true
-      },
-      {
-        "name": "deepseek_miner",
-        "up": true
-      },
-      {
-        "name": "forum_hub",
-        "up": true
-      },
-      {
-        "name": "goal_attacker",
-        "up": true
-      },
-      {
-        "name": "goal_replay",
-        "up": true
-      },
-      {
         "name": "mission_control",
         "up": true
       },
@@ -598,7 +642,11 @@
         "up": true
       },
       {
-        "name": "perpetual_watchdog",
+        "name": "forum_hub",
+        "up": true
+      },
+      {
+        "name": "dashboard_watchdog",
         "up": true
       },
       {
@@ -606,27 +654,11 @@
         "up": true
       },
       {
-        "name": "relval_assault",
-        "up": true
-      },
-      {
-        "name": "relval_multi",
-        "up": true
-      },
-      {
-        "name": "spc_daemon",
-        "up": true
-      },
-      {
-        "name": "submit_gateway",
-        "up": true
-      },
-      {
-        "name": "super_sprint",
-        "up": true
-      },
-      {
         "name": "unified_health",
+        "up": true
+      },
+      {
+        "name": "agent_keeper",
         "up": true
       },
       {
@@ -639,7 +671,7 @@
       }
     ],
     "categories": {},
-    "source": "fallback: autonomic_status"
+    "source": "daemon_manager.py --status"
   },
   "producers": {
     "total": 0,
