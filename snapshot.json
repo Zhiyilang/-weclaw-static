@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T12:50:58.169742+08:00",
+  "generated_at": "2026-12-20T14:53:35.102290+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -47,8 +47,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1099,
-      "last_429": "2026-12-19T13:40:57",
+      "hits": 1101,
+      "last_429": "2026-12-20T13:14:35",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -56,8 +56,8 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×27, PROD_CORRELATION×9",
-      "低产来源已自动熔断(让出配额): goal_attacker:REGULAR, relval_multi:REGULAR, window1301-reg:REGULAR"
+      "今日主要拒绝原因: SELF_CORRELATION×6, PROD_CORRELATION×6",
+      "低产来源已自动熔断(让出配额): relval_multi:REGULAR, unsubmitted-reclaim:REGULAR"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -111,64 +111,36 @@
     }
   },
   "daily_goal": {
-    "day": "2026-12-19",
+    "day": "2026-12-20",
     "reg": {
-      "done": 4,
+      "done": 0,
       "target": 4,
-      "gap": 0
+      "gap": 4
     },
     "super": {
-      "done": 1,
+      "done": 0,
       "target": 1,
-      "gap": 0
+      "gap": 1
     },
-    "achieved": true,
+    "achieved": false,
     "verdicts": {
-      "SUCCESS": 5,
-      "REJECTED": 56,
-      "SKIP_COOLDOWN": 48,
-      "INFLIGHT": 6,
-      "SKIP_DUP": 6,
-      "DEFER_QUOTA": 44,
-      "SKIP_REALCORR": 1
+      "REJECTED": 28,
+      "SKIP_REALCORR": 15,
+      "SKIP_DUP": 14,
+      "SKIP_COOLDOWN": 11,
+      "INFLIGHT": 2,
+      "ERROR": 4
     },
     "top_reasons": {
-      "SELF_CORRELATION": 27,
-      "PROD_CORRELATION": 9,
-      "CLUSTER_TEST": 9,
-      "LOW_SUB_UNIVERSE_SHARPE": 1
+      "SELF_CORRELATION": 6,
+      "PROD_CORRELATION": 6,
+      "CLUSTER_TEST": 3
     },
-    "recent_successes": [
-      {
-        "alpha": "RRlpM***",
-        "sharpe": 2.85,
-        "source": "unsubmitted-super-re"
-      },
-      {
-        "alpha": "xA2e7***",
-        "sharpe": 3.53,
-        "source": "unsubmitted-reclaim"
-      },
-      {
-        "alpha": "3qkEv***",
-        "sharpe": 2.4,
-        "source": "unsubmitted-reclaim"
-      },
-      {
-        "alpha": "1YloW***",
-        "sharpe": 2.97,
-        "source": "unsubmitted-reclaim"
-      },
-      {
-        "alpha": "MPeq2***",
-        "sharpe": 2.87,
-        "source": "manual-goalreplay-fr"
-      }
-    ]
+    "recent_successes": []
   },
   "health": {
     "total": 15,
-    "ok": 12,
+    "ok": 14,
     "items": [
       {
         "name": "submit_gateway",
@@ -252,89 +224,83 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=13s (阈值 1200s)"
+        "detail": "日志 age=153s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
-        "ok": false,
+        "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=50223s (阈值 5400s)"
+        "detail": "日志 age=10s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
-        "ok": false,
+        "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=78969s (阈值 10800s)"
+        "detail": "日志 age=65s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=576306s (阈值 10800s)"
+        "detail": "日志 age=583346s (阈值 10800s)"
       }
     ]
   },
   "roi": [
     {
-      "source": "manual-goalreplay",
-      "attempts": 4,
-      "success": 1,
-      "roi": 0.25
+      "source": "relval_multi",
+      "attempts": 11,
+      "success": 0,
+      "roi": 0.0
     },
     {
-      "source": "unsubmitted-super-reclaim",
-      "attempts": 4,
-      "success": 1,
-      "roi": 0.25
+      "source": "window1301-reg",
+      "attempts": 2,
+      "success": 0,
+      "roi": 0.0
     },
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 21,
-      "success": 3,
-      "roi": 0.143
-    },
-    {
-      "source": "manual-super",
-      "attempts": 1,
-      "success": 0,
-      "roi": 0.0
-    },
-    {
-      "source": "goal_guard",
-      "attempts": 7,
-      "success": 0,
-      "roi": 0.0
-    },
-    {
-      "source": "auto_super_submit",
-      "attempts": 2,
+      "attempts": 10,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "manual-recipe-multi",
-      "attempts": 2,
+      "attempts": 1,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "pending_super_draft",
-      "attempts": 18,
+      "attempts": 2,
       "success": 0,
       "roi": 0.0
     },
     {
-      "source": "auto_super_submit_super_s",
+      "source": "goal_guard",
+      "attempts": 1,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "goal_attacker",
       "attempts": 1,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "super_factory_usa",
-      "attempts": 4,
+      "attempts": 6,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "auto_super_submit_super_s",
+      "attempts": 1,
       "success": 0,
       "roi": 0.0
     }
