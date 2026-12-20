@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T17:44:36.398439+08:00",
+  "generated_at": "2026-12-20T18:45:45.532065+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -47,8 +47,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1106,
-      "last_429": "2026-12-20T17:36:58",
+      "hits": 1109,
+      "last_429": "2026-12-20T18:39:17",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -56,7 +56,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×12, PROD_CORRELATION×9",
+      "今日主要拒绝原因: SELF_CORRELATION×25, PROD_CORRELATION×19",
       "低产来源已自动熔断(让出配额): relval_multi:REGULAR, unsubmitted-reclaim:REGULAR"
     ],
     "scope_summary": {
@@ -113,9 +113,9 @@
   "daily_goal": {
     "day": "2026-12-20",
     "reg": {
-      "done": 0,
+      "done": 3,
       "target": 4,
-      "gap": 4
+      "gap": 1
     },
     "super": {
       "done": 0,
@@ -124,22 +124,39 @@
     },
     "achieved": false,
     "verdicts": {
-      "REJECTED": 51,
+      "REJECTED": 65,
       "SKIP_REALCORR": 23,
-      "SKIP_DUP": 15,
-      "SKIP_COOLDOWN": 45,
+      "SKIP_DUP": 32,
+      "SKIP_COOLDOWN": 50,
       "INFLIGHT": 2,
-      "ERROR": 4
+      "ERROR": 4,
+      "SUCCESS": 3
     },
     "top_reasons": {
-      "SELF_CORRELATION": 12,
-      "PROD_CORRELATION": 9,
-      "CLUSTER_TEST": 4,
-      "CONCENTRATED_WEIGHT": 1,
-      "LOW_2Y_SHARPE": 1,
+      "SELF_CORRELATION": 25,
+      "PROD_CORRELATION": 19,
+      "CLUSTER_TEST": 6,
+      "LOW_2Y_SHARPE": 3,
+      "CONCENTRATED_WEIGHT": 2,
       "LOW_SUB_UNIVERSE_SHARPE": 1
     },
-    "recent_successes": []
+    "recent_successes": [
+      {
+        "alpha": "kqWP8***",
+        "sharpe": 2.63,
+        "source": "newfam-1220"
+      },
+      {
+        "alpha": "xA2dn***",
+        "sharpe": 2.82,
+        "source": "mass-prefilter-clean"
+      },
+      {
+        "alpha": "JjWd7***",
+        "sharpe": 3.58,
+        "source": "fresh-standard-recla"
+      }
+    ]
   },
   "health": {
     "total": 15,
@@ -227,32 +244,50 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=44s (阈值 1200s)"
+        "detail": "日志 age=226s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=326s (阈值 5400s)"
+        "detail": "日志 age=11s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=88s (阈值 10800s)"
+        "detail": "日志 age=356s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=593437s (阈值 10800s)"
+        "detail": "日志 age=597218s (阈值 10800s)"
       }
     ]
   },
   "roi": [
+    {
+      "source": "mass-prefilter-clean",
+      "attempts": 1,
+      "success": 1,
+      "roi": 1.0
+    },
+    {
+      "source": "newfam",
+      "attempts": 3,
+      "success": 1,
+      "roi": 0.333
+    },
+    {
+      "source": "fresh-standard-reclaim",
+      "attempts": 10,
+      "success": 1,
+      "roi": 0.1
+    },
     {
       "source": "relval_multi",
       "attempts": 11,
@@ -279,7 +314,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 5,
+      "attempts": 7,
       "success": 0,
       "roi": 0.0
     },
@@ -291,25 +326,7 @@
     },
     {
       "source": "goal_attacker",
-      "attempts": 1,
-      "success": 0,
-      "roi": 0.0
-    },
-    {
-      "source": "super_factory_usa",
-      "attempts": 8,
-      "success": 0,
-      "roi": 0.0
-    },
-    {
-      "source": "auto_super_submit_super_s",
-      "attempts": 2,
-      "success": 0,
-      "roi": 0.0
-    },
-    {
-      "source": "firepower",
-      "attempts": 4,
+      "attempts": 3,
       "success": 0,
       "roi": 0.0
     }
