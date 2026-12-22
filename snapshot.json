@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T01:44:14.082885+08:00",
+  "generated_at": "2026-12-23T02:44:39.986657+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -132,7 +132,7 @@
       "DEFER_QUOTA": 64,
       "REJECTED": 16,
       "INFLIGHT": 2,
-      "SKIP_LOWSRC": 56
+      "SKIP_LOWSRC": 58
     },
     "top_reasons": {
       "SELF_CORRELATION": 7,
@@ -253,28 +253,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=100s (阈值 1200s)"
+        "detail": "日志 age=147s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": false,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=41492s (阈值 5400s)"
+        "detail": "日志 age=45140s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=38354s (阈值 10800s)"
+        "detail": "日志 age=42001s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=795091s (阈值 10800s)"
+        "detail": "日志 age=798738s (阈值 10800s)"
       }
     ]
   },
@@ -692,9 +692,9 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 37,
-    "last_ts": "2026-12-22T16:10:05+00:00",
-    "duration_s": 3.0,
+    "rounds_total": 38,
+    "last_ts": "2026-12-22T18:10:05+00:00",
+    "duration_s": 2.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
@@ -703,8 +703,8 @@
       "a": "novelty_agent",
       "b": "risk_agent",
       "winner": "risk_agent",
-      "score_a": 0.686,
-      "score_b": 0.41
+      "score_a": 0.485,
+      "score_b": 0.505
     },
     "reflect_lines": 11
   },
