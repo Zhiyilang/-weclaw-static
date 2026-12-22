@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T05:46:23.118553+08:00",
+  "generated_at": "2026-12-23T06:47:06.208528+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -132,7 +132,7 @@
       "DEFER_QUOTA": 66,
       "REJECTED": 16,
       "INFLIGHT": 2,
-      "SKIP_LOWSRC": 64
+      "SKIP_LOWSRC": 66
     },
     "top_reasons": {
       "SELF_CORRELATION": 7,
@@ -253,28 +253,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=3s (阈值 1200s)"
+        "detail": "日志 age=89s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": false,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=56097s (阈值 5400s)"
+        "detail": "日志 age=59783s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=52959s (阈值 10800s)"
+        "detail": "日志 age=56645s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=809696s (阈值 10800s)"
+        "detail": "日志 age=813382s (阈值 10800s)"
       }
     ]
   },
@@ -692,19 +692,19 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 39,
-    "last_ts": "2026-12-22T20:10:05+00:00",
-    "duration_s": 2.0,
+    "rounds_total": 40,
+    "last_ts": "2026-12-22T22:10:08+00:00",
+    "duration_s": 5.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
     "backlog": 300,
     "arena": {
-      "a": "novelty_agent",
-      "b": "openclaw_researcher",
+      "a": "openclaw_researcher",
+      "b": "codex_optimizer",
       "winner": "openclaw_researcher",
-      "score_a": 0.754,
-      "score_b": 0.917
+      "score_a": 0.823,
+      "score_b": 0.399
     },
     "reflect_lines": 11
   },
