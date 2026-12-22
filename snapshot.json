@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T09:53:29.187840+08:00",
+  "generated_at": "2026-12-22T10:39:05.586979+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -130,7 +130,7 @@
       "REJECTED": 58,
       "INFLIGHT": 4,
       "SUCCESS": 5,
-      "DEFER_QUOTA": 19,
+      "DEFER_QUOTA": 20,
       "SKIP_DROP": 18,
       "SKIP_REALCORR": 13,
       "SKIP_LOWSRC": 80
@@ -145,29 +145,29 @@
     },
     "recent_successes": [
       {
-        "alpha": "GrKlr***",
-        "sharpe": null,
-        "source": "unsubmitted-super-re"
+        "alpha": "JjWeM***",
+        "sharpe": 2.11,
+        "source": "ceo-relval31"
       },
       {
         "alpha": "QPNKn***",
-        "sharpe": null,
+        "sharpe": 2.95,
         "source": "local-pnlc corr-pref"
-      },
-      {
-        "alpha": "JjWvd***",
-        "sharpe": null,
-        "source": "fresh-standard-recla"
       },
       {
         "alpha": "88El0***",
-        "sharpe": null,
+        "sharpe": 2.47,
         "source": "local-pnlc corr-pref"
       },
       {
-        "alpha": "JjWeM***",
-        "sharpe": null,
-        "source": "ceo-relval31"
+        "alpha": "GrKlr***",
+        "sharpe": 2.55,
+        "source": "unsubmitted-super-re"
+      },
+      {
+        "alpha": "JjWvd***",
+        "sharpe": 2.92,
+        "source": "fresh-standard-recla"
       }
     ]
   },
@@ -257,28 +257,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=257s (阈值 1200s)"
+        "detail": "日志 age=26s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": false,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=45260s (阈值 5400s)"
+        "detail": "日志 age=48327s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=477s (阈值 10800s)"
+        "detail": "日志 age=34s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=737951s (阈值 10800s)"
+        "detail": "日志 age=741018s (阈值 10800s)"
       }
     ]
   },
