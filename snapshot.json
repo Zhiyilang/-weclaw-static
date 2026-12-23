@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T22:46:13.346069+08:00",
+  "generated_at": "2026-12-23T23:47:27.643120+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -47,9 +47,9 @@
     ],
     "rate": {
       "cooling": true,
-      "remain": 100.0,
-      "hits": 1180,
-      "last_429": "2026-12-23T22:42:32",
+      "remain": 59.2,
+      "hits": 1184,
+      "last_429": "2026-12-23T23:47:12",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -127,16 +127,16 @@
     "verdicts": {
       "SKIP_COOLDOWN": 24,
       "SKIP_REALCORR": 9,
-      "REJECTED": 136,
+      "REJECTED": 138,
       "SKIP_DUP": 33,
       "INFLIGHT": 23,
-      "SKIP_LOWSRC": 160,
+      "SKIP_LOWSRC": 173,
       "SUCCESS": 2
     },
     "top_reasons": {
       "SELF_CORRELATION": 52,
       "PROD_CORRELATION": 36,
-      "CLUSTER_TEST": 25,
+      "CLUSTER_TEST": 26,
       "LOW_2Y_SHARPE": 5,
       "LOW_SUB_UNIVERSE_SHARPE": 1
     },
@@ -239,28 +239,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=24s (阈值 1200s)"
+        "detail": "日志 age=179s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=7s (阈值 5400s)"
+        "detail": "日志 age=102s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=117s (阈值 10800s)"
+        "detail": "日志 age=531s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=871237s (阈值 10800s)"
+        "detail": "日志 age=874397s (阈值 10800s)"
       }
     ]
   },
@@ -285,7 +285,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 15,
+      "attempts": 17,
       "success": 0,
       "roi": 0.0
     },
