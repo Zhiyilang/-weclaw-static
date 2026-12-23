@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T11:50:10.835078+08:00",
+  "generated_at": "2026-12-23T12:51:07.163519+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -58,7 +58,7 @@
     },
     "risk_signals": [
       "今日主要拒绝原因: SELF_CORRELATION×7, PROD_CORRELATION×7",
-      "低产来源已自动熔断(让出配额): goal_attacker:REGULAR, manual-goalreplay:REGULAR, unsubmitted-reclaim:REGULAR"
+      "低产来源已自动熔断(让出配额): goal_attacker:REGULAR, manual-goalreplay:REGULAR, unsubmitted-reclaim:REGULAR, window1301-reg:REGULAR"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -129,7 +129,7 @@
       "SKIP_DUP": 15,
       "SKIP_REALCORR": 5,
       "SUCCESS": 4,
-      "DEFER_QUOTA": 66,
+      "DEFER_QUOTA": 78,
       "REJECTED": 16,
       "INFLIGHT": 2,
       "SKIP_LOWSRC": 67
@@ -253,28 +253,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=99s (阈值 1200s)"
+        "detail": "日志 age=233s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": false,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=78092s (阈值 5400s)"
+        "detail": "日志 age=81826s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=74954s (阈值 10800s)"
+        "detail": "日志 age=78687s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=831691s (阈值 10800s)"
+        "detail": "日志 age=835424s (阈值 10800s)"
       }
     ]
   },
@@ -330,6 +330,12 @@
     {
       "source": "goal_attacker",
       "attempts": 10,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "window1301-reg",
+      "attempts": 12,
       "success": 0,
       "roi": 0.0
     }
@@ -532,9 +538,9 @@
     }
   },
   "daemons": {
-    "total": 35,
-    "running": 28,
-    "stopped": 7,
+    "total": 38,
+    "running": 30,
+    "stopped": 8,
     "items": [
       {
         "name": "submit_gateway",
@@ -542,7 +548,7 @@
       },
       {
         "name": "autopilot",
-        "up": true
+        "up": false
       },
       {
         "name": "alpha_lab_loop",
@@ -674,6 +680,18 @@
       },
       {
         "name": "intel_radar",
+        "up": true
+      },
+      {
+        "name": "strategy_scheduler",
+        "up": true
+      },
+      {
+        "name": "goal_first_gate",
+        "up": true
+      },
+      {
+        "name": "intel_quota_lane",
         "up": true
       }
     ],
