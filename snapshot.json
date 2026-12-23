@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T23:47:27.643120+08:00",
+  "generated_at": "2026-12-24T00:48:37.522780+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -46,10 +46,10 @@
       "webinar_autopilot"
     ],
     "rate": {
-      "cooling": true,
-      "remain": 59.2,
-      "hits": 1184,
-      "last_429": "2026-12-23T23:47:12",
+      "cooling": false,
+      "remain": 0.0,
+      "hits": 1186,
+      "last_429": "2026-12-24T00:45:40",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -57,7 +57,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×52, PROD_CORRELATION×36",
+      "今日主要拒绝原因: SELF_CORRELATION×54, PROD_CORRELATION×40",
       "低产来源已自动熔断(让出配额): auto_super_submit_super_sprint:REGULAR, ceo-struct:REGULAR, goal_attacker:REGULAR, manual-recipe-multi:REGULAR"
     ],
     "scope_summary": {
@@ -119,28 +119,33 @@
       "gap": 2
     },
     "super": {
-      "done": 0,
+      "done": 1,
       "target": 1,
-      "gap": 1
+      "gap": 0
     },
     "achieved": false,
     "verdicts": {
-      "SKIP_COOLDOWN": 24,
+      "SKIP_COOLDOWN": 27,
       "SKIP_REALCORR": 9,
-      "REJECTED": 138,
-      "SKIP_DUP": 33,
+      "REJECTED": 145,
+      "SKIP_DUP": 34,
       "INFLIGHT": 23,
-      "SKIP_LOWSRC": 173,
-      "SUCCESS": 2
+      "SKIP_LOWSRC": 192,
+      "SUCCESS": 3
     },
     "top_reasons": {
-      "SELF_CORRELATION": 52,
-      "PROD_CORRELATION": 36,
-      "CLUSTER_TEST": 26,
+      "SELF_CORRELATION": 54,
+      "PROD_CORRELATION": 40,
+      "CLUSTER_TEST": 29,
       "LOW_2Y_SHARPE": 5,
       "LOW_SUB_UNIVERSE_SHARPE": 1
     },
     "recent_successes": [
+      {
+        "alpha": "3qkmg***",
+        "sharpe": 2.88,
+        "source": "super_factory"
+      },
       {
         "alpha": "d53o3***",
         "sharpe": 3.08,
@@ -239,37 +244,43 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=179s (阈值 1200s)"
+        "detail": "日志 age=76s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=102s (阈值 5400s)"
+        "detail": "日志 age=9s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=531s (阈值 10800s)"
+        "detail": "日志 age=211s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=874397s (阈值 10800s)"
+        "detail": "日志 age=878168s (阈值 10800s)"
       }
     ]
   },
   "roi": [
     {
+      "source": "super_factory",
+      "attempts": 2,
+      "success": 1,
+      "roi": 0.5
+    },
+    {
       "source": "local-pnlc corr-prefilter",
-      "attempts": 20,
+      "attempts": 23,
       "success": 2,
-      "roi": 0.1
+      "roi": 0.087
     },
     {
       "source": "unsubmitted-reclaim",
@@ -285,7 +296,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 17,
+      "attempts": 18,
       "success": 0,
       "roi": 0.0
     },
@@ -304,12 +315,6 @@
     {
       "source": "super_factory_usa",
       "attempts": 30,
-      "success": 0,
-      "roi": 0.0
-    },
-    {
-      "source": "super_factory",
-      "attempts": 1,
       "success": 0,
       "roi": 0.0
     },
@@ -524,16 +529,68 @@
     }
   },
   "daemons": {
-    "total": 25,
-    "running": 25,
-    "stopped": 0,
+    "total": 39,
+    "running": 32,
+    "stopped": 7,
     "items": [
       {
-        "name": "agent_keeper",
+        "name": "submit_gateway",
         "up": true
       },
       {
-        "name": "alphaos_dash",
+        "name": "autopilot",
+        "up": true
+      },
+      {
+        "name": "alpha_lab_loop",
+        "up": false
+      },
+      {
+        "name": "decorr_feeder",
+        "up": true
+      },
+      {
+        "name": "relval_multi",
+        "up": true
+      },
+      {
+        "name": "goal_attacker",
+        "up": true
+      },
+      {
+        "name": "relval_assault",
+        "up": true
+      },
+      {
+        "name": "super_sprint",
+        "up": true
+      },
+      {
+        "name": "deepseek_miner",
+        "up": true
+      },
+      {
+        "name": "deepseek_income",
+        "up": true
+      },
+      {
+        "name": "alpha_feeder",
+        "up": false
+      },
+      {
+        "name": "osmosis_watch",
+        "up": false
+      },
+      {
+        "name": "spc_daemon",
+        "up": true
+      },
+      {
+        "name": "perpetual_watchdog",
+        "up": true
+      },
+      {
+        "name": "alphaos_orch",
         "up": true
       },
       {
@@ -541,7 +598,23 @@
         "up": true
       },
       {
-        "name": "alphaos_orch",
+        "name": "alphaos_dash",
+        "up": true
+      },
+      {
+        "name": "theme_attacker",
+        "up": false
+      },
+      {
+        "name": "wall_watch",
+        "up": false
+      },
+      {
+        "name": "alpha_sage",
+        "up": false
+      },
+      {
+        "name": "goal_replay",
         "up": true
       },
       {
@@ -553,34 +626,6 @@
         "up": true
       },
       {
-        "name": "dashboard_watchdog",
-        "up": true
-      },
-      {
-        "name": "decorr_feeder",
-        "up": true
-      },
-      {
-        "name": "deepseek_income",
-        "up": true
-      },
-      {
-        "name": "deepseek_miner",
-        "up": true
-      },
-      {
-        "name": "forum_hub",
-        "up": true
-      },
-      {
-        "name": "goal_attacker",
-        "up": true
-      },
-      {
-        "name": "goal_replay",
-        "up": true
-      },
-      {
         "name": "mission_control",
         "up": true
       },
@@ -589,7 +634,11 @@
         "up": true
       },
       {
-        "name": "perpetual_watchdog",
+        "name": "forum_hub",
+        "up": true
+      },
+      {
+        "name": "dashboard_watchdog",
         "up": true
       },
       {
@@ -597,27 +646,11 @@
         "up": true
       },
       {
-        "name": "relval_assault",
-        "up": true
-      },
-      {
-        "name": "relval_multi",
-        "up": true
-      },
-      {
-        "name": "spc_daemon",
-        "up": true
-      },
-      {
-        "name": "submit_gateway",
-        "up": true
-      },
-      {
-        "name": "super_sprint",
-        "up": true
-      },
-      {
         "name": "unified_health",
+        "up": true
+      },
+      {
+        "name": "agent_keeper",
         "up": true
       },
       {
@@ -627,10 +660,38 @@
       {
         "name": "webinar_autopilot",
         "up": true
+      },
+      {
+        "name": "forum_comment",
+        "up": true
+      },
+      {
+        "name": "chn_cac_risk72",
+        "up": false
+      },
+      {
+        "name": "intel_radar",
+        "up": true
+      },
+      {
+        "name": "strategy_scheduler",
+        "up": true
+      },
+      {
+        "name": "goal_first_gate",
+        "up": true
+      },
+      {
+        "name": "intel_quota_lane",
+        "up": true
+      },
+      {
+        "name": "revenue_guard",
+        "up": true
       }
     ],
     "categories": {},
-    "source": "fallback: autonomic_status"
+    "source": "daemon_manager.py --status"
   },
   "producers": {
     "total": 0,
@@ -644,19 +705,19 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 42,
-    "last_ts": "2026-12-23T12:30:09+00:00",
-    "duration_s": 7.0,
+    "rounds_total": 37,
+    "last_ts": "2026-12-23T16:10:05+00:00",
+    "duration_s": 2.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
     "backlog": 300,
     "arena": {
       "a": "openclaw_researcher",
-      "b": "novelty_agent",
+      "b": "codex_optimizer",
       "winner": "openclaw_researcher",
-      "score_a": 0.33,
-      "score_b": 0.528
+      "score_a": 0.603,
+      "score_b": 0.873
     },
     "reflect_lines": 11
   },
