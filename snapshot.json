@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T05:53:10.814121+08:00",
+  "generated_at": "2026-12-25T06:54:17.858016+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -131,7 +131,7 @@
       "SKIP_DUP": 3,
       "SUCCESS": 5,
       "DEFER_QUOTA": 21,
-      "SKIP_LOWSRC": 22
+      "SKIP_LOWSRC": 24
     },
     "top_reasons": {
       "CLUSTER_TEST": 9,
@@ -240,7 +240,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程"
+        "detail": "进程 ,31084"
       },
       {
         "name": "autonomic_daemon",
@@ -254,28 +254,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=267s (阈值 1200s)"
+        "detail": "日志 age=158s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": false,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=51561s (阈值 5400s)"
+        "detail": "日志 age=55352s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=49588s (阈值 10800s)"
+        "detail": "日志 age=53379s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=982760s (阈值 10800s)"
+        "detail": "日志 age=986551s (阈值 10800s)"
       }
     ]
   },
@@ -659,19 +659,19 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 43,
-    "last_ts": "2026-12-24T20:10:05+00:00",
+    "rounds_total": 44,
+    "last_ts": "2026-12-24T22:10:05+00:00",
     "duration_s": 2.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
     "backlog": 300,
     "arena": {
-      "a": "codex_optimizer",
-      "b": "risk_agent",
+      "a": "openclaw_researcher",
+      "b": "codex_optimizer",
       "winner": "codex_optimizer",
-      "score_a": 0.493,
-      "score_b": 0.51
+      "score_a": 0.484,
+      "score_b": 0.885
     },
     "reflect_lines": 11
   },
