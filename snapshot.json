@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T13:49:06.308289+08:00",
+  "generated_at": "2026-12-24T14:50:19.837195+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -48,8 +48,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1236,
-      "last_429": "2026-12-24T13:33:33",
+      "hits": 1239,
+      "last_429": "2026-12-24T14:43:43",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -57,7 +57,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×3, CLUSTER_TEST×1"
+      "今日主要拒绝原因: SELF_CORRELATION×6, PROD_CORRELATION×4"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -113,9 +113,9 @@
   "daily_goal": {
     "day": "2026-12-24",
     "reg": {
-      "done": 0,
+      "done": 3,
       "target": 4,
-      "gap": 4
+      "gap": 1
     },
     "super": {
       "done": 0,
@@ -124,16 +124,34 @@
     },
     "achieved": false,
     "verdicts": {
-      "SKIP_COOLDOWN": 14,
-      "REJECTED": 8,
-      "INFLIGHT": 1
+      "SKIP_COOLDOWN": 27,
+      "REJECTED": 17,
+      "INFLIGHT": 7,
+      "SKIP_DUP": 2,
+      "SUCCESS": 3
     },
     "top_reasons": {
-      "SELF_CORRELATION": 3,
-      "CLUSTER_TEST": 1,
-      "PROD_CORRELATION": 1
+      "SELF_CORRELATION": 6,
+      "PROD_CORRELATION": 4,
+      "CLUSTER_TEST": 2
     },
-    "recent_successes": []
+    "recent_successes": [
+      {
+        "alpha": "1YlRo***",
+        "sharpe": 2.92,
+        "source": "clean-1224"
+      },
+      {
+        "alpha": "d536g***",
+        "sharpe": 3.06,
+        "source": "clean2-1224"
+      },
+      {
+        "alpha": "E58MO***",
+        "sharpe": 2.93,
+        "source": "clean2-1224"
+      }
+    ]
   },
   "health": {
     "total": 15,
@@ -221,65 +239,89 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=204s (阈值 1200s)"
+        "detail": "日志 age=174s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=441s (阈值 5400s)"
+        "detail": "日志 age=39s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=9s (阈值 10800s)"
+        "detail": "日志 age=59s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=925398s (阈值 10800s)"
+        "detail": "日志 age=928708s (阈值 10800s)"
       }
     ]
   },
   "roi": [
     {
-      "source": "pending_super_draft",
-      "attempts": 1,
-      "success": 0,
-      "roi": 0.0
+      "source": "clean",
+      "attempts": 3,
+      "success": 1,
+      "roi": 0.333
     },
     {
-      "source": "ceo-topup-struct",
+      "source": "clean2",
+      "attempts": 11,
+      "success": 2,
+      "roi": 0.182
+    },
+    {
+      "source": "unsubmitted-reclaim",
+      "attempts": 7,
+      "success": 1,
+      "roi": 0.143
+    },
+    {
+      "source": "pending_super_draft",
       "attempts": 3,
       "success": 0,
       "roi": 0.0
     },
     {
+      "source": "ceo-topup-struct",
+      "attempts": 5,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
       "source": "super_factory_usa",
-      "attempts": 1,
+      "attempts": 9,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "auto_super_submit",
+      "attempts": 3,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "manual-recipe-multi",
+      "attempts": 3,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "ceo-topup-goalattacker",
       "attempts": 2,
       "success": 0,
       "roi": 0.0
     },
     {
-      "source": "clean",
-      "attempts": 1,
-      "success": 0,
-      "roi": 0.0
-    },
-    {
-      "source": "clean2",
-      "attempts": 1,
+      "source": "goal_guard",
+      "attempts": 2,
       "success": 0,
       "roi": 0.0
     }
