@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T14:50:19.837195+08:00",
+  "generated_at": "2026-12-24T15:52:03.657054+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -48,8 +48,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1239,
-      "last_429": "2026-12-24T14:43:43",
+      "hits": 1242,
+      "last_429": "2026-12-24T15:40:25",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -57,7 +57,8 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×6, PROD_CORRELATION×4"
+      "今日主要拒绝原因: CLUSTER_TEST×9, SELF_CORRELATION×9",
+      "低产来源已自动熔断(让出配额): ceo-topup-struct:REGULAR"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -113,29 +114,43 @@
   "daily_goal": {
     "day": "2026-12-24",
     "reg": {
-      "done": 3,
+      "done": 4,
       "target": 4,
-      "gap": 1
+      "gap": 0
     },
     "super": {
-      "done": 0,
+      "done": 1,
       "target": 1,
-      "gap": 1
+      "gap": 0
     },
-    "achieved": false,
+    "achieved": true,
     "verdicts": {
-      "SKIP_COOLDOWN": 27,
-      "REJECTED": 17,
-      "INFLIGHT": 7,
-      "SKIP_DUP": 2,
-      "SUCCESS": 3
+      "SKIP_COOLDOWN": 30,
+      "REJECTED": 43,
+      "INFLIGHT": 8,
+      "SKIP_DUP": 3,
+      "SUCCESS": 5,
+      "DEFER_QUOTA": 9,
+      "SKIP_LOWSRC": 1
     },
     "top_reasons": {
-      "SELF_CORRELATION": 6,
-      "PROD_CORRELATION": 4,
-      "CLUSTER_TEST": 2
+      "CLUSTER_TEST": 9,
+      "SELF_CORRELATION": 9,
+      "PROD_CORRELATION": 6,
+      "CONCENTRATED_WEIGHT": 2,
+      "LOW_SUB_UNIVERSE_SHARPE": 1
     },
     "recent_successes": [
+      {
+        "alpha": "QPNwE***",
+        "sharpe": 4.09,
+        "source": "ortho-breaker"
+      },
+      {
+        "alpha": "zq2lK***",
+        "sharpe": 2.91,
+        "source": "unsubmitted-reclaim"
+      },
       {
         "alpha": "1YlRo***",
         "sharpe": 2.92,
@@ -239,32 +254,38 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=174s (阈值 1200s)"
+        "detail": "日志 age=227s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=39s (阈值 5400s)"
+        "detail": "日志 age=824s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=59s (阈值 10800s)"
+        "detail": "日志 age=24s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=928708s (阈值 10800s)"
+        "detail": "日志 age=932023s (阈值 10800s)"
       }
     ]
   },
   "roi": [
+    {
+      "source": "ortho-breaker",
+      "attempts": 1,
+      "success": 1,
+      "roi": 1.0
+    },
     {
       "source": "clean",
       "attempts": 3,
@@ -273,55 +294,49 @@
     },
     {
       "source": "clean2",
-      "attempts": 11,
+      "attempts": 12,
       "success": 2,
-      "roi": 0.182
+      "roi": 0.167
     },
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 7,
+      "attempts": 8,
       "success": 1,
-      "roi": 0.143
+      "roi": 0.125
     },
     {
       "source": "pending_super_draft",
-      "attempts": 3,
-      "success": 0,
-      "roi": 0.0
-    },
-    {
-      "source": "ceo-topup-struct",
       "attempts": 5,
       "success": 0,
       "roi": 0.0
     },
     {
+      "source": "ceo-topup-struct",
+      "attempts": 10,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
       "source": "super_factory_usa",
-      "attempts": 9,
+      "attempts": 10,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "auto_super_submit",
-      "attempts": 3,
+      "attempts": 4,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "manual-recipe-multi",
-      "attempts": 3,
+      "attempts": 4,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "ceo-topup-goalattacker",
-      "attempts": 2,
-      "success": 0,
-      "roi": 0.0
-    },
-    {
-      "source": "goal_guard",
-      "attempts": 2,
+      "attempts": 4,
       "success": 0,
       "roi": 0.0
     }
