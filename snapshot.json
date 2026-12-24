@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T17:54:45.020398+08:00",
+  "generated_at": "2026-12-24T18:55:52.183303+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -58,7 +58,7 @@
     },
     "risk_signals": [
       "今日主要拒绝原因: CLUSTER_TEST×9, SELF_CORRELATION×9",
-      "低产来源已自动熔断(让出配额): ceo-topup-struct:REGULAR"
+      "低产来源已自动熔断(让出配额): ceo-topup-goalattacker:REGULAR, ceo-topup-struct:REGULAR"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -130,7 +130,7 @@
       "INFLIGHT": 8,
       "SKIP_DUP": 3,
       "SUCCESS": 5,
-      "DEFER_QUOTA": 14,
+      "DEFER_QUOTA": 16,
       "SKIP_LOWSRC": 3
     },
     "top_reasons": {
@@ -240,7 +240,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程"
+        "detail": "进程 ,62252"
       },
       {
         "name": "autonomic_daemon",
@@ -254,28 +254,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=184s (阈值 1200s)"
+        "detail": "日志 age=57s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": false,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=8579s (阈值 5400s)"
+        "detail": "日志 age=12351s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=6606s (阈值 10800s)"
+        "detail": "日志 age=10378s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=939778s (阈值 10800s)"
+        "detail": "日志 age=943550s (阈值 10800s)"
       }
     ]
   },
@@ -336,7 +336,7 @@
     },
     {
       "source": "ceo-topup-goalattacker",
-      "attempts": 8,
+      "attempts": 10,
       "success": 0,
       "roi": 0.0
     }
