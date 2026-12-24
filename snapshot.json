@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T07:41:44.460176+08:00",
+  "generated_at": "2026-12-24T08:42:54.115681+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -48,8 +48,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1218,
-      "last_429": "2026-12-24T06:46:49",
+      "hits": 1222,
+      "last_429": "2026-12-24T08:15:09",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -127,10 +127,10 @@
     "verdicts": {
       "SKIP_COOLDOWN": 32,
       "SKIP_REALCORR": 9,
-      "REJECTED": 166,
+      "REJECTED": 168,
       "SKIP_DUP": 34,
       "INFLIGHT": 23,
-      "SKIP_LOWSRC": 281,
+      "SKIP_LOWSRC": 304,
       "SUCCESS": 3
     },
     "top_reasons": {
@@ -250,28 +250,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=172s (阈值 1200s)"
+        "detail": "日志 age=86s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=56s (阈值 5400s)"
+        "detail": "日志 age=13s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=101s (阈值 10800s)"
+        "detail": "日志 age=163s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=902865s (阈值 10800s)"
+        "detail": "日志 age=906678s (阈值 10800s)"
       }
     ]
   },
@@ -655,9 +655,9 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 40,
-    "last_ts": "2026-12-23T22:10:06+00:00",
-    "duration_s": 3.0,
+    "rounds_total": 41,
+    "last_ts": "2026-12-24T00:10:06+00:00",
+    "duration_s": 2.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
@@ -665,9 +665,9 @@
     "arena": {
       "a": "openclaw_researcher",
       "b": "novelty_agent",
-      "winner": "openclaw_researcher",
-      "score_a": 0.344,
-      "score_b": 0.626
+      "winner": "novelty_agent",
+      "score_a": 0.368,
+      "score_b": 0.651
     },
     "reflect_lines": 11
   },
