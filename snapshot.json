@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T00:47:02.433106+08:00",
+  "generated_at": "2026-12-26T01:48:11.764703+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -48,8 +48,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1298,
-      "last_429": "2026-12-26T00:41:12",
+      "hits": 1303,
+      "last_429": "2026-12-26T01:23:47",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -125,13 +125,13 @@
     },
     "achieved": false,
     "verdicts": {
-      "SKIP_COOLDOWN": 65,
-      "REJECTED": 117,
+      "SKIP_COOLDOWN": 67,
+      "REJECTED": 122,
       "SUCCESS": 1,
       "SKIP_DUP": 11,
       "INFLIGHT": 12,
       "SKIP_REALCORR": 7,
-      "SKIP_LOWSRC": 143
+      "SKIP_LOWSRC": 154
     },
     "top_reasons": {
       "SELF_CORRELATION": 22,
@@ -235,28 +235,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=131s (阈值 1200s)"
+        "detail": "日志 age=0s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=148s (阈值 5400s)"
+        "detail": "日志 age=388s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=138s (阈值 10800s)"
+        "detail": "日志 age=139s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=1051027s (阈值 10800s)"
+        "detail": "日志 age=1054502s (阈值 10800s)"
       }
     ]
   },
@@ -305,7 +305,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 21,
+      "attempts": 23,
       "success": 0,
       "roi": 0.0
     },
@@ -317,7 +317,7 @@
     },
     {
       "source": "auto_super_submit_super_s",
-      "attempts": 6,
+      "attempts": 9,
       "success": 0,
       "roi": 0.0
     }
