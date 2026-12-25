@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T04:51:37.596426+08:00",
+  "generated_at": "2026-12-26T05:52:47.267885+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -46,10 +46,10 @@
       "webinar_autopilot"
     ],
     "rate": {
-      "cooling": false,
-      "remain": 0.0,
-      "hits": 1322,
-      "last_429": "2026-12-26T04:41:45",
+      "cooling": true,
+      "remain": 52.7,
+      "hits": 1328,
+      "last_429": "2026-12-26T05:52:30",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -125,18 +125,18 @@
     },
     "achieved": false,
     "verdicts": {
-      "SKIP_COOLDOWN": 78,
-      "REJECTED": 132,
+      "SKIP_COOLDOWN": 83,
+      "REJECTED": 135,
       "SUCCESS": 1,
       "SKIP_DUP": 11,
       "INFLIGHT": 12,
       "SKIP_REALCORR": 7,
-      "SKIP_LOWSRC": 172
+      "SKIP_LOWSRC": 182
     },
     "top_reasons": {
       "PROD_CORRELATION": 23,
       "SELF_CORRELATION": 22,
-      "CLUSTER_TEST": 17,
+      "CLUSTER_TEST": 18,
       "LOW_2Y_SHARPE": 6,
       "LOW_SUB_UNIVERSE_SHARPE": 6,
       "CONCENTRATED_WEIGHT": 1
@@ -235,28 +235,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=46s (阈值 1200s)"
+        "detail": "日志 age=135s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=29s (阈值 5400s)"
+        "detail": "日志 age=139s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=123s (阈值 10800s)"
+        "detail": "日志 age=38s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=1065341s (阈值 10800s)"
+        "detail": "日志 age=1069365s (阈值 10800s)"
       }
     ]
   },
@@ -305,7 +305,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 28,
+      "attempts": 31,
       "success": 0,
       "roi": 0.0
     },
