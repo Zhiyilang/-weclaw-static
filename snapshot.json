@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T02:49:19.081170+08:00",
+  "generated_at": "2026-12-26T03:50:30.961660+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -46,10 +46,10 @@
       "webinar_autopilot"
     ],
     "rate": {
-      "cooling": false,
-      "remain": 0.0,
-      "hits": 1308,
-      "last_429": "2026-12-26T02:39:36",
+      "cooling": true,
+      "remain": 106.9,
+      "hits": 1314,
+      "last_429": "2026-12-26T03:47:20",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -125,13 +125,13 @@
     },
     "achieved": false,
     "verdicts": {
-      "SKIP_COOLDOWN": 69,
-      "REJECTED": 124,
+      "SKIP_COOLDOWN": 72,
+      "REJECTED": 128,
       "SUCCESS": 1,
       "SKIP_DUP": 11,
       "INFLIGHT": 12,
       "SKIP_REALCORR": 7,
-      "SKIP_LOWSRC": 156
+      "SKIP_LOWSRC": 162
     },
     "top_reasons": {
       "SELF_CORRELATION": 22,
@@ -235,28 +235,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=71s (阈值 1200s)"
+        "detail": "日志 age=10s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=74s (阈值 5400s)"
+        "detail": "日志 age=277s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=152s (阈值 10800s)"
+        "detail": "日志 age=66s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=1058509s (阈值 10800s)"
+        "detail": "日志 age=1062006s (阈值 10800s)"
       }
     ]
   },
@@ -305,13 +305,13 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 24,
+      "attempts": 27,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "ceo-topup-relval",
-      "attempts": 2,
+      "attempts": 3,
       "success": 0,
       "roi": 0.0
     },
