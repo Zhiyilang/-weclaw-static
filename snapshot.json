@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T23:45:37.991146+08:00",
+  "generated_at": "2026-12-26T00:47:02.433106+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -48,8 +48,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1292,
-      "last_429": "2026-12-25T23:12:10",
+      "hits": 1298,
+      "last_429": "2026-12-26T00:41:12",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -125,13 +125,13 @@
     },
     "achieved": false,
     "verdicts": {
-      "SKIP_COOLDOWN": 61,
-      "REJECTED": 113,
+      "SKIP_COOLDOWN": 65,
+      "REJECTED": 117,
       "SUCCESS": 1,
       "SKIP_DUP": 11,
       "INFLIGHT": 12,
       "SKIP_REALCORR": 7,
-      "SKIP_LOWSRC": 135
+      "SKIP_LOWSRC": 143
     },
     "top_reasons": {
       "SELF_CORRELATION": 22,
@@ -235,28 +235,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=244s (阈值 1200s)"
+        "detail": "日志 age=131s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=25s (阈值 5400s)"
+        "detail": "日志 age=148s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=8s (阈值 10800s)"
+        "detail": "日志 age=138s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=1047539s (阈值 10800s)"
+        "detail": "日志 age=1051027s (阈值 10800s)"
       }
     ]
   },
@@ -305,7 +305,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 19,
+      "attempts": 21,
       "success": 0,
       "roi": 0.0
     },
@@ -317,7 +317,7 @@
     },
     {
       "source": "auto_super_submit_super_s",
-      "attempts": 4,
+      "attempts": 6,
       "success": 0,
       "roi": 0.0
     }
@@ -640,19 +640,19 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 46,
-    "last_ts": "2026-12-25T12:30:07+00:00",
+    "rounds_total": 42,
+    "last_ts": "2026-12-25T16:10:08+00:00",
     "duration_s": 5.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
     "backlog": 300,
     "arena": {
-      "a": "risk_agent",
-      "b": "openclaw_researcher",
+      "a": "openclaw_researcher",
+      "b": "risk_agent",
       "winner": "risk_agent",
-      "score_a": 0.86,
-      "score_b": 0.819
+      "score_a": 0.626,
+      "score_b": 0.753
     },
     "reflect_lines": 11
   },
