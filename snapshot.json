@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T14:48:10.326428+08:00",
+  "generated_at": "2026-12-25T15:49:16.058750+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,8 +16,8 @@
   ],
   "elite_total": 28,
   "system": {
-    "daemons_total": 25,
-    "daemons_alive": 25,
+    "daemons_total": 24,
+    "daemons_alive": 24,
     "daemon_names": [
       "agent_keeper",
       "alphaos_dash",
@@ -27,7 +27,6 @@
       "brain_budget",
       "dashboard_watchdog",
       "decorr_feeder",
-      "deepseek_income",
       "deepseek_miner",
       "forum_hub",
       "goal_attacker",
@@ -46,10 +45,10 @@
       "webinar_autopilot"
     ],
     "rate": {
-      "cooling": false,
-      "remain": 0.0,
-      "hits": 1250,
-      "last_429": "2026-12-25T14:31:02",
+      "cooling": true,
+      "remain": 65.8,
+      "hits": 1256,
+      "last_429": "2026-12-25T15:45:55",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -57,8 +56,8 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: CLUSTER_TEST×6, PROD_CORRELATION×5",
-      "低产来源已自动熔断(让出配额): ceo-topup-struct:REGULAR"
+      "今日主要拒绝原因: SELF_CORRELATION×13, CLUSTER_TEST×12",
+      "低产来源已自动熔断(让出配额): ceo-topup-struct:REGULAR, unsubmitted-reclaim:REGULAR"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -125,18 +124,18 @@
     },
     "achieved": false,
     "verdicts": {
-      "SKIP_COOLDOWN": 18,
-      "REJECTED": 19,
+      "SKIP_COOLDOWN": 27,
+      "REJECTED": 57,
       "SUCCESS": 1,
-      "SKIP_DUP": 7,
-      "INFLIGHT": 9,
+      "SKIP_DUP": 10,
+      "INFLIGHT": 10,
       "SKIP_REALCORR": 5,
-      "SKIP_LOWSRC": 1
+      "SKIP_LOWSRC": 86
     },
     "top_reasons": {
-      "CLUSTER_TEST": 6,
-      "PROD_CORRELATION": 5,
-      "SELF_CORRELATION": 4,
+      "SELF_CORRELATION": 13,
+      "CLUSTER_TEST": 12,
+      "PROD_CORRELATION": 11,
       "LOW_2Y_SHARPE": 2
     },
     "recent_successes": [
@@ -233,28 +232,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=139s (阈值 1200s)"
+        "detail": "日志 age=248s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=137s (阈值 5400s)"
+        "detail": "日志 age=231s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=51s (阈值 10800s)"
+        "detail": "日志 age=11s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=1014733s (阈值 10800s)"
+        "detail": "日志 age=1018743s (阈值 10800s)"
       }
     ]
   },
@@ -267,37 +266,55 @@
     },
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 9,
+      "attempts": 11,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "ceo-topup-goalattacker",
-      "attempts": 6,
+      "attempts": 7,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "ceo-topup-struct",
-      "attempts": 10,
+      "attempts": 11,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "manual-recipe-multi",
-      "attempts": 4,
+      "attempts": 5,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "goal_guard",
-      "attempts": 1,
+      "attempts": 2,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "window1301-reg",
       "attempts": 4,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "pending_super_draft",
+      "attempts": 5,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "ceo-topup-relval",
+      "attempts": 1,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "auto_super_submit_super_s",
+      "attempts": 1,
       "success": 0,
       "roi": 0.0
     }
@@ -501,8 +518,8 @@
   },
   "daemons": {
     "total": 25,
-    "running": 25,
-    "stopped": 0,
+    "running": 24,
+    "stopped": 1,
     "items": [
       {
         "name": "agent_keeper",
@@ -538,7 +555,7 @@
       },
       {
         "name": "deepseek_income",
-        "up": true
+        "up": false
       },
       {
         "name": "deepseek_miner",
