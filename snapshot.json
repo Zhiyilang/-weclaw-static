@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T14:53:12.682014+08:00",
+  "generated_at": "2026-12-26T15:54:22.764621+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -55,8 +55,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1350,
-      "last_429": "2026-12-26T14:05:38",
+      "hits": 1353,
+      "last_429": "2026-12-26T15:17:34",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -64,7 +64,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×9, PROD_CORRELATION×6"
+      "今日主要拒绝原因: SELF_CORRELATION×10, PROD_CORRELATION×8"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -132,13 +132,13 @@
     "achieved": false,
     "verdicts": {
       "SKIP_DUP": 1,
-      "SKIP_COOLDOWN": 34,
-      "REJECTED": 15
+      "SKIP_COOLDOWN": 38,
+      "REJECTED": 21
     },
     "top_reasons": {
-      "SELF_CORRELATION": 9,
-      "PROD_CORRELATION": 6,
-      "CLUSTER_TEST": 3
+      "SELF_CORRELATION": 10,
+      "PROD_CORRELATION": 8,
+      "CLUSTER_TEST": 5
     },
     "recent_successes": []
   },
@@ -228,35 +228,35 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=122s (阈值 1200s)"
+        "detail": "日志 age=134s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=122s (阈值 5400s)"
+        "detail": "日志 age=48s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=310s (阈值 10800s)"
+        "detail": "日志 age=307s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=1101721s (阈值 10800s)"
+        "detail": "日志 age=1105373s (阈值 10800s)"
       }
     ]
   },
   "roi": [
     {
       "source": "pending_super_draft",
-      "attempts": 5,
+      "attempts": 7,
       "success": 0,
       "roi": 0.0
     },
@@ -280,18 +280,24 @@
     },
     {
       "source": "ceo-topup-1226-live",
-      "attempts": 3,
+      "attempts": 5,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "ceo-topup-struct",
-      "attempts": 1,
+      "attempts": 4,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "ceo-topup-ga",
+      "attempts": 3,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "auto_super_submit_super_s",
       "attempts": 1,
       "success": 0,
       "roi": 0.0
