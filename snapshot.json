@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T06:56:15.707228+08:00",
+  "generated_at": "2026-12-27T07:42:06.887047+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,8 +16,8 @@
   ],
   "elite_total": 28,
   "system": {
-    "daemons_total": 27,
-    "daemons_alive": 27,
+    "daemons_total": 28,
+    "daemons_alive": 28,
     "daemon_names": [
       "agent_keeper",
       "alphaos_dash",
@@ -25,6 +25,7 @@
       "alphaos_orch",
       "autonomic_daemon",
       "brain_budget",
+      "chn_cac_risk72",
       "dashboard_watchdog",
       "deepseek_income",
       "forum_comment",
@@ -50,8 +51,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1383,
-      "last_429": "2026-12-27T05:26:36",
+      "hits": 1384,
+      "last_429": "2026-12-27T07:04:57",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -59,7 +60,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×115, PROD_CORRELATION×99",
+      "今日主要拒绝原因: SELF_CORRELATION×117, PROD_CORRELATION×99",
       "低产来源已自动熔断(让出配额): ceo-topup-1226-live:REGULAR, ceo-topup-ga:REGULAR, ceo-topup-struct:REGULAR, manual-recipe-multi:REGULAR"
     ],
     "scope_summary": {
@@ -128,18 +129,19 @@
     "achieved": false,
     "verdicts": {
       "SKIP_DUP": 18,
-      "SKIP_COOLDOWN": 126,
-      "REJECTED": 186,
+      "SKIP_COOLDOWN": 133,
+      "REJECTED": 198,
       "SUCCESS": 3,
       "SKIP_LOWSRC": 36,
-      "SKIP_REALCORR": 3
+      "SKIP_REALCORR": 6
     },
     "top_reasons": {
-      "SELF_CORRELATION": 115,
-      "PROD_CORRELATION": 99,
-      "CLUSTER_TEST": 52,
+      "SELF_CORRELATION": 120,
+      "PROD_CORRELATION": 101,
+      "CLUSTER_TEST": 54,
       "LOW_2Y_SHARPE": 6,
-      "CONCENTRATED_WEIGHT": 1
+      "CONCENTRATED_WEIGHT": 1,
+      "LOW_SUB_UNIVERSE_SHARPE": 1
     },
     "recent_successes": [
       {
@@ -245,53 +247,53 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=143s (阈值 1200s)"
+        "detail": "日志 age=145s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=69s (阈值 5400s)"
+        "detail": "日志 age=32s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=181s (阈值 10800s)"
+        "detail": "日志 age=27s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=1159645s (阈值 10800s)"
+        "detail": "日志 age=1161864s (阈值 10800s)"
       }
     ]
   },
   "roi": [
     {
       "source": "auto_super_submit_super_s",
-      "attempts": 6,
-      "success": 1,
-      "roi": 0.167
-    },
-    {
-      "source": "ceo-topup-1226-rescue",
       "attempts": 8,
       "success": 1,
       "roi": 0.125
     },
     {
-      "source": "unsubmitted-reclaim",
-      "attempts": 40,
+      "source": "ceo-topup-1226-rescue",
+      "attempts": 9,
       "success": 1,
-      "roi": 0.025
+      "roi": 0.111
+    },
+    {
+      "source": "unsubmitted-reclaim",
+      "attempts": 42,
+      "success": 1,
+      "roi": 0.024
     },
     {
       "source": "pending_super_draft",
-      "attempts": 34,
+      "attempts": 36,
       "success": 0,
       "roi": 0.0
     },
@@ -303,7 +305,7 @@
     },
     {
       "source": "manual-recipe-multi",
-      "attempts": 16,
+      "attempts": 17,
       "success": 0,
       "roi": 0.0
     },
@@ -327,7 +329,7 @@
     },
     {
       "source": "ceo-topup-ga",
-      "attempts": 24,
+      "attempts": 26,
       "success": 0,
       "roi": 0.0
     }
@@ -531,8 +533,8 @@
   },
   "daemons": {
     "total": 32,
-    "running": 27,
-    "stopped": 5,
+    "running": 28,
+    "stopped": 4,
     "items": [
       {
         "name": "agent_keeper",
@@ -560,7 +562,7 @@
       },
       {
         "name": "chn_cac_risk72",
-        "up": false
+        "up": true
       },
       {
         "name": "dashboard_watchdog",
