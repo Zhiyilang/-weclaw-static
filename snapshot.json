@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T14:49:53.286844+08:00",
+  "generated_at": "2026-12-27T19:55:50.238181+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,8 +16,8 @@
   ],
   "elite_total": 28,
   "system": {
-    "daemons_total": 27,
-    "daemons_alive": 27,
+    "daemons_total": 25,
+    "daemons_alive": 25,
     "daemon_names": [
       "agent_keeper",
       "alphaos_dash",
@@ -29,7 +29,6 @@
       "deepseek_income",
       "forum_comment",
       "forum_hub",
-      "goal_attacker",
       "goal_first_gate",
       "goal_replay",
       "intel_quota_lane",
@@ -38,7 +37,6 @@
       "ops_server",
       "perpetual_watchdog",
       "quant_console",
-      "relval_multi",
       "revenue_guard",
       "spc_daemon",
       "strategy_scheduler",
@@ -50,8 +48,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1390,
-      "last_429": "2026-12-27T14:44:29",
+      "hits": 1396,
+      "last_429": "2026-12-27T16:34:49",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -59,7 +57,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×21, PROD_CORRELATION×19"
+      "今日主要拒绝原因: SELF_CORRELATION×37, PROD_CORRELATION×25"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -115,31 +113,48 @@
   "daily_goal": {
     "day": "2026-12-27",
     "reg": {
-      "done": 3,
+      "done": 4,
       "target": 4,
-      "gap": 1
+      "gap": 0
     },
     "super": {
-      "done": 0,
+      "done": 1,
       "target": 1,
-      "gap": 1
+      "gap": 0
     },
-    "achieved": false,
+    "achieved": true,
     "verdicts": {
-      "SUCCESS": 2,
-      "REJECTED": 49,
-      "SKIP_COOLDOWN": 29,
+      "SUCCESS": 5,
+      "REJECTED": 75,
+      "SKIP_COOLDOWN": 44,
       "SKIP_DUP": 6,
-      "SKIP_LOWSRC": 7
+      "SKIP_LOWSRC": 7,
+      "DEFER_QUOTA": 9,
+      "SKIP_REALCORR": 1
     },
     "top_reasons": {
-      "SELF_CORRELATION": 21,
-      "PROD_CORRELATION": 19,
-      "CLUSTER_TEST": 6,
+      "SELF_CORRELATION": 37,
+      "PROD_CORRELATION": 25,
+      "CLUSTER_TEST": 7,
       "CONCENTRATED_WEIGHT": 1,
       "LOW_SUB_UNIVERSE_SHARPE": 1
     },
     "recent_successes": [
+      {
+        "alpha": "kqG17***",
+        "sharpe": 3.93,
+        "source": "ortho-breaker"
+      },
+      {
+        "alpha": "RRzk0***",
+        "sharpe": 2.35,
+        "source": "unsubmitted-reclaim"
+      },
+      {
+        "alpha": "e7G2v***",
+        "sharpe": 2.46,
+        "source": "unsubmitted-reclaim"
+      },
       {
         "alpha": "2r6Zp***",
         "sharpe": 2.26,
@@ -154,7 +169,7 @@
   },
   "health": {
     "total": 15,
-    "ok": 14,
+    "ok": 13,
     "items": [
       {
         "name": "submit_gateway",
@@ -224,7 +239,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程"
+        "detail": "进程 ,87212"
       },
       {
         "name": "autonomic_daemon",
@@ -238,28 +253,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=48s (阈值 1200s)"
+        "detail": "日志 age=5s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=66s (阈值 5400s)"
+        "detail": "日志 age=1801s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
-        "ok": true,
+        "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=589s (阈值 10800s)"
+        "detail": "日志 age=11393s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=1188051s (阈值 10800s)"
+        "detail": "日志 age=1206609s (阈值 10800s)"
       }
     ]
   },
@@ -271,10 +286,16 @@
       "roi": 1.0
     },
     {
-      "source": "unsubmitted-reclaim",
-      "attempts": 15,
+      "source": "ortho-breaker",
+      "attempts": 1,
       "success": 1,
-      "roi": 0.067
+      "roi": 1.0
+    },
+    {
+      "source": "unsubmitted-reclaim",
+      "attempts": 20,
+      "success": 2,
+      "roi": 0.1
     },
     {
       "source": "window1301-reg",
@@ -284,13 +305,13 @@
     },
     {
       "source": "ceo-topup-struct",
-      "attempts": 2,
+      "attempts": 5,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "pending_super_draft",
-      "attempts": 4,
+      "attempts": 11,
       "success": 0,
       "roi": 0.0
     },
@@ -315,12 +336,6 @@
     {
       "source": "ceo-topup-relval",
       "attempts": 3,
-      "success": 0,
-      "roi": 0.0
-    },
-    {
-      "source": "super_factory",
-      "attempts": 1,
       "success": 0,
       "roi": 0.0
     }
@@ -524,8 +539,8 @@
   },
   "daemons": {
     "total": 32,
-    "running": 27,
-    "stopped": 5,
+    "running": 25,
+    "stopped": 7,
     "items": [
       {
         "name": "agent_keeper",
@@ -581,7 +596,7 @@
       },
       {
         "name": "goal_attacker",
-        "up": true
+        "up": false
       },
       {
         "name": "goal_first_gate",
@@ -621,7 +636,7 @@
       },
       {
         "name": "relval_multi",
-        "up": true
+        "up": false
       },
       {
         "name": "revenue_guard",
@@ -688,7 +703,7 @@
     "reflect_lines": 11
   },
   "intel": {
-    "ts": "2026-12-26 11:57:03 UTC",
+    "ts": "2026-12-27 11:35:06 UTC",
     "arxiv": 50,
     "powerpool": 8,
     "powerpool_good": 0,
