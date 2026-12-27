@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T09:44:20.837855+08:00",
+  "generated_at": "2026-12-27T10:45:28.227536+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,8 +16,8 @@
   ],
   "elite_total": 28,
   "system": {
-    "daemons_total": 27,
-    "daemons_alive": 27,
+    "daemons_total": 28,
+    "daemons_alive": 28,
     "daemon_names": [
       "agent_keeper",
       "alphaos_dash",
@@ -25,6 +25,7 @@
       "alphaos_orch",
       "autonomic_daemon",
       "brain_budget",
+      "chn_cac_risk72",
       "dashboard_watchdog",
       "deepseek_income",
       "forum_comment",
@@ -59,7 +60,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×139, PROD_CORRELATION×118",
+      "今日主要拒绝原因: SELF_CORRELATION×142, PROD_CORRELATION×119",
       "低产来源已自动熔断(让出配额): ceo-topup-1226-live:REGULAR, ceo-topup-ga:REGULAR, ceo-topup-relval:REGULAR, ceo-topup-struct:REGULAR"
     ],
     "scope_summary": {
@@ -116,9 +117,9 @@
   "daily_goal": {
     "day": "2026-12-26",
     "reg": {
-      "done": 3,
+      "done": 4,
       "target": 4,
-      "gap": 1
+      "gap": 0
     },
     "super": {
       "done": 0,
@@ -128,21 +129,27 @@
     "achieved": false,
     "verdicts": {
       "SKIP_DUP": 20,
-      "SKIP_COOLDOWN": 147,
-      "REJECTED": 224,
-      "SUCCESS": 3,
+      "SKIP_COOLDOWN": 152,
+      "REJECTED": 230,
+      "SUCCESS": 4,
       "SKIP_LOWSRC": 39,
-      "SKIP_REALCORR": 8
+      "SKIP_REALCORR": 8,
+      "DEFER_QUOTA": 1
     },
     "top_reasons": {
-      "SELF_CORRELATION": 139,
-      "PROD_CORRELATION": 118,
+      "SELF_CORRELATION": 142,
+      "PROD_CORRELATION": 119,
       "CLUSTER_TEST": 62,
       "LOW_2Y_SHARPE": 6,
       "CONCENTRATED_WEIGHT": 1,
       "LOW_SUB_UNIVERSE_SHARPE": 1
     },
     "recent_successes": [
+      {
+        "alpha": "blzPY***",
+        "sharpe": 3.63,
+        "source": "unsubmitted-reclaim"
+      },
       {
         "alpha": "mL721***",
         "sharpe": 2.73,
@@ -246,28 +253,28 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=54s (阈值 1200s)"
+        "detail": "日志 age=102s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=44s (阈值 5400s)"
+        "detail": "日志 age=19s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=72s (阈值 10800s)"
+        "detail": "日志 age=227s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
         "tier": "L2",
         "ok": false,
         "desc": "当日唯一破墙线:历史 ACTIVE 签名黑名单 + 全局租约",
-        "detail": "日志 age=1169757s (阈值 10800s)"
+        "detail": "日志 age=1173508s (阈值 10800s)"
       }
     ]
   },
@@ -286,9 +293,9 @@
     },
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 55,
-      "success": 1,
-      "roi": 0.018
+      "attempts": 56,
+      "success": 2,
+      "roi": 0.036
     },
     {
       "source": "pending_super_draft",
@@ -532,8 +539,8 @@
   },
   "daemons": {
     "total": 32,
-    "running": 27,
-    "stopped": 5,
+    "running": 28,
+    "stopped": 4,
     "items": [
       {
         "name": "agent_keeper",
@@ -561,7 +568,7 @@
       },
       {
         "name": "chn_cac_risk72",
-        "up": false
+        "up": true
       },
       {
         "name": "dashboard_watchdog",
