@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T02:51:36.995283+08:00",
+  "generated_at": "2026-12-29T03:52:18.126889+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -57,7 +57,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×106, PROD_CORRELATION×74",
+      "今日主要拒绝原因: SELF_CORRELATION×114, PROD_CORRELATION×75",
       "低产来源已自动熔断(让出配额): auto_super_submit_super_sprint:REGULAR, ceo-topup-struct:REGULAR, manual-recipe-multi:REGULAR"
     ],
     "scope_summary": {
@@ -126,8 +126,8 @@
     "achieved": false,
     "verdicts": {
       "SKIP_REALCORR": 11,
-      "REJECTED": 166,
-      "SKIP_COOLDOWN": 88,
+      "REJECTED": 178,
+      "SKIP_COOLDOWN": 90,
       "SKIP_DUP": 13,
       "SKIP_LOWSRC": 61,
       "SUCCESS": 4,
@@ -135,9 +135,9 @@
       "DEFER_QUOTA": 2
     },
     "top_reasons": {
-      "SELF_CORRELATION": 106,
-      "PROD_CORRELATION": 74,
-      "CLUSTER_TEST": 30,
+      "SELF_CORRELATION": 114,
+      "PROD_CORRELATION": 75,
+      "CLUSTER_TEST": 32,
       "LOW_2Y_SHARPE": 2,
       "CONCENTRATED_WEIGHT": 1,
       "LOW_SUB_UNIVERSE_SHARPE": 1
@@ -251,21 +251,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=508s (阈值 1200s)"
+        "detail": "日志 age=43s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=247s (阈值 5400s)"
+        "detail": "日志 age=151s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=12871s (阈值 10800s)"
+        "detail": "日志 age=16604s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -291,7 +291,7 @@
     },
     {
       "source": "unsubmitted-super-reclaim",
-      "attempts": 28,
+      "attempts": 36,
       "success": 0,
       "roi": 0.0
     },
@@ -327,13 +327,13 @@
     },
     {
       "source": "super_factory_usa",
-      "attempts": 11,
+      "attempts": 12,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "pending_super_draft",
-      "attempts": 21,
+      "attempts": 22,
       "success": 0,
       "roi": 0.0
     }
