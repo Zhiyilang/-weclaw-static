@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T01:51:00.099028+08:00",
+  "generated_at": "2026-12-29T02:51:36.995283+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -57,7 +57,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×94, PROD_CORRELATION×74",
+      "今日主要拒绝原因: SELF_CORRELATION×106, PROD_CORRELATION×74",
       "低产来源已自动熔断(让出配额): auto_super_submit_super_sprint:REGULAR, ceo-topup-struct:REGULAR, manual-recipe-multi:REGULAR"
     ],
     "scope_summary": {
@@ -126,8 +126,8 @@
     "achieved": false,
     "verdicts": {
       "SKIP_REALCORR": 11,
-      "REJECTED": 152,
-      "SKIP_COOLDOWN": 85,
+      "REJECTED": 166,
+      "SKIP_COOLDOWN": 88,
       "SKIP_DUP": 13,
       "SKIP_LOWSRC": 61,
       "SUCCESS": 4,
@@ -135,9 +135,9 @@
       "DEFER_QUOTA": 2
     },
     "top_reasons": {
-      "SELF_CORRELATION": 94,
+      "SELF_CORRELATION": 106,
       "PROD_CORRELATION": 74,
-      "CLUSTER_TEST": 28,
+      "CLUSTER_TEST": 30,
       "LOW_2Y_SHARPE": 2,
       "CONCENTRATED_WEIGHT": 1,
       "LOW_SUB_UNIVERSE_SHARPE": 1
@@ -167,7 +167,7 @@
   },
   "health": {
     "total": 15,
-    "ok": 14,
+    "ok": 13,
     "items": [
       {
         "name": "submit_gateway",
@@ -251,21 +251,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=333s (阈值 1200s)"
+        "detail": "日志 age=508s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=334s (阈值 5400s)"
+        "detail": "日志 age=247s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
-        "ok": true,
+        "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=9113s (阈值 10800s)"
+        "detail": "日志 age=12871s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -291,7 +291,7 @@
     },
     {
       "source": "unsubmitted-super-reclaim",
-      "attempts": 20,
+      "attempts": 28,
       "success": 0,
       "roi": 0.0
     },
@@ -327,13 +327,13 @@
     },
     {
       "source": "super_factory_usa",
-      "attempts": 9,
+      "attempts": 11,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "pending_super_draft",
-      "attempts": 19,
+      "attempts": 21,
       "success": 0,
       "roi": 0.0
     }
@@ -712,19 +712,19 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 39,
-    "last_ts": "2026-12-28T16:10:13+00:00",
-    "duration_s": 9.0,
+    "rounds_total": 40,
+    "last_ts": "2026-12-28T18:10:04+00:00",
+    "duration_s": 2.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
     "backlog": 300,
     "arena": {
-      "a": "risk_agent",
-      "b": "novelty_agent",
+      "a": "novelty_agent",
+      "b": "codex_optimizer",
       "winner": "novelty_agent",
-      "score_a": 0.46,
-      "score_b": 0.634
+      "score_a": 0.753,
+      "score_b": 0.923
     },
     "reflect_lines": 11
   },
