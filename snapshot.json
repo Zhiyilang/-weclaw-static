@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T14:55:59.631712+08:00",
+  "generated_at": "2026-12-28T15:41:26.928854+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -57,7 +57,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×26, PROD_CORRELATION×20",
+      "今日主要拒绝原因: SELF_CORRELATION×29, PROD_CORRELATION×23",
       "低产来源已自动熔断(让出配额): unsubmitted-reclaim:REGULAR"
     ],
     "scope_summary": {
@@ -126,15 +126,15 @@
     "achieved": false,
     "verdicts": {
       "SKIP_REALCORR": 2,
-      "REJECTED": 43,
-      "SKIP_COOLDOWN": 34,
+      "REJECTED": 47,
+      "SKIP_COOLDOWN": 41,
       "SKIP_DUP": 7,
       "SKIP_LOWSRC": 37,
       "SUCCESS": 1
     },
     "top_reasons": {
-      "SELF_CORRELATION": 26,
-      "PROD_CORRELATION": 20,
+      "SELF_CORRELATION": 29,
+      "PROD_CORRELATION": 23,
       "CLUSTER_TEST": 4
     },
     "recent_successes": [
@@ -231,21 +231,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=276s (阈值 1200s)"
+        "detail": "日志 age=34s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=242s (阈值 5400s)"
+        "detail": "日志 age=35s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=401s (阈值 10800s)"
+        "detail": "日志 age=329s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -265,7 +265,7 @@
     },
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 16,
+      "attempts": 19,
       "success": 0,
       "roi": 0.0
     },
@@ -313,7 +313,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 3,
+      "attempts": 4,
       "success": 0,
       "roi": 0.0
     }
