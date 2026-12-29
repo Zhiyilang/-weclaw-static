@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T09:42:01.435540+08:00",
+  "generated_at": "2026-12-29T10:43:06.296441+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -119,20 +119,20 @@
       "gap": 0
     },
     "super": {
-      "done": 0,
+      "done": 1,
       "target": 1,
-      "gap": 1
+      "gap": 0
     },
-    "achieved": false,
+    "achieved": true,
     "verdicts": {
-      "SKIP_REALCORR": 42,
+      "SKIP_REALCORR": 44,
       "REJECTED": 188,
       "SKIP_COOLDOWN": 97,
-      "SKIP_DUP": 18,
+      "SKIP_DUP": 19,
       "SKIP_LOWSRC": 61,
-      "SUCCESS": 4,
+      "SUCCESS": 5,
       "INFLIGHT": 1,
-      "DEFER_QUOTA": 2
+      "DEFER_QUOTA": 4
     },
     "top_reasons": {
       "SELF_CORRELATION": 121,
@@ -143,6 +143,11 @@
       "LOW_SUB_UNIVERSE_SHARPE": 1
     },
     "recent_successes": [
+      {
+        "alpha": "e7Gz6***",
+        "sharpe": 5.75,
+        "source": "ortho-breaker"
+      },
       {
         "alpha": "akzEM***",
         "sharpe": 3.91,
@@ -251,21 +256,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=239s (阈值 1200s)"
+        "detail": "日志 age=385s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=8s (阈值 5400s)"
+        "detail": "日志 age=2175s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=37212s (阈值 10800s)"
+        "detail": "日志 age=40947s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -284,6 +289,12 @@
       "roi": 0.667
     },
     {
+      "source": "ortho-breaker",
+      "attempts": 2,
+      "success": 1,
+      "roi": 0.5
+    },
+    {
       "source": "unsubmitted-reclaim",
       "attempts": 62,
       "success": 2,
@@ -291,7 +302,7 @@
     },
     {
       "source": "unsubmitted-super-reclaim",
-      "attempts": 40,
+      "attempts": 41,
       "success": 0,
       "roi": 0.0
     },
@@ -328,12 +339,6 @@
     {
       "source": "super_factory_usa",
       "attempts": 14,
-      "success": 0,
-      "roi": 0.0
-    },
-    {
-      "source": "pending_super_draft",
-      "attempts": 22,
       "success": 0,
       "roi": 0.0
     }
