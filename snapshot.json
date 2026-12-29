@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T15:48:27.520123+08:00",
+  "generated_at": "2026-12-29T16:49:52.494405+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,13 +16,10 @@
   ],
   "elite_total": 28,
   "system": {
-    "daemons_total": 24,
-    "daemons_alive": 24,
+    "daemons_total": 18,
+    "daemons_alive": 18,
     "daemon_names": [
       "agent_keeper",
-      "alphaos_dash",
-      "alphaos_gw",
-      "alphaos_orch",
       "autonomic_daemon",
       "brain_budget",
       "dashboard_watchdog",
@@ -30,15 +27,12 @@
       "forum_comment",
       "forum_hub",
       "goal_first_gate",
-      "goal_replay",
       "intel_quota_lane",
       "intel_radar",
       "mission_control",
       "ops_server",
-      "perpetual_watchdog",
       "quant_console",
       "revenue_guard",
-      "spc_daemon",
       "strategy_scheduler",
       "submit_gateway",
       "unified_health",
@@ -56,7 +50,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×17, PROD_CORRELATION×17",
+      "今日主要拒绝原因: PROD_CORRELATION×24, SELF_CORRELATION×20",
       "低产来源已自动熔断(让出配额): unsubmitted-reclaim:REGULAR"
     ],
     "scope_summary": {
@@ -124,16 +118,17 @@
     },
     "achieved": false,
     "verdicts": {
-      "REJECTED": 50,
-      "SKIP_COOLDOWN": 47,
-      "SKIP_DUP": 4,
+      "REJECTED": 64,
+      "SKIP_COOLDOWN": 58,
+      "SKIP_DUP": 17,
       "INFLIGHT": 2,
-      "SKIP_LOWSRC": 32,
-      "SKIP_REALCORR": 1
+      "SKIP_LOWSRC": 37,
+      "SKIP_REALCORR": 1,
+      "SKIP_LOWMARGIN": 2
     },
     "top_reasons": {
-      "SELF_CORRELATION": 17,
-      "PROD_CORRELATION": 17,
+      "PROD_CORRELATION": 24,
+      "SELF_CORRELATION": 20,
       "CLUSTER_TEST": 5,
       "LOW_2Y_SHARPE": 1
     },
@@ -253,7 +248,7 @@
   "roi": [
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 14,
+      "attempts": 17,
       "success": 0,
       "roi": 0.0
     },
@@ -511,8 +506,8 @@
   },
   "daemons": {
     "total": 31,
-    "running": 24,
-    "stopped": 7,
+    "running": 18,
+    "stopped": 13,
     "items": [
       {
         "name": "agent_keeper",
@@ -520,15 +515,15 @@
       },
       {
         "name": "alphaos_dash",
-        "up": true
+        "up": false
       },
       {
         "name": "alphaos_gw",
-        "up": true
+        "up": false
       },
       {
         "name": "alphaos_orch",
-        "up": true
+        "up": false
       },
       {
         "name": "autonomic_daemon",
@@ -572,7 +567,7 @@
       },
       {
         "name": "goal_replay",
-        "up": true
+        "up": false
       },
       {
         "name": "intel_quota_lane",
@@ -592,7 +587,7 @@
       },
       {
         "name": "perpetual_watchdog",
-        "up": true
+        "up": false
       },
       {
         "name": "quant_console",
@@ -612,7 +607,7 @@
       },
       {
         "name": "spc_daemon",
-        "up": true
+        "up": false
       },
       {
         "name": "strategy_scheduler",
