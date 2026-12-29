@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T22:41:49.727214+08:00",
+  "generated_at": "2026-12-29T23:42:59.149825+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -50,7 +50,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: PROD_CORRELATION×63, SELF_CORRELATION×57",
+      "今日主要拒绝原因: PROD_CORRELATION×65, SELF_CORRELATION×58",
       "低产来源已自动熔断(让出配额): unsubmitted-reclaim:REGULAR"
     ],
     "scope_summary": {
@@ -118,18 +118,18 @@
     },
     "achieved": false,
     "verdicts": {
-      "REJECTED": 116,
-      "SKIP_COOLDOWN": 84,
+      "REJECTED": 120,
+      "SKIP_COOLDOWN": 88,
       "SKIP_DUP": 17,
       "INFLIGHT": 2,
       "SKIP_LOWSRC": 47,
-      "SKIP_REALCORR": 3,
+      "SKIP_REALCORR": 8,
       "SKIP_LOWMARGIN": 2,
-      "SUCCESS": 1
+      "SUCCESS": 2
     },
     "top_reasons": {
-      "PROD_CORRELATION": 63,
-      "SELF_CORRELATION": 57,
+      "PROD_CORRELATION": 65,
+      "SELF_CORRELATION": 58,
       "CLUSTER_TEST": 20,
       "LOW_2Y_SHARPE": 3
     },
@@ -137,6 +137,11 @@
       {
         "alpha": "9qMjQ***",
         "sharpe": 3.16,
+        "source": "ceo-topup-ga-1226"
+      },
+      {
+        "alpha": "wpGaZ***",
+        "sharpe": 2.82,
         "source": "ceo-topup-ga-1226"
       }
     ]
@@ -255,9 +260,9 @@
   "roi": [
     {
       "source": "ceo-topup-ga",
-      "attempts": 15,
-      "success": 1,
-      "roi": 0.067
+      "attempts": 16,
+      "success": 2,
+      "roi": 0.125
     },
     {
       "source": "unsubmitted-reclaim",
