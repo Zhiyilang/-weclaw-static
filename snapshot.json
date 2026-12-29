@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T06:50:43.705213+08:00",
+  "generated_at": "2026-12-30T07:51:49.890655+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -277,7 +277,7 @@
     },
     {
       "source": "manual-recipe-multi",
-      "attempts": 15,
+      "attempts": 17,
       "success": 0,
       "roi": 0.0
     },
@@ -289,7 +289,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 25,
+      "attempts": 26,
       "success": 0,
       "roi": 0.0
     },
@@ -307,7 +307,7 @@
     },
     {
       "source": "ceo-topup-struct",
-      "attempts": 8,
+      "attempts": 9,
       "success": 0,
       "roi": 0.0
     },
