@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T03:47:25.283517+08:00",
+  "generated_at": "2026-12-30T04:48:31.763840+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -259,13 +259,13 @@
   "roi": [
     {
       "source": "ceo-topup-ga",
-      "attempts": 18,
+      "attempts": 19,
       "success": 2,
-      "roi": 0.111
+      "roi": 0.105
     },
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 32,
+      "attempts": 38,
       "success": 0,
       "roi": 0.0
     },
@@ -277,7 +277,7 @@
     },
     {
       "source": "manual-recipe-multi",
-      "attempts": 11,
+      "attempts": 13,
       "success": 0,
       "roi": 0.0
     },
@@ -289,7 +289,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 20,
+      "attempts": 21,
       "success": 0,
       "roi": 0.0
     },
@@ -660,19 +660,19 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 41,
-    "last_ts": "2026-12-29T18:10:04+00:00",
-    "duration_s": 2.0,
+    "rounds_total": 42,
+    "last_ts": "2026-12-29T20:10:06+00:00",
+    "duration_s": 3.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
     "backlog": 300,
     "arena": {
-      "a": "novelty_agent",
-      "b": "risk_agent",
-      "winner": "novelty_agent",
-      "score_a": 0.354,
-      "score_b": 0.608
+      "a": "openclaw_researcher",
+      "b": "codex_optimizer",
+      "winner": "openclaw_researcher",
+      "score_a": 0.882,
+      "score_b": 0.702
     },
     "reflect_lines": 11
   },
