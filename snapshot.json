@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T13:46:07.930287+08:00",
+  "generated_at": "2026-12-29T14:47:15.203682+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -57,7 +57,8 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×9, PROD_CORRELATION×8"
+      "今日主要拒绝原因: SELF_CORRELATION×14, PROD_CORRELATION×12",
+      "低产来源已自动熔断(让出配额): unsubmitted-reclaim:REGULAR"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -124,14 +125,16 @@
     },
     "achieved": false,
     "verdicts": {
-      "REJECTED": 14,
-      "SKIP_COOLDOWN": 15,
-      "SKIP_DUP": 3,
-      "INFLIGHT": 1
+      "REJECTED": 39,
+      "SKIP_COOLDOWN": 40,
+      "SKIP_DUP": 4,
+      "INFLIGHT": 2,
+      "SKIP_LOWSRC": 32
     },
     "top_reasons": {
-      "SELF_CORRELATION": 9,
-      "PROD_CORRELATION": 8,
+      "SELF_CORRELATION": 14,
+      "PROD_CORRELATION": 12,
+      "CLUSTER_TEST": 3,
       "LOW_2Y_SHARPE": 1
     },
     "recent_successes": []
@@ -208,7 +211,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程 ,45520"
+        "detail": "进程"
       },
       {
         "name": "autonomic_daemon",
@@ -222,21 +225,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=146s (阈值 1200s)"
+        "detail": "日志 age=371s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=16s (阈值 5400s)"
+        "detail": "日志 age=4s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=105s (阈值 10800s)"
+        "detail": "日志 age=327s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -250,7 +253,7 @@
   "roi": [
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 6,
+      "attempts": 12,
       "success": 0,
       "roi": 0.0
     },
@@ -262,7 +265,7 @@
     },
     {
       "source": "manual-recipe-multi",
-      "attempts": 2,
+      "attempts": 3,
       "success": 0,
       "roi": 0.0
     },
@@ -274,19 +277,25 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 2,
+      "attempts": 3,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "super_factory_usa",
-      "attempts": 9,
+      "attempts": 14,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "auto_super_submit_super_s",
-      "attempts": 1,
+      "attempts": 3,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "ceo-topup-struct",
+      "attempts": 2,
       "success": 0,
       "roi": 0.0
     }
