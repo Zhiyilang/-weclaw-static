@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T02:46:19.901338+08:00",
+  "generated_at": "2026-12-30T03:47:25.283517+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -259,9 +259,9 @@
   "roi": [
     {
       "source": "ceo-topup-ga",
-      "attempts": 17,
+      "attempts": 18,
       "success": 2,
-      "roi": 0.118
+      "roi": 0.111
     },
     {
       "source": "unsubmitted-reclaim",
@@ -277,7 +277,7 @@
     },
     {
       "source": "manual-recipe-multi",
-      "attempts": 10,
+      "attempts": 11,
       "success": 0,
       "roi": 0.0
     },
