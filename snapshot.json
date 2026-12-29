@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T17:50:57.941628+08:00",
+  "generated_at": "2026-12-29T18:52:19.405275+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -249,7 +249,7 @@
   "roi": [
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 17,
+      "attempts": 20,
       "success": 0,
       "roi": 0.0
     },
@@ -261,7 +261,7 @@
     },
     {
       "source": "manual-recipe-multi",
-      "attempts": 4,
+      "attempts": 6,
       "success": 0,
       "roi": 0.0
     },
@@ -273,7 +273,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 7,
+      "attempts": 9,
       "success": 0,
       "roi": 0.0
     },
@@ -506,16 +506,68 @@
     }
   },
   "daemons": {
-    "total": 31,
-    "running": 19,
-    "stopped": 12,
+    "total": 39,
+    "running": 20,
+    "stopped": 19,
     "items": [
       {
-        "name": "agent_keeper",
+        "name": "submit_gateway",
         "up": true
       },
       {
-        "name": "alphaos_dash",
+        "name": "autopilot",
+        "up": true
+      },
+      {
+        "name": "alpha_lab_loop",
+        "up": false
+      },
+      {
+        "name": "decorr_feeder",
+        "up": false
+      },
+      {
+        "name": "relval_multi",
+        "up": false
+      },
+      {
+        "name": "goal_attacker",
+        "up": true
+      },
+      {
+        "name": "relval_assault",
+        "up": false
+      },
+      {
+        "name": "super_sprint",
+        "up": false
+      },
+      {
+        "name": "deepseek_miner",
+        "up": false
+      },
+      {
+        "name": "deepseek_income",
+        "up": true
+      },
+      {
+        "name": "alpha_feeder",
+        "up": false
+      },
+      {
+        "name": "osmosis_watch",
+        "up": false
+      },
+      {
+        "name": "spc_daemon",
+        "up": false
+      },
+      {
+        "name": "perpetual_watchdog",
+        "up": false
+      },
+      {
+        "name": "alphaos_orch",
         "up": false
       },
       {
@@ -523,7 +575,23 @@
         "up": false
       },
       {
-        "name": "alphaos_orch",
+        "name": "alphaos_dash",
+        "up": false
+      },
+      {
+        "name": "theme_attacker",
+        "up": false
+      },
+      {
+        "name": "wall_watch",
+        "up": false
+      },
+      {
+        "name": "alpha_sage",
+        "up": false
+      },
+      {
+        "name": "goal_replay",
         "up": false
       },
       {
@@ -535,50 +603,6 @@
         "up": true
       },
       {
-        "name": "dashboard_watchdog",
-        "up": true
-      },
-      {
-        "name": "decorr_feeder",
-        "up": false
-      },
-      {
-        "name": "deepseek_income",
-        "up": true
-      },
-      {
-        "name": "deepseek_miner",
-        "up": false
-      },
-      {
-        "name": "forum_comment",
-        "up": true
-      },
-      {
-        "name": "forum_hub",
-        "up": true
-      },
-      {
-        "name": "goal_attacker",
-        "up": true
-      },
-      {
-        "name": "goal_first_gate",
-        "up": true
-      },
-      {
-        "name": "goal_replay",
-        "up": false
-      },
-      {
-        "name": "intel_quota_lane",
-        "up": true
-      },
-      {
-        "name": "intel_radar",
-        "up": true
-      },
-      {
         "name": "mission_control",
         "up": true
       },
@@ -587,43 +611,23 @@
         "up": true
       },
       {
-        "name": "perpetual_watchdog",
-        "up": false
+        "name": "forum_hub",
+        "up": true
+      },
+      {
+        "name": "dashboard_watchdog",
+        "up": true
       },
       {
         "name": "quant_console",
         "up": true
       },
       {
-        "name": "relval_assault",
-        "up": false
-      },
-      {
-        "name": "relval_multi",
-        "up": false
-      },
-      {
-        "name": "revenue_guard",
-        "up": true
-      },
-      {
-        "name": "spc_daemon",
-        "up": false
-      },
-      {
-        "name": "strategy_scheduler",
-        "up": true
-      },
-      {
-        "name": "submit_gateway",
-        "up": true
-      },
-      {
-        "name": "super_sprint",
-        "up": false
-      },
-      {
         "name": "unified_health",
+        "up": true
+      },
+      {
+        "name": "agent_keeper",
         "up": true
       },
       {
@@ -633,10 +637,38 @@
       {
         "name": "webinar_autopilot",
         "up": true
+      },
+      {
+        "name": "forum_comment",
+        "up": true
+      },
+      {
+        "name": "chn_cac_risk72",
+        "up": false
+      },
+      {
+        "name": "intel_radar",
+        "up": true
+      },
+      {
+        "name": "strategy_scheduler",
+        "up": true
+      },
+      {
+        "name": "goal_first_gate",
+        "up": true
+      },
+      {
+        "name": "intel_quota_lane",
+        "up": true
+      },
+      {
+        "name": "revenue_guard",
+        "up": true
       }
     ],
     "categories": {},
-    "source": "fallback: autonomic_status"
+    "source": "daemon_manager.py --status"
   },
   "producers": {
     "total": 0,
