@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T14:47:15.203682+08:00",
+  "generated_at": "2026-12-29T15:48:27.520123+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,8 +16,8 @@
   ],
   "elite_total": 28,
   "system": {
-    "daemons_total": 25,
-    "daemons_alive": 25,
+    "daemons_total": 24,
+    "daemons_alive": 24,
     "daemon_names": [
       "agent_keeper",
       "alphaos_dash",
@@ -41,7 +41,6 @@
       "spc_daemon",
       "strategy_scheduler",
       "submit_gateway",
-      "super_sprint",
       "unified_health",
       "webinar_autopilot"
     ],
@@ -57,7 +56,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×14, PROD_CORRELATION×12",
+      "今日主要拒绝原因: SELF_CORRELATION×17, PROD_CORRELATION×17",
       "低产来源已自动熔断(让出配额): unsubmitted-reclaim:REGULAR"
     ],
     "scope_summary": {
@@ -125,16 +124,17 @@
     },
     "achieved": false,
     "verdicts": {
-      "REJECTED": 39,
-      "SKIP_COOLDOWN": 40,
+      "REJECTED": 50,
+      "SKIP_COOLDOWN": 47,
       "SKIP_DUP": 4,
       "INFLIGHT": 2,
-      "SKIP_LOWSRC": 32
+      "SKIP_LOWSRC": 32,
+      "SKIP_REALCORR": 1
     },
     "top_reasons": {
-      "SELF_CORRELATION": 14,
-      "PROD_CORRELATION": 12,
-      "CLUSTER_TEST": 3,
+      "SELF_CORRELATION": 17,
+      "PROD_CORRELATION": 17,
+      "CLUSTER_TEST": 5,
       "LOW_2Y_SHARPE": 1
     },
     "recent_successes": []
@@ -253,7 +253,7 @@
   "roi": [
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 12,
+      "attempts": 14,
       "success": 0,
       "roi": 0.0
     },
@@ -265,7 +265,7 @@
     },
     {
       "source": "manual-recipe-multi",
-      "attempts": 3,
+      "attempts": 4,
       "success": 0,
       "roi": 0.0
     },
@@ -277,7 +277,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 3,
+      "attempts": 5,
       "success": 0,
       "roi": 0.0
     },
@@ -295,7 +295,19 @@
     },
     {
       "source": "ceo-topup-struct",
+      "attempts": 4,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "chn-blitz",
       "attempts": 2,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "chn-prod-breaker",
+      "attempts": 5,
       "success": 0,
       "roi": 0.0
     }
@@ -499,8 +511,8 @@
   },
   "daemons": {
     "total": 31,
-    "running": 25,
-    "stopped": 6,
+    "running": 24,
+    "stopped": 7,
     "items": [
       {
         "name": "agent_keeper",
@@ -612,7 +624,7 @@
       },
       {
         "name": "super_sprint",
-        "up": true
+        "up": false
       },
       {
         "name": "unified_health",
@@ -642,7 +654,7 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 43,
+    "rounds_total": 38,
     "last_ts": "2026-12-29T00:10:06+00:00",
     "duration_s": 2.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
