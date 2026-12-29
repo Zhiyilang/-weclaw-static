@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T21:55:39.601128+08:00",
+  "generated_at": "2026-12-29T22:41:49.727214+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,8 +16,8 @@
   ],
   "elite_total": 28,
   "system": {
-    "daemons_total": 19,
-    "daemons_alive": 19,
+    "daemons_total": 18,
+    "daemons_alive": 18,
     "daemon_names": [
       "agent_keeper",
       "autonomic_daemon",
@@ -28,7 +28,6 @@
       "forum_hub",
       "goal_attacker",
       "goal_first_gate",
-      "intel_quota_lane",
       "intel_radar",
       "mission_control",
       "ops_server",
@@ -514,8 +513,8 @@
   },
   "daemons": {
     "total": 31,
-    "running": 19,
-    "stopped": 12,
+    "running": 18,
+    "stopped": 13,
     "items": [
       {
         "name": "agent_keeper",
@@ -579,7 +578,7 @@
       },
       {
         "name": "intel_quota_lane",
-        "up": true
+        "up": false
       },
       {
         "name": "intel_radar",
