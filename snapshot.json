@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T07:51:49.890655+08:00",
+  "generated_at": "2026-12-30T08:53:09.439243+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -660,19 +660,19 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 43,
-    "last_ts": "2026-12-29T22:10:06+00:00",
+    "rounds_total": 44,
+    "last_ts": "2026-12-30T00:10:06+00:00",
     "duration_s": 3.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
     "backlog": 300,
     "arena": {
-      "a": "risk_agent",
-      "b": "openclaw_researcher",
-      "winner": "openclaw_researcher",
-      "score_a": 0.593,
-      "score_b": 0.868
+      "a": "novelty_agent",
+      "b": "codex_optimizer",
+      "winner": "codex_optimizer",
+      "score_a": 0.582,
+      "score_b": 0.414
     },
     "reflect_lines": 11
   },
