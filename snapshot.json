@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T21:52:54.220828+08:00",
+  "generated_at": "2026-12-30T22:54:00.959886+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -53,8 +53,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1460,
-      "last_429": "2026-12-30T21:26:04",
+      "hits": 1464,
+      "last_429": "2026-12-30T22:42:03",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -62,7 +62,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×61, PROD_CORRELATION×36",
+      "今日主要拒绝原因: SELF_CORRELATION×69, PROD_CORRELATION×40",
       "低产来源已自动熔断(让出配额): ceo-topup-ga:REGULAR"
     ],
     "scope_summary": {
@@ -130,18 +130,18 @@
     },
     "achieved": false,
     "verdicts": {
-      "SKIP_COOLDOWN": 98,
-      "REJECTED": 87,
+      "SKIP_COOLDOWN": 107,
+      "REJECTED": 96,
       "SKIP_LOWMARGIN": 13,
       "SKIP_DUP": 2,
-      "SKIP_REALCORR": 10,
+      "SKIP_REALCORR": 11,
       "SKIP_LOWSRC": 6,
       "SUCCESS": 2
     },
     "top_reasons": {
-      "SELF_CORRELATION": 61,
-      "PROD_CORRELATION": 36,
-      "CLUSTER_TEST": 10,
+      "SELF_CORRELATION": 69,
+      "PROD_CORRELATION": 40,
+      "CLUSTER_TEST": 12,
       "LOW_2Y_SHARPE": 4
     },
     "recent_successes": [
@@ -243,21 +243,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=251s (阈值 1200s)"
+        "detail": "日志 age=111s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=70s (阈值 5400s)"
+        "detail": "日志 age=118s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=260s (阈值 10800s)"
+        "detail": "日志 age=102s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -271,19 +271,19 @@
   "roi": [
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 24,
+      "attempts": 25,
       "success": 2,
-      "roi": 0.083
+      "roi": 0.08
     },
     {
       "source": "pending_super_draft",
-      "attempts": 13,
+      "attempts": 14,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "super_factory",
-      "attempts": 14,
+      "attempts": 15,
       "success": 0,
       "roi": 0.0
     },
@@ -313,7 +313,7 @@
     },
     {
       "source": "ceo-topup-ga",
-      "attempts": 11,
+      "attempts": 12,
       "success": 0,
       "roi": 0.0
     },
@@ -325,7 +325,7 @@
     },
     {
       "source": "ceo-topup-struct",
-      "attempts": 8,
+      "attempts": 9,
       "success": 0,
       "roi": 0.0
     }
