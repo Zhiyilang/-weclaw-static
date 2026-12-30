@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T09:54:15.774877+08:00",
+  "generated_at": "2026-12-30T10:55:29.725175+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -40,8 +40,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1412,
-      "last_429": "2026-12-28T20:46:27",
+      "hits": 1414,
+      "last_429": "2026-12-30T10:36:44",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -277,7 +277,7 @@
     },
     {
       "source": "manual-recipe-multi",
-      "attempts": 17,
+      "attempts": 18,
       "success": 0,
       "roi": 0.0
     },
