@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T22:54:00.959886+08:00",
+  "generated_at": "2026-12-30T23:55:08.724113+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -53,8 +53,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1464,
-      "last_429": "2026-12-30T22:42:03",
+      "hits": 1468,
+      "last_429": "2026-12-30T23:50:12",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -62,8 +62,8 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×69, PROD_CORRELATION×40",
-      "低产来源已自动熔断(让出配额): ceo-topup-ga:REGULAR"
+      "今日主要拒绝原因: SELF_CORRELATION×76, PROD_CORRELATION×44",
+      "低产来源已自动熔断(让出配额): ceo-topup-ga:REGULAR, manual-recipe-multi:REGULAR"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -130,19 +130,19 @@
     },
     "achieved": false,
     "verdicts": {
-      "SKIP_COOLDOWN": 107,
-      "REJECTED": 96,
+      "SKIP_COOLDOWN": 117,
+      "REJECTED": 104,
       "SKIP_LOWMARGIN": 13,
       "SKIP_DUP": 2,
-      "SKIP_REALCORR": 11,
+      "SKIP_REALCORR": 12,
       "SKIP_LOWSRC": 6,
       "SUCCESS": 2
     },
     "top_reasons": {
-      "SELF_CORRELATION": 69,
-      "PROD_CORRELATION": 40,
-      "CLUSTER_TEST": 12,
-      "LOW_2Y_SHARPE": 4
+      "SELF_CORRELATION": 76,
+      "PROD_CORRELATION": 44,
+      "CLUSTER_TEST": 13,
+      "LOW_2Y_SHARPE": 5
     },
     "recent_successes": [
       {
@@ -243,21 +243,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=111s (阈值 1200s)"
+        "detail": "日志 age=410s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=118s (阈值 5400s)"
+        "detail": "日志 age=251s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=102s (阈值 10800s)"
+        "detail": "日志 age=245s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -271,25 +271,25 @@
   "roi": [
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 25,
+      "attempts": 26,
       "success": 2,
-      "roi": 0.08
+      "roi": 0.077
     },
     {
       "source": "pending_super_draft",
-      "attempts": 14,
+      "attempts": 16,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "super_factory",
-      "attempts": 15,
+      "attempts": 17,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "manual-assault",
-      "attempts": 1,
+      "attempts": 2,
       "success": 0,
       "roi": 0.0
     },
@@ -319,7 +319,7 @@
     },
     {
       "source": "auto_super_submit_super_s",
-      "attempts": 2,
+      "attempts": 3,
       "success": 0,
       "roi": 0.0
     },
