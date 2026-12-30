@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T05:46:38.889093+08:00",
+  "generated_at": "2026-12-31T06:47:53.009532+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -62,7 +62,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×110, PROD_CORRELATION×71",
+      "今日主要拒绝原因: SELF_CORRELATION×112, PROD_CORRELATION×71",
       "低产来源已自动熔断(让出配额): ceo-topup-ga:REGULAR, ceo-topup-struct:REGULAR, manual-recipe-multi:REGULAR"
     ],
     "scope_summary": {
@@ -130,17 +130,17 @@
     },
     "achieved": false,
     "verdicts": {
-      "SKIP_COOLDOWN": 150,
-      "REJECTED": 162,
+      "SKIP_COOLDOWN": 155,
+      "REJECTED": 166,
       "SKIP_LOWMARGIN": 15,
       "SKIP_DUP": 6,
       "SKIP_REALCORR": 16,
       "SKIP_LOWSRC": 14,
       "SUCCESS": 4,
-      "DEFER_QUOTA": 2
+      "DEFER_QUOTA": 4
     },
     "top_reasons": {
-      "SELF_CORRELATION": 110,
+      "SELF_CORRELATION": 112,
       "PROD_CORRELATION": 71,
       "CLUSTER_TEST": 18,
       "LOW_2Y_SHARPE": 5
@@ -240,7 +240,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程"
+        "detail": "进程 ,60708"
       },
       {
         "name": "autonomic_daemon",
@@ -254,21 +254,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=66s (阈值 1200s)"
+        "detail": "日志 age=595s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=6s (阈值 5400s)"
+        "detail": "日志 age=419s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=323s (阈值 10800s)"
+        "detail": "日志 age=2436s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -288,13 +288,13 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 27,
+      "attempts": 29,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "super_factory",
-      "attempts": 25,
+      "attempts": 26,
       "success": 0,
       "roi": 0.0
     },
@@ -336,7 +336,7 @@
     },
     {
       "source": "ceo-topup-struct",
-      "attempts": 11,
+      "attempts": 12,
       "success": 0,
       "roi": 0.0
     }
@@ -683,8 +683,8 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 41,
-    "last_ts": "2026-12-30T20:10:06+00:00",
+    "rounds_total": 42,
+    "last_ts": "2026-12-30T22:10:06+00:00",
     "duration_s": 2.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
@@ -692,10 +692,10 @@
     "backlog": 300,
     "arena": {
       "a": "novelty_agent",
-      "b": "risk_agent",
+      "b": "codex_optimizer",
       "winner": "novelty_agent",
-      "score_a": 0.583,
-      "score_b": 0.467
+      "score_a": 0.357,
+      "score_b": 0.745
     },
     "reflect_lines": 11
   },
