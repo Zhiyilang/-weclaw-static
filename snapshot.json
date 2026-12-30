@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T13:43:53.989385+08:00",
+  "generated_at": "2026-12-30T14:45:02.366383+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -53,8 +53,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1421,
-      "last_429": "2026-12-30T13:38:07",
+      "hits": 1427,
+      "last_429": "2026-12-30T14:37:24",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -62,7 +62,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×5, PROD_CORRELATION×1"
+      "今日主要拒绝原因: SELF_CORRELATION×8, PROD_CORRELATION×2"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -129,14 +129,14 @@
     },
     "achieved": false,
     "verdicts": {
-      "SKIP_COOLDOWN": 22,
-      "REJECTED": 9,
-      "SKIP_LOWMARGIN": 6
+      "SKIP_COOLDOWN": 43,
+      "REJECTED": 19,
+      "SKIP_LOWMARGIN": 9
     },
     "top_reasons": {
-      "SELF_CORRELATION": 5,
-      "PROD_CORRELATION": 1,
-      "CLUSTER_TEST": 1
+      "SELF_CORRELATION": 8,
+      "PROD_CORRELATION": 2,
+      "CLUSTER_TEST": 2
     },
     "recent_successes": []
   },
@@ -212,7 +212,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程"
+        "detail": "进程 ,43780"
       },
       {
         "name": "autonomic_daemon",
@@ -226,21 +226,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=460s (阈值 1200s)"
+        "detail": "日志 age=293s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=12s (阈值 5400s)"
+        "detail": "日志 age=22s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=29s (阈值 10800s)"
+        "detail": "日志 age=18s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -254,13 +254,13 @@
   "roi": [
     {
       "source": "pending_super_draft",
-      "attempts": 1,
+      "attempts": 2,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "super_factory",
-      "attempts": 1,
+      "attempts": 2,
       "success": 0,
       "roi": 0.0
     },
@@ -278,6 +278,30 @@
     },
     {
       "source": "window1301-reg",
+      "attempts": 2,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "super_factory_usa",
+      "attempts": 1,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "ceo-topup-ga",
+      "attempts": 1,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "auto_super_submit_super_s",
+      "attempts": 1,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "ceo-topup-struct",
       "attempts": 1,
       "success": 0,
       "roi": 0.0
