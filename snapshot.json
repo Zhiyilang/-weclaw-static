@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T10:55:29.725175+08:00",
+  "generated_at": "2026-12-30T11:41:39.922614+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -50,7 +50,7 @@
     },
     "risk_signals": [
       "今日主要拒绝原因: PROD_CORRELATION×65, SELF_CORRELATION×58",
-      "低产来源已自动熔断(让出配额): manual-recipe-multi:REGULAR, unsubmitted-reclaim:REGULAR"
+      "低产来源已自动熔断(让出配额): ceo-topup-struct:REGULAR, manual-recipe-multi:REGULAR, unsubmitted-reclaim:REGULAR"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -264,6 +264,12 @@
       "roi": 0.105
     },
     {
+      "source": "unsubmitted-super-reclaim",
+      "attempts": 10,
+      "success": 1,
+      "roi": 0.1
+    },
+    {
       "source": "unsubmitted-reclaim",
       "attempts": 40,
       "success": 0,
@@ -289,7 +295,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 26,
+      "attempts": 27,
       "success": 0,
       "roi": 0.0
     },
@@ -307,13 +313,7 @@
     },
     {
       "source": "ceo-topup-struct",
-      "attempts": 9,
-      "success": 0,
-      "roi": 0.0
-    },
-    {
-      "source": "chn-blitz",
-      "attempts": 2,
+      "attempts": 10,
       "success": 0,
       "roi": 0.0
     }
