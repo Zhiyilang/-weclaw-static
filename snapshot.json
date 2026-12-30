@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T17:48:25.770158+08:00",
+  "generated_at": "2026-12-30T18:49:31.851435+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -53,8 +53,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1442,
-      "last_429": "2026-12-30T17:39:32",
+      "hits": 1447,
+      "last_429": "2026-12-30T18:47:27",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -62,7 +62,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×30, PROD_CORRELATION×17"
+      "今日主要拒绝原因: SELF_CORRELATION×36, PROD_CORRELATION×20"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -129,19 +129,19 @@
     },
     "achieved": false,
     "verdicts": {
-      "SKIP_COOLDOWN": 73,
-      "REJECTED": 49,
-      "SKIP_LOWMARGIN": 11,
+      "SKIP_COOLDOWN": 78,
+      "REJECTED": 55,
+      "SKIP_LOWMARGIN": 13,
       "SKIP_DUP": 2,
       "SKIP_REALCORR": 2,
       "SKIP_LOWSRC": 6,
       "SUCCESS": 1
     },
     "top_reasons": {
-      "SELF_CORRELATION": 31,
-      "PROD_CORRELATION": 17,
-      "CLUSTER_TEST": 6,
-      "LOW_2Y_SHARPE": 2
+      "SELF_CORRELATION": 36,
+      "PROD_CORRELATION": 20,
+      "CLUSTER_TEST": 7,
+      "LOW_2Y_SHARPE": 3
     },
     "recent_successes": [
       {
@@ -237,21 +237,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=142s (阈值 1200s)"
+        "detail": "日志 age=538s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=145s (阈值 5400s)"
+        "detail": "日志 age=17s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=119s (阈值 10800s)"
+        "detail": "日志 age=0s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -265,19 +265,19 @@
   "roi": [
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 14,
+      "attempts": 15,
       "success": 1,
-      "roi": 0.071
+      "roi": 0.067
     },
     {
       "source": "pending_super_draft",
-      "attempts": 6,
+      "attempts": 8,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "super_factory",
-      "attempts": 7,
+      "attempts": 9,
       "success": 0,
       "roi": 0.0
     },
@@ -307,7 +307,7 @@
     },
     {
       "source": "ceo-topup-ga",
-      "attempts": 4,
+      "attempts": 7,
       "success": 0,
       "roi": 0.0
     },
@@ -319,7 +319,7 @@
     },
     {
       "source": "ceo-topup-struct",
-      "attempts": 5,
+      "attempts": 6,
       "success": 0,
       "roi": 0.0
     }
