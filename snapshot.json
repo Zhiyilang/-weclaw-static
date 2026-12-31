@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T05:45:20.779540+08:00",
+  "generated_at": "2027-01-01T06:46:28.656836+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -51,10 +51,10 @@
       "webinar_autopilot"
     ],
     "rate": {
-      "cooling": false,
-      "remain": 0.0,
-      "hits": 1525,
-      "last_429": "2027-01-01T05:28:21",
+      "cooling": true,
+      "remain": 2.4,
+      "hits": 1528,
+      "last_429": "2027-01-01T06:44:14",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -62,7 +62,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×103, PROD_CORRELATION×72",
+      "今日主要拒绝原因: SELF_CORRELATION×105, PROD_CORRELATION×73",
       "低产来源已自动熔断(让出配额): ceo-topup-ga:REGULAR, ceo-topup-struct:REGULAR, manual-recipe-multi:REGULAR"
     ],
     "scope_summary": {
@@ -131,16 +131,16 @@
     "achieved": false,
     "verdicts": {
       "SKIP_COOLDOWN": 78,
-      "REJECTED": 160,
+      "REJECTED": 163,
       "SKIP_DUP": 6,
-      "SKIP_LOWMARGIN": 16,
+      "SKIP_LOWMARGIN": 19,
       "SKIP_LOWSRC": 25,
       "SKIP_REALCORR": 29,
       "SUCCESS": 2
     },
     "top_reasons": {
-      "SELF_CORRELATION": 103,
-      "PROD_CORRELATION": 72,
+      "SELF_CORRELATION": 105,
+      "PROD_CORRELATION": 73,
       "CLUSTER_TEST": 24,
       "LOW_2Y_SHARPE": 3
     },
@@ -229,7 +229,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程 ,65240"
+        "detail": "进程"
       },
       {
         "name": "autonomic_daemon",
@@ -243,21 +243,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=558s (阈值 1200s)"
+        "detail": "日志 age=541s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=44s (阈值 5400s)"
+        "detail": "日志 age=377s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=45s (阈值 10800s)"
+        "detail": "日志 age=28s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -307,7 +307,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 24,
+      "attempts": 26,
       "success": 0,
       "roi": 0.0
     },
@@ -672,19 +672,19 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 41,
-    "last_ts": "2026-12-31T20:10:07+00:00",
+    "rounds_total": 42,
+    "last_ts": "2026-12-31T22:10:07+00:00",
     "duration_s": 3.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
     "backlog": 300,
     "arena": {
-      "a": "openclaw_researcher",
-      "b": "codex_optimizer",
-      "winner": "openclaw_researcher",
-      "score_a": 0.718,
-      "score_b": 0.415
+      "a": "codex_optimizer",
+      "b": "openclaw_researcher",
+      "winner": "codex_optimizer",
+      "score_a": 0.528,
+      "score_b": 0.658
     },
     "reflect_lines": 11
   },
