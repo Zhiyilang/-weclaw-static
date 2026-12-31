@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T19:49:17.007111+08:00",
+  "generated_at": "2026-12-31T20:50:23.152327+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -51,10 +51,10 @@
       "webinar_autopilot"
     ],
     "rate": {
-      "cooling": true,
-      "remain": 49.6,
-      "hits": 1502,
-      "last_429": "2026-12-31T19:47:19",
+      "cooling": false,
+      "remain": 0.0,
+      "hits": 1504,
+      "last_429": "2026-12-31T20:35:45",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -62,8 +62,8 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×67, PROD_CORRELATION×36",
-      "低产来源已自动熔断(让出配额): ceo-topup-struct:REGULAR, unsubmitted-reclaim:REGULAR"
+      "今日主要拒绝原因: SELF_CORRELATION×74, PROD_CORRELATION×44",
+      "低产来源已自动熔断(让出配额): ceo-topup-struct:REGULAR"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -119,9 +119,9 @@
   "daily_goal": {
     "day": "2026-12-31",
     "reg": {
-      "done": 0,
+      "done": 1,
       "target": 4,
-      "gap": 4
+      "gap": 3
     },
     "super": {
       "done": 0,
@@ -130,20 +130,27 @@
     },
     "achieved": false,
     "verdicts": {
-      "SKIP_COOLDOWN": 48,
-      "REJECTED": 100,
-      "SKIP_DUP": 5,
-      "SKIP_LOWMARGIN": 9,
-      "SKIP_LOWSRC": 21,
-      "SKIP_REALCORR": 3
+      "SKIP_COOLDOWN": 51,
+      "REJECTED": 112,
+      "SKIP_DUP": 6,
+      "SKIP_LOWMARGIN": 10,
+      "SKIP_LOWSRC": 25,
+      "SKIP_REALCORR": 8,
+      "SUCCESS": 1
     },
     "top_reasons": {
-      "SELF_CORRELATION": 67,
-      "PROD_CORRELATION": 36,
-      "CLUSTER_TEST": 20,
+      "SELF_CORRELATION": 74,
+      "PROD_CORRELATION": 44,
+      "CLUSTER_TEST": 21,
       "LOW_2Y_SHARPE": 1
     },
-    "recent_successes": []
+    "recent_successes": [
+      {
+        "alpha": "MPz23***",
+        "sharpe": 3.03,
+        "source": "unsubmitted-reclaim"
+      }
+    ]
   },
   "health": {
     "total": 15,
@@ -217,7 +224,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程"
+        "detail": "进程 ,70156"
       },
       {
         "name": "autonomic_daemon",
@@ -231,21 +238,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=263s (阈值 1200s)"
+        "detail": "日志 age=206s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=34s (阈值 5400s)"
+        "detail": "日志 age=21s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=15s (阈值 10800s)"
+        "detail": "日志 age=289s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -258,6 +265,12 @@
   },
   "roi": [
     {
+      "source": "unsubmitted-reclaim",
+      "attempts": 25,
+      "success": 1,
+      "roi": 0.04
+    },
+    {
       "source": "unsubmitted-super-reclaim",
       "attempts": 2,
       "success": 0,
@@ -265,13 +278,13 @@
     },
     {
       "source": "ceo-topup-struct",
-      "attempts": 11,
+      "attempts": 14,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "ceo-topup-relval",
-      "attempts": 1,
+      "attempts": 3,
       "success": 0,
       "roi": 0.0
     },
@@ -288,14 +301,8 @@
       "roi": 0.0
     },
     {
-      "source": "unsubmitted-reclaim",
-      "attempts": 20,
-      "success": 0,
-      "roi": 0.0
-    },
-    {
       "source": "pending_super_draft",
-      "attempts": 10,
+      "attempts": 11,
       "success": 0,
       "roi": 0.0
     },
@@ -660,24 +667,24 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 43,
-    "last_ts": "2026-12-31T00:10:11+00:00",
-    "duration_s": 4.0,
+    "rounds_total": 44,
+    "last_ts": "2026-12-31T12:30:10+00:00",
+    "duration_s": 8.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
     "backlog": 300,
     "arena": {
-      "a": "codex_optimizer",
-      "b": "risk_agent",
+      "a": "risk_agent",
+      "b": "novelty_agent",
       "winner": "risk_agent",
-      "score_a": 0.758,
-      "score_b": 0.834
+      "score_a": 0.357,
+      "score_b": 0.394
     },
     "reflect_lines": 11
   },
   "intel": {
-    "ts": "2026-12-31 11:35:07 UTC",
+    "ts": "2026-12-31 12:00:30 UTC",
     "arxiv": 50,
     "powerpool": 8,
     "powerpool_good": 0,
