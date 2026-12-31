@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T00:54:58.105699+08:00",
+  "generated_at": "2027-01-01T01:56:06.934864+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -53,8 +53,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1513,
-      "last_429": "2027-01-01T00:45:05",
+      "hits": 1515,
+      "last_429": "2027-01-01T01:30:44",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -62,8 +62,8 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: SELF_CORRELATION×81, PROD_CORRELATION×51",
-      "低产来源已自动熔断(让出配额): ceo-topup-struct:REGULAR"
+      "今日主要拒绝原因: SELF_CORRELATION×88, PROD_CORRELATION×57",
+      "低产来源已自动熔断(让出配额): ceo-topup-struct:REGULAR, manual-recipe-multi:REGULAR"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -130,17 +130,17 @@
     },
     "achieved": false,
     "verdicts": {
-      "SKIP_COOLDOWN": 65,
-      "REJECTED": 130,
+      "SKIP_COOLDOWN": 66,
+      "REJECTED": 134,
       "SKIP_DUP": 6,
       "SKIP_LOWMARGIN": 10,
       "SKIP_LOWSRC": 25,
-      "SKIP_REALCORR": 22,
+      "SKIP_REALCORR": 23,
       "SUCCESS": 2
     },
     "top_reasons": {
-      "SELF_CORRELATION": 85,
-      "PROD_CORRELATION": 54,
+      "SELF_CORRELATION": 88,
+      "PROD_CORRELATION": 57,
       "CLUSTER_TEST": 22,
       "LOW_2Y_SHARPE": 3
     },
@@ -243,21 +243,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=38s (阈值 1200s)"
+        "detail": "日志 age=87s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=90s (阈值 5400s)"
+        "detail": "日志 age=58s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=244s (阈值 10800s)"
+        "detail": "日志 age=167s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -271,9 +271,9 @@
   "roi": [
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 30,
+      "attempts": 31,
       "success": 2,
-      "roi": 0.067
+      "roi": 0.065
     },
     {
       "source": "unsubmitted-super-reclaim",
@@ -283,7 +283,7 @@
     },
     {
       "source": "ceo-topup-struct",
-      "attempts": 16,
+      "attempts": 17,
       "success": 0,
       "roi": 0.0
     },
@@ -295,7 +295,7 @@
     },
     {
       "source": "manual-recipe-multi",
-      "attempts": 9,
+      "attempts": 10,
       "success": 0,
       "roi": 0.0
     },
@@ -307,7 +307,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 16,
+      "attempts": 17,
       "success": 0,
       "roi": 0.0
     },
