@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T10:51:23.357296+08:00",
+  "generated_at": "2027-01-01T11:52:39.419661+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -53,8 +53,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1538,
-      "last_429": "2027-01-01T10:38:26",
+      "hits": 1539,
+      "last_429": "2027-01-01T11:28:39",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -131,11 +131,11 @@
     "achieved": false,
     "verdicts": {
       "SKIP_COOLDOWN": 92,
-      "REJECTED": 182,
+      "REJECTED": 183,
       "SKIP_DUP": 8,
-      "SKIP_LOWMARGIN": 22,
+      "SKIP_LOWMARGIN": 23,
       "SKIP_LOWSRC": 25,
-      "SKIP_REALCORR": 53,
+      "SKIP_REALCORR": 57,
       "SUCCESS": 3
     },
     "top_reasons": {
@@ -148,18 +148,18 @@
     },
     "recent_successes": [
       {
-        "alpha": "585dQ***",
-        "sharpe": 2.27,
+        "alpha": "MPz23***",
+        "sharpe": null,
         "source": "unsubmitted-reclaim"
       },
       {
         "alpha": "N1zGM***",
-        "sharpe": 2.93,
+        "sharpe": null,
         "source": "unsubmitted-reclaim"
       },
       {
-        "alpha": "MPz23***",
-        "sharpe": 3.03,
+        "alpha": "585dQ***",
+        "sharpe": null,
         "source": "unsubmitted-reclaim"
       }
     ]
@@ -250,21 +250,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=474s (阈值 1200s)"
+        "detail": "日志 age=88s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=337s (阈值 5400s)"
+        "detail": "日志 age=79s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=316s (阈值 10800s)"
+        "detail": "日志 age=253s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -314,7 +314,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 33,
+      "attempts": 35,
       "success": 0,
       "roi": 0.0
     },
