@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T00:41:59.908344+08:00",
+  "generated_at": "2027-01-02T01:43:11.521500+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,8 +16,8 @@
   ],
   "elite_total": 28,
   "system": {
-    "daemons_total": 26,
-    "daemons_alive": 26,
+    "daemons_total": 24,
+    "daemons_alive": 24,
     "daemon_names": [
       "agent_keeper",
       "alphaos_dash",
@@ -26,18 +26,16 @@
       "autonomic_daemon",
       "brain_budget",
       "dashboard_watchdog",
-      "decorr_feeder",
       "deepseek_income",
       "forum_comment",
       "forum_hub",
+      "goal_first_gate",
       "intel_quota_lane",
       "intel_radar",
       "mission_control",
       "ops_server",
       "perpetual_watchdog",
       "quant_console",
-      "relval_assault",
-      "relval_multi",
       "revenue_guard",
       "spc_daemon",
       "strategy_scheduler",
@@ -49,8 +47,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1576,
-      "last_429": "2027-01-02T00:32:27",
+      "hits": 1579,
+      "last_429": "2027-01-02T00:59:43",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -58,7 +56,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: PROD_CORRELATION×31, SELF_CORRELATION×27",
+      "今日主要拒绝原因: PROD_CORRELATION×32, SELF_CORRELATION×29",
       "低产来源已自动熔断(让出配额): ceo-chn:REGULAR, unsubmitted-reclaim:REGULAR"
     ],
     "scope_summary": {
@@ -126,17 +124,17 @@
     },
     "achieved": false,
     "verdicts": {
-      "REJECTED": 90,
+      "REJECTED": 93,
       "SKIP_LOWMARGIN": 11,
-      "SKIP_COOLDOWN": 56,
+      "SKIP_COOLDOWN": 57,
       "SKIP_REALCORR": 20,
-      "SKIP_DUP": 5,
+      "SKIP_DUP": 7,
       "SKIP_LOWSRC": 1,
       "SUCCESS": 1
     },
     "top_reasons": {
-      "PROD_CORRELATION": 31,
-      "SELF_CORRELATION": 27,
+      "PROD_CORRELATION": 32,
+      "SELF_CORRELATION": 29,
       "CLUSTER_TEST": 7,
       "LOW_2Y_SHARPE": 1
     },
@@ -150,14 +148,14 @@
   },
   "health": {
     "total": 15,
-    "ok": 13,
+    "ok": 11,
     "items": [
       {
         "name": "submit_gateway",
         "tier": "L1",
-        "ok": false,
+        "ok": true,
         "desc": "唯一提交入口",
-        "detail": "进程 PID=无"
+        "detail": "进程"
       },
       {
         "name": "boot_all_daemon",
@@ -176,9 +174,9 @@
       {
         "name": "regular_wall_breaker",
         "tier": "L1",
-        "ok": true,
+        "ok": false,
         "desc": "USA/TOP3000 常驻破墙产线",
-        "detail": "进程"
+        "detail": "进程 PID=无"
       },
       {
         "name": "goal_autonomy_verify",
@@ -190,16 +188,16 @@
       {
         "name": "super_sprint",
         "tier": "L1",
-        "ok": true,
+        "ok": false,
         "desc": "SUPER 冲刺引擎",
-        "detail": "进程"
+        "detail": "进程 PID=无"
       },
       {
         "name": "daily_must_pass",
         "tier": "L1",
-        "ok": true,
+        "ok": false,
         "desc": "每日必须达标驱动器",
-        "detail": "进程"
+        "detail": "进程 PID=无"
       },
       {
         "name": "deepseek_income",
@@ -220,7 +218,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程 ,84688"
+        "detail": "进程"
       },
       {
         "name": "autonomic_daemon",
@@ -234,21 +232,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=155s (阈值 1200s)"
+        "detail": "日志 age=229s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=165s (阈值 5400s)"
+        "detail": "日志 age=62s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=134s (阈值 10800s)"
+        "detail": "日志 age=83s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -520,8 +518,8 @@
   },
   "daemons": {
     "total": 31,
-    "running": 26,
-    "stopped": 5,
+    "running": 24,
+    "stopped": 7,
     "items": [
       {
         "name": "agent_keeper",
@@ -553,7 +551,7 @@
       },
       {
         "name": "decorr_feeder",
-        "up": true
+        "up": false
       },
       {
         "name": "deepseek_income",
@@ -577,7 +575,7 @@
       },
       {
         "name": "goal_first_gate",
-        "up": false
+        "up": true
       },
       {
         "name": "goal_replay",
@@ -609,11 +607,11 @@
       },
       {
         "name": "relval_assault",
-        "up": true
+        "up": false
       },
       {
         "name": "relval_multi",
-        "up": true
+        "up": false
       },
       {
         "name": "revenue_guard",
