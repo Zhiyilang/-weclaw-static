@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T11:52:39.419661+08:00",
+  "generated_at": "2027-01-01T12:53:46.680244+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -130,12 +130,12 @@
     },
     "achieved": false,
     "verdicts": {
-      "SKIP_COOLDOWN": 92,
-      "REJECTED": 183,
+      "SKIP_COOLDOWN": 93,
+      "REJECTED": 184,
       "SKIP_DUP": 8,
       "SKIP_LOWMARGIN": 23,
       "SKIP_LOWSRC": 25,
-      "SKIP_REALCORR": 57,
+      "SKIP_REALCORR": 69,
       "SUCCESS": 3
     },
     "top_reasons": {
@@ -250,21 +250,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=88s (阈值 1200s)"
+        "detail": "日志 age=57s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=79s (阈值 5400s)"
+        "detail": "日志 age=83s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=253s (阈值 10800s)"
+        "detail": "日志 age=184s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -278,9 +278,9 @@
   "roi": [
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 47,
+      "attempts": 48,
       "success": 3,
-      "roi": 0.064
+      "roi": 0.062
     },
     {
       "source": "unsubmitted-super-reclaim",
@@ -314,7 +314,7 @@
     },
     {
       "source": "pending_super_draft",
-      "attempts": 35,
+      "attempts": 36,
       "success": 0,
       "roi": 0.0
     },
