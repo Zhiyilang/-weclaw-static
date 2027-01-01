@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T22:54:13.138190+08:00",
+  "generated_at": "2027-01-01T23:56:05.725605+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -51,10 +51,10 @@
       "webinar_autopilot"
     ],
     "rate": {
-      "cooling": true,
-      "remain": 149.2,
-      "hits": 1566,
-      "last_429": "2027-01-01T22:46:43",
+      "cooling": false,
+      "remain": 0.0,
+      "hits": 1570,
+      "last_429": "2027-01-01T23:42:10",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -62,7 +62,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: PROD_CORRELATION×22, SELF_CORRELATION×19",
+      "今日主要拒绝原因: PROD_CORRELATION×24, SELF_CORRELATION×20",
       "低产来源已自动熔断(让出配额): ceo-chn:REGULAR, unsubmitted-reclaim:REGULAR"
     ],
     "scope_summary": {
@@ -130,17 +130,17 @@
     },
     "achieved": false,
     "verdicts": {
-      "REJECTED": 78,
+      "REJECTED": 80,
       "SKIP_LOWMARGIN": 11,
       "SKIP_COOLDOWN": 54,
-      "SKIP_REALCORR": 19,
+      "SKIP_REALCORR": 20,
       "SKIP_DUP": 3,
       "SKIP_LOWSRC": 1,
       "SUCCESS": 1
     },
     "top_reasons": {
-      "PROD_CORRELATION": 22,
-      "SELF_CORRELATION": 19,
+      "PROD_CORRELATION": 24,
+      "SELF_CORRELATION": 20,
       "CLUSTER_TEST": 6,
       "LOW_2Y_SHARPE": 1
     },
@@ -238,21 +238,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=126s (阈值 1200s)"
+        "detail": "日志 age=216s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=663s (阈值 5400s)"
+        "detail": "日志 age=190s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=71s (阈值 10800s)"
+        "detail": "日志 age=180s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -308,7 +308,7 @@
     },
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 13,
+      "attempts": 15,
       "success": 0,
       "roi": 0.0
     },
