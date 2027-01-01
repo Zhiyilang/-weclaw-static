@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T23:56:05.725605+08:00",
+  "generated_at": "2027-01-02T00:41:59.908344+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,8 +16,8 @@
   ],
   "elite_total": 28,
   "system": {
-    "daemons_total": 30,
-    "daemons_alive": 30,
+    "daemons_total": 26,
+    "daemons_alive": 26,
     "daemon_names": [
       "agent_keeper",
       "alphaos_dash",
@@ -30,9 +30,6 @@
       "deepseek_income",
       "forum_comment",
       "forum_hub",
-      "goal_attacker",
-      "goal_first_gate",
-      "goal_replay",
       "intel_quota_lane",
       "intel_radar",
       "mission_control",
@@ -45,7 +42,6 @@
       "spc_daemon",
       "strategy_scheduler",
       "submit_gateway",
-      "super_sprint",
       "unified_health",
       "w3_newblood",
       "webinar_autopilot"
@@ -53,8 +49,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1570,
-      "last_429": "2027-01-01T23:42:10",
+      "hits": 1576,
+      "last_429": "2027-01-02T00:32:27",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -62,7 +58,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: PROD_CORRELATION×24, SELF_CORRELATION×20",
+      "今日主要拒绝原因: PROD_CORRELATION×31, SELF_CORRELATION×27",
       "低产来源已自动熔断(让出配额): ceo-chn:REGULAR, unsubmitted-reclaim:REGULAR"
     ],
     "scope_summary": {
@@ -130,18 +126,18 @@
     },
     "achieved": false,
     "verdicts": {
-      "REJECTED": 80,
+      "REJECTED": 90,
       "SKIP_LOWMARGIN": 11,
-      "SKIP_COOLDOWN": 54,
+      "SKIP_COOLDOWN": 56,
       "SKIP_REALCORR": 20,
-      "SKIP_DUP": 3,
+      "SKIP_DUP": 5,
       "SKIP_LOWSRC": 1,
       "SUCCESS": 1
     },
     "top_reasons": {
-      "PROD_CORRELATION": 24,
-      "SELF_CORRELATION": 20,
-      "CLUSTER_TEST": 6,
+      "PROD_CORRELATION": 31,
+      "SELF_CORRELATION": 27,
+      "CLUSTER_TEST": 7,
       "LOW_2Y_SHARPE": 1
     },
     "recent_successes": [
@@ -154,14 +150,14 @@
   },
   "health": {
     "total": 15,
-    "ok": 14,
+    "ok": 13,
     "items": [
       {
         "name": "submit_gateway",
         "tier": "L1",
-        "ok": true,
+        "ok": false,
         "desc": "唯一提交入口",
-        "detail": "进程"
+        "detail": "进程 PID=无"
       },
       {
         "name": "boot_all_daemon",
@@ -224,7 +220,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程"
+        "detail": "进程 ,84688"
       },
       {
         "name": "autonomic_daemon",
@@ -238,21 +234,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=216s (阈值 1200s)"
+        "detail": "日志 age=155s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=190s (阈值 5400s)"
+        "detail": "日志 age=165s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=180s (阈值 10800s)"
+        "detail": "日志 age=134s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -308,7 +304,7 @@
     },
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 15,
+      "attempts": 17,
       "success": 0,
       "roi": 0.0
     },
@@ -524,8 +520,8 @@
   },
   "daemons": {
     "total": 31,
-    "running": 30,
-    "stopped": 1,
+    "running": 26,
+    "stopped": 5,
     "items": [
       {
         "name": "agent_keeper",
@@ -577,15 +573,15 @@
       },
       {
         "name": "goal_attacker",
-        "up": true
+        "up": false
       },
       {
         "name": "goal_first_gate",
-        "up": true
+        "up": false
       },
       {
         "name": "goal_replay",
-        "up": true
+        "up": false
       },
       {
         "name": "intel_quota_lane",
@@ -637,7 +633,7 @@
       },
       {
         "name": "super_sprint",
-        "up": true
+        "up": false
       },
       {
         "name": "unified_health",
@@ -667,7 +663,7 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 44,
+    "rounds_total": 38,
     "last_ts": "2027-01-01T12:30:16+00:00",
     "duration_s": 12.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
