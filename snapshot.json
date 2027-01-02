@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T19:56:35.173350+08:00",
+  "generated_at": "2027-01-02T20:42:45.283920+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -130,17 +130,25 @@
     "achieved": false,
     "verdicts": {
       "SKIP_LOWMARGIN": 10,
-      "REJECTED": 47,
-      "SKIP_COOLDOWN": 47,
+      "REJECTED": 49,
+      "SKIP_COOLDOWN": 48,
       "SKIP_REALCORR": 4,
-      "SKIP_LOWSRC": 20
+      "SKIP_LOWSRC": 20,
+      "SKIP_DUP": 2,
+      "SUCCESS": 1
     },
     "top_reasons": {
       "SELF_CORRELATION": 23,
       "PROD_CORRELATION": 23,
       "CLUSTER_TEST": 6
     },
-    "recent_successes": []
+    "recent_successes": [
+      {
+        "alpha": "QPgZd***",
+        "sharpe": 2.46,
+        "source": "ceo-wave12c-0102"
+      }
+    ]
   },
   "health": {
     "total": 15,
@@ -645,24 +653,24 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 42,
-    "last_ts": "2027-01-02T00:10:23+00:00",
-    "duration_s": 18.0,
+    "rounds_total": 43,
+    "last_ts": "2027-01-02T12:30:35+00:00",
+    "duration_s": 28.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
     "backlog": 300,
     "arena": {
-      "a": "openclaw_researcher",
+      "a": "risk_agent",
       "b": "novelty_agent",
-      "winner": "openclaw_researcher",
-      "score_a": 0.706,
-      "score_b": 0.681
+      "winner": "novelty_agent",
+      "score_a": 0.74,
+      "score_b": 0.488
     },
     "reflect_lines": 11
   },
   "intel": {
-    "ts": "2027-01-02 11:36:20 UTC",
+    "ts": "2027-01-02 11:59:24 UTC",
     "arxiv": 50,
     "powerpool": 8,
     "powerpool_good": 0,
