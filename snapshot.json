@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T17:42:08.512701+08:00",
+  "generated_at": "2027-01-02T18:44:06.005164+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -130,14 +130,14 @@
     "achieved": false,
     "verdicts": {
       "SKIP_LOWMARGIN": 10,
-      "REJECTED": 44,
+      "REJECTED": 46,
       "SKIP_COOLDOWN": 47,
       "SKIP_REALCORR": 1,
       "SKIP_LOWSRC": 12
     },
     "top_reasons": {
+      "SELF_CORRELATION": 22,
       "PROD_CORRELATION": 22,
-      "SELF_CORRELATION": 21,
       "CLUSTER_TEST": 6
     },
     "recent_successes": []
