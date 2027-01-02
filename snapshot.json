@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T13:49:31.487587+08:00",
+  "generated_at": "2027-01-02T14:51:27.162687+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -119,31 +119,32 @@
   "daily_goal": {
     "day": "2027-01-02",
     "reg": {
-      "done": 4,
+      "done": 0,
       "target": 4,
-      "gap": 0
+      "gap": 4
     },
     "super": {
-      "done": 1,
+      "done": 0,
       "target": 1,
-      "gap": 0
+      "gap": 1
     },
     "achieved": false,
     "verdicts": {
-      "SKIP_LOWMARGIN": 8,
-      "REJECTED": 20,
-      "SKIP_COOLDOWN": 10
+      "SKIP_LOWMARGIN": 9,
+      "REJECTED": 25,
+      "SKIP_COOLDOWN": 19,
+      "SKIP_REALCORR": 1
     },
     "top_reasons": {
-      "PROD_CORRELATION": 4,
-      "SELF_CORRELATION": 3,
+      "PROD_CORRELATION": 8,
+      "SELF_CORRELATION": 7,
       "CLUSTER_TEST": 3
     },
     "recent_successes": []
   },
   "health": {
     "total": 15,
-    "ok": 12,
+    "ok": 13,
     "items": [
       {
         "name": "submit_gateway",
@@ -197,9 +198,9 @@
       {
         "name": "deepseek_income",
         "tier": "L1",
-        "ok": true,
+        "ok": false,
         "desc": "DeepSeek 增收循环",
-        "detail": "进程"
+        "detail": "进程 PID=无"
       },
       {
         "name": "night_catchup",
@@ -213,7 +214,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程 ,106716"
+        "detail": "进程"
       },
       {
         "name": "autonomic_daemon",
@@ -227,21 +228,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=155s (阈值 1200s)"
+        "detail": "日志 age=235s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
-        "ok": false,
+        "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=29032s (阈值 5400s)"
+        "detail": "日志 age=117s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
-        "ok": false,
+        "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=29468s (阈值 10800s)"
+        "detail": "日志 age=349s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
