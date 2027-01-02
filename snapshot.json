@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T20:42:45.283920+08:00",
+  "generated_at": "2027-01-02T21:44:19.803237+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -16,8 +16,8 @@
   ],
   "elite_total": 28,
   "system": {
-    "daemons_total": 30,
-    "daemons_alive": 30,
+    "daemons_total": 29,
+    "daemons_alive": 29,
     "daemon_names": [
       "agent_keeper",
       "alphaos_dash",
@@ -47,14 +47,13 @@
       "submit_gateway",
       "super_sprint",
       "unified_health",
-      "w3_newblood",
-      "webinar_autopilot"
+      "w3_newblood"
     ],
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1586,
-      "last_429": "2027-01-02T14:48:58",
+      "hits": 1595,
+      "last_429": "2027-01-02T20:39:43",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -62,7 +61,8 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: PROD_CORRELATION×4, SELF_CORRELATION×3"
+      "今日主要拒绝原因: PROD_CORRELATION×22, SELF_CORRELATION×21",
+      "低产来源已自动熔断(让出配额): unsubmitted-reclaim:REGULAR"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -118,9 +118,9 @@
   "daily_goal": {
     "day": "2027-01-02",
     "reg": {
-      "done": 0,
+      "done": 1,
       "target": 4,
-      "gap": 4
+      "gap": 3
     },
     "super": {
       "done": 0,
@@ -130,7 +130,7 @@
     "achieved": false,
     "verdicts": {
       "SKIP_LOWMARGIN": 10,
-      "REJECTED": 49,
+      "REJECTED": 52,
       "SKIP_COOLDOWN": 48,
       "SKIP_REALCORR": 4,
       "SKIP_LOWSRC": 20,
@@ -140,7 +140,8 @@
     "top_reasons": {
       "SELF_CORRELATION": 23,
       "PROD_CORRELATION": 23,
-      "CLUSTER_TEST": 6
+      "CLUSTER_TEST": 6,
+      "LOW_2Y_SHARPE": 3
     },
     "recent_successes": [
       {
@@ -222,7 +223,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程"
+        "detail": "进程 ,140740"
       },
       {
         "name": "autonomic_daemon",
@@ -236,21 +237,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=736s (阈值 1200s)"
+        "detail": "日志 age=280s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=1314s (阈值 5400s)"
+        "detail": "日志 age=1099s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=87s (阈值 10800s)"
+        "detail": "日志 age=135s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -263,6 +264,12 @@
   },
   "roi": [
     {
+      "source": "ceo-wave12c",
+      "attempts": 1,
+      "success": 1,
+      "roi": 1.0
+    },
+    {
       "source": "manual-assault",
       "attempts": 2,
       "success": 0,
@@ -270,7 +277,7 @@
     },
     {
       "source": "ceo-topup-ga",
-      "attempts": 3,
+      "attempts": 4,
       "success": 0,
       "roi": 0.0
     },
@@ -300,13 +307,19 @@
     },
     {
       "source": "unsubmitted-reclaim",
-      "attempts": 12,
+      "attempts": 13,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "ceo-topup-struct",
-      "attempts": 1,
+      "attempts": 9,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "pending_super_draft",
+      "attempts": 3,
       "success": 0,
       "roi": 0.0
     }
@@ -510,8 +523,8 @@
   },
   "daemons": {
     "total": 31,
-    "running": 30,
-    "stopped": 1,
+    "running": 29,
+    "stopped": 2,
     "items": [
       {
         "name": "agent_keeper",
@@ -635,7 +648,7 @@
       },
       {
         "name": "webinar_autopilot",
-        "up": true
+        "up": false
       }
     ],
     "categories": {},
