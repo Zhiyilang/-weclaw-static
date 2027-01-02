@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T14:51:27.162687+08:00",
+  "generated_at": "2027-01-02T15:53:14.298212+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -53,8 +53,8 @@
     "rate": {
       "cooling": false,
       "remain": 0.0,
-      "hits": 1585,
-      "last_429": "2027-01-02T04:35:36",
+      "hits": 1586,
+      "last_429": "2027-01-02T14:48:58",
       "source": "super_sprint.sim"
     },
     "budget_used": {
@@ -62,8 +62,7 @@
       "super": 0
     },
     "risk_signals": [
-      "今日主要拒绝原因: PROD_CORRELATION×60, SELF_CORRELATION×44",
-      "低产来源已自动熔断(让出配额): ceo-chn:REGULAR, unsubmitted-reclaim:REGULAR"
+      "今日主要拒绝原因: PROD_CORRELATION×4, SELF_CORRELATION×3"
     ],
     "scope_summary": {
       "GLB/MINVOL1M": {
@@ -130,21 +129,21 @@
     },
     "achieved": false,
     "verdicts": {
-      "SKIP_LOWMARGIN": 9,
-      "REJECTED": 25,
-      "SKIP_COOLDOWN": 19,
+      "SKIP_LOWMARGIN": 10,
+      "REJECTED": 34,
+      "SKIP_COOLDOWN": 40,
       "SKIP_REALCORR": 1
     },
     "top_reasons": {
-      "PROD_CORRELATION": 8,
-      "SELF_CORRELATION": 7,
-      "CLUSTER_TEST": 3
+      "PROD_CORRELATION": 16,
+      "SELF_CORRELATION": 15,
+      "CLUSTER_TEST": 4
     },
     "recent_successes": []
   },
   "health": {
     "total": 15,
-    "ok": 13,
+    "ok": 14,
     "items": [
       {
         "name": "submit_gateway",
@@ -198,9 +197,9 @@
       {
         "name": "deepseek_income",
         "tier": "L1",
-        "ok": false,
+        "ok": true,
         "desc": "DeepSeek 增收循环",
-        "detail": "进程 PID=无"
+        "detail": "进程"
       },
       {
         "name": "night_catchup",
@@ -228,21 +227,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=235s (阈值 1200s)"
+        "detail": "日志 age=254s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": true,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=117s (阈值 5400s)"
+        "detail": "日志 age=2615s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": true,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=349s (阈值 10800s)"
+        "detail": "日志 age=477s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -255,61 +254,49 @@
   },
   "roi": [
     {
-      "source": "ceo-wave6",
+      "source": "manual-assault",
       "attempts": 2,
-      "success": 2,
-      "roi": 1.0
-    },
-    {
-      "source": "ceo-wave12b",
-      "attempts": 1,
-      "success": 1,
-      "roi": 1.0
-    },
-    {
-      "source": "robust-sweep",
-      "attempts": 2,
-      "success": 1,
-      "roi": 0.5
-    },
-    {
-      "source": "ceo-freshfeed",
-      "attempts": 18,
-      "success": 1,
-      "roi": 0.056
-    },
-    {
-      "source": "pending_super_draft",
-      "attempts": 6,
       "success": 0,
       "roi": 0.0
     },
     {
-      "source": "goal_guard",
-      "attempts": 1,
-      "success": 0,
-      "roi": 0.0
-    },
-    {
-      "source": "window1301-reg",
-      "attempts": 10,
-      "success": 0,
-      "roi": 0.0
-    },
-    {
-      "source": "super_factory_usa",
-      "attempts": 10,
+      "source": "ceo-topup-ga",
+      "attempts": 3,
       "success": 0,
       "roi": 0.0
     },
     {
       "source": "ceo-topup-relval",
-      "attempts": 9,
+      "attempts": 7,
       "success": 0,
       "roi": 0.0
     },
     {
-      "source": "super_factory",
+      "source": "ceo-freshfeed",
+      "attempts": 1,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "super_factory_usa",
+      "attempts": 7,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "window1301-reg",
+      "attempts": 1,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "unsubmitted-reclaim",
+      "attempts": 12,
+      "success": 0,
+      "roi": 0.0
+    },
+    {
+      "source": "ceo-topup-struct",
       "attempts": 1,
       "success": 0,
       "roi": 0.0
