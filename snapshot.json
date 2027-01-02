@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T07:51:16.691700+08:00",
+  "generated_at": "2027-01-02T08:52:44.293064+08:00",
   "source_files": [
     "active_alphas",
     "daily_goal",
@@ -138,7 +138,7 @@
       "SKIP_LOWSRC": 4,
       "SUCCESS": 5,
       "SKIP_DROP": 1,
-      "DEFER_QUOTA": 5
+      "DEFER_QUOTA": 6
     },
     "top_reasons": {
       "PROD_CORRELATION": 60,
@@ -247,7 +247,7 @@
         "tier": "L1",
         "ok": true,
         "desc": "守护总管",
-        "detail": "进程 ,94288"
+        "detail": "进程 ,104120"
       },
       {
         "name": "autonomic_daemon",
@@ -261,21 +261,21 @@
         "tier": "L2",
         "ok": true,
         "desc": "10min 锚点点火(短任务, 按日志新鲜度)",
-        "detail": "日志 age=560s (阈值 1200s)"
+        "detail": "日志 age=16s (阈值 1200s)"
       },
       {
         "name": "quota_day_kick",
         "tier": "L2",
         "ok": false,
         "desc": "配额日点火器(按点火流水新鲜度)",
-        "detail": "日志 age=10837s (阈值 5400s)"
+        "detail": "日志 age=14461s (阈值 5400s)"
       },
       {
         "name": "winner_struct_v2",
         "tier": "L2",
         "ok": false,
         "desc": "实证破墙短批次(按日志新鲜度)",
-        "detail": "日志 age=11273s (阈值 10800s)"
+        "detail": "日志 age=14897s (阈值 10800s)"
       },
       {
         "name": "fresh_combo",
@@ -337,7 +337,7 @@
     },
     {
       "source": "ceo-topup-relval",
-      "attempts": 4,
+      "attempts": 5,
       "success": 0,
       "roi": 0.0
     },
@@ -690,19 +690,19 @@
     "top": []
   },
   "evolution": {
-    "rounds_total": 41,
-    "last_ts": "2027-01-01T22:10:20+00:00",
-    "duration_s": 16.0,
+    "rounds_total": 42,
+    "last_ts": "2027-01-02T00:10:23+00:00",
+    "duration_s": 18.0,
     "audit": "local_skills=12 · wqb_agents=7/7 · intelligence=4/4 · evolution=ON · alphaos=ON · arena=ON(200 battles) · lobster=ON",
     "evolve": true,
     "variants": 30,
     "backlog": 300,
     "arena": {
-      "a": "novelty_agent",
-      "b": "risk_agent",
-      "winner": "risk_agent",
-      "score_a": 0.822,
-      "score_b": 0.749
+      "a": "openclaw_researcher",
+      "b": "novelty_agent",
+      "winner": "openclaw_researcher",
+      "score_a": 0.706,
+      "score_b": 0.681
     },
     "reflect_lines": 11
   },
